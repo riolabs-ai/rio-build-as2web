@@ -1,0 +1,25 @@
+%% Failed Payment (Dunning) · v2.2.0 · generated from flows/failed-payment-dunning.json
+flowchart TD
+  t(["Charge Declined (Day 0)"])
+  e1>"Payment Didn’t Go Through"]
+  r1[/"Retry Day 2"/]
+  k1{"Paid?"}
+  r2[/"Retry Day 5"/]
+  k2{"Paid?"}
+  e3>"Last Notice"]
+  k3{"Card Updated by Day 7?"}
+  pz[("Stage 6 Paused (Both Told, No Reason)")]
+  ok(["Live Again"])
+  end(["Paused · Update Card Any Time"])
+  t --> e1
+  e1 --> r1
+  r1 --> k1
+  k1 -->|yes| ok
+  k1 -->|no| r2
+  r2 --> k2
+  k2 -->|yes| ok
+  k2 -->|no| e3
+  e3 --> k3
+  k3 -->|yes| ok
+  k3 -->|no| pz
+  pz --> end

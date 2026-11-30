@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 1246" width="638" height="1246" font-family="Inter,Arial,sans-serif" role="img" aria-label="Free Trial and Extra Week flow">
+<title>Free Trial and Extra Week</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f5d6b"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M319 77 C319 100 319 100 319 123" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M319 177 C319 200 319 200 319 223" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M319 277 C319 300 319 300 319 323" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M319 377 C319 700 201 700 201 1023" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="264" y="698" font-size="11" fill="#276a80" font-weight="600">yes</text>
+<path d="M319 377 C319 400 319 400 319 423" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="323" y="398" font-size="11" fill="#276a80" font-weight="600">no</text>
+<path d="M319 477 C319 500 319 500 319 523" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M319 577 C319 600 319 600 319 623" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M319 677 C319 700 319 700 319 723" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="323" y="698" font-size="11" fill="#276a80" font-weight="600">yes</text>
+<path d="M214 650 C159 650 159 1150 214 1150" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="152" y="900" font-size="11" fill="#276a80" font-weight="600">no</text>
+<path d="M319 777 C319 800 319 800 319 823" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M319 877 C319 900 319 900 319 923" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M319 977 C319 1000 201 1000 201 1023" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="264" y="998" font-size="11" fill="#276a80" font-weight="600">yes</text>
+<path d="M319 977 C319 1000 437 1000 437 1023" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="382" y="998" font-size="11" fill="#276a80" font-weight="600">no</text>
+<path d="M437 1077 C437 1100 319 1100 319 1123" fill="none" stroke="#4f5d6b" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="214" y="23" width="210" height="54" rx="27" fill="#e2eee6" stroke="#2d6549" stroke-width="1.3"/>
+<text x="224" y="40" font-size="10" fill="#2d6549" font-weight="700">▶ Trigger</text>
+<text x="224" y="56" font-size="12.5" fill="#363d49" font-weight="600">Counterparty Accepted</text>
+<rect x="214" y="123" width="210" height="54" rx="8" fill="#e8f6ec" stroke="#2f6a4b" stroke-width="1.3"/>
+<text x="224" y="140" font-size="10" fill="#2f6a4b" font-weight="700">● State · bill-trial</text>
+<text x="224" y="156" font-size="12.5" fill="#363d49" font-weight="600">Free Trial (7 Days)</text>
+<rect x="214" y="223" width="210" height="54" rx="8" fill="#deeef1" stroke="#276a80" stroke-width="1.3"/>
+<text x="224" y="240" font-size="10" fill="#276a80" font-weight="700">✉ Email · trial-ending</text>
+<text x="224" y="256" font-size="12.5" fill="#363d49" font-weight="600">Trial Ending (2 Days Before)</text>
+<rect x="214" y="323" width="210" height="54" rx="2" fill="#fdf5d6" stroke="#665624" stroke-width="2"/>
+<text x="224" y="340" font-size="10" fill="#665624" font-weight="700">◆ Decision</text>
+<text x="224" y="356" font-size="12.5" fill="#363d49" font-weight="600">Card Added by Day 7?</text>
+<rect x="214" y="423" width="210" height="54" rx="8" fill="#e8f6ec" stroke="#2f6a4b" stroke-width="1.3"/>
+<text x="224" y="440" font-size="10" fill="#2f6a4b" font-weight="700">● State · rd-trial-ended-i</text>
+<text x="224" y="456" font-size="12.5" fill="#363d49" font-weight="600">Stage 6 Paused</text>
+<rect x="214" y="523" width="210" height="54" rx="8" fill="#deeef1" stroke="#276a80" stroke-width="1.3"/>
+<text x="224" y="540" font-size="10" fill="#276a80" font-weight="700">✉ Email · paused-initiator</text>
+<text x="224" y="556" font-size="12.5" fill="#363d49" font-weight="600">Paused Emails (Both)</text>
+<rect x="214" y="623" width="210" height="54" rx="2" fill="#fdf5d6" stroke="#665624" stroke-width="2"/>
+<text x="224" y="640" font-size="10" fill="#665624" font-weight="700">◆ Decision</text>
+<text x="224" y="656" font-size="12.5" fill="#363d49" font-weight="600">Take Extra Week?</text>
+<rect x="214" y="723" width="210" height="54" rx="8" fill="#e8f6ec" stroke="#2f6a4b" stroke-width="1.3"/>
+<text x="224" y="740" font-size="10" fill="#2f6a4b" font-weight="700">● State · bill-extra</text>
+<text x="224" y="756" font-size="12.5" fill="#363d49" font-weight="600">Extra Week (7 Days)</text>
+<rect x="214" y="823" width="210" height="54" rx="8" fill="#deeef1" stroke="#276a80" stroke-width="1.3"/>
+<text x="224" y="840" font-size="10" fill="#276a80" font-weight="700">✉ Email · extra-week-ending</text>
+<text x="224" y="856" font-size="12.5" fill="#363d49" font-weight="600">Extra Week Ending</text>
+<rect x="214" y="923" width="210" height="54" rx="2" fill="#fdf5d6" stroke="#665624" stroke-width="2"/>
+<text x="224" y="940" font-size="10" fill="#665624" font-weight="700">◆ Decision</text>
+<text x="224" y="956" font-size="12.5" fill="#363d49" font-weight="600">Card Added?</text>
+<rect x="332" y="1023" width="210" height="54" rx="8" fill="#e8f6ec" stroke="#2f6a4b" stroke-width="1.3"/>
+<text x="342" y="1040" font-size="10" fill="#2f6a4b" font-weight="700">● State · rd-paused-i</text>
+<text x="342" y="1056" font-size="12.5" fill="#363d49" font-weight="600">Paused After Extra Week</text>
+<rect x="214" y="1123" width="210" height="54" rx="27" fill="#f7f9fa" stroke="#4f5d6b" stroke-width="1.3"/>
+<text x="224" y="1140" font-size="10" fill="#4f5d6b" font-weight="700">■ End</text>
+<text x="224" y="1156" font-size="12.5" fill="#363d49" font-weight="600">Paused · Add a Card Any Time</text>
+<rect x="96" y="1023" width="210" height="54" rx="27" fill="#f7f9fa" stroke="#4f5d6b" stroke-width="1.3"/>
+<text x="106" y="1040" font-size="10" fill="#4f5d6b" font-weight="700">■ End · bill-card-added</text>
+<text x="106" y="1056" font-size="12.5" fill="#363d49" font-weight="600">Card Added → Renewal Flow</text>
+</svg>

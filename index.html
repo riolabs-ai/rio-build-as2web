@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-as-shell>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlignSynch v2 · Unified Prototype</title>
+<link rel="icon" href="app/alignsynch-icon.png">
+<link rel="stylesheet" href="app/assets/inter.css">
+<link rel="stylesheet" href="app/assets/tokens.css">
+<link rel="stylesheet" href="assets/shell.css">
+</head>
+<body>
+<a class="skip" href="#stage">Skip to Screen</a>
+<div class="shell">
+  <aside class="rail" aria-label="Screens">
+    <div class="brand"><img src="app/alignsynch-icon.png" alt="" width="28" height="28"><div><strong>AlignSynch v2</strong><span>Unified Prototype · For Review <b id="ver-badge" class="verb">v2.2.0</b></span></div></div>
+    <div class="ws" role="group" aria-label="Workspace"><label class="lbl" for="ws-org">Client</label><select id="ws-org"></select><label class="lbl" for="ws-proj">Project</label><select id="ws-proj"></select><label class="lbl" for="ws-ver">Version</label><select id="ws-ver"></select><p class="hint" id="app-ver"></p></div>
+    <label class="search"><span class="sr">Find a Screen</span><input id="q" type="search" placeholder="Find a Screen or Id" autocomplete="off"></label>
+    <nav id="nav"></nav><p class="hint" id="count" style="padding:0 16px"></p>
+    <p class="foot">Prototype is the source of truth. The live app is a baseline only. <a href="README.md">README</a> · <a href="VALIDATION.md">Validation</a> · <a href="INVENTORY.csv">Inventory</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="RELEASE-LOOP.md">Release Loop</a> · <a href="studio/review.html">Studio</a></p>
+  </aside>
+  <main class="main">
+    <header class="bar">
+      <div class="crumb">
+        <button id="menu" class="icon-btn" aria-label="Show Screen List" aria-expanded="false">☰</button>
+        <div class="title"><span id="t-group" class="group"></span><h1 id="t-title">Screen</h1>
+          <p class="meta"><span class="chip" id="t-id"></span><span id="t-fid" class="chip quiet"></span><span id="t-src" class="src"></span></p></div>
+      </div>
+      <div class="controls" role="toolbar" aria-label="State Switcher">
+        <div class="ctl" data-ctl="role"><span class="lbl">Role</span>
+          <div class="seg" role="group" aria-label="Role"><button data-role="initiator" aria-pressed="true">Initiator</button><button data-role="counterparty" aria-pressed="false">Counterparty</button></div></div>
+        <div class="ctl" data-ctl="state"><label class="lbl" for="state">Relationship State</label>
+          <select id="state">
+            <option value="draft">Draft</option><option value="invited">Invite Sent</option><option value="joined">Joined</option>
+            <option value="waiting">Waiting on Answers</option><option value="live">Live</option><option value="trial">Trial (Payment Tab)</option>
+            <option value="trial-ended">Trial Ended</option><option value="extra-week">Extra Week</option><option value="paused">Paused (After Extra Week)</option>
+          </select></div>
+        <div class="ctl" data-ctl="empty"><span class="lbl">Data</span>
+          <div class="seg" role="group" aria-label="Data"><button data-empty="0" aria-pressed="true">Populated</button><button data-empty="1" aria-pressed="false">Empty</button></div></div>
+        <div class="ctl"><span class="lbl">Viewport</span>
+          <div class="seg" role="group" aria-label="Viewport"><button data-vp="390" aria-pressed="false">390</button><button data-vp="1280" aria-pressed="true">1280</button></div></div>
+        <div class="ctl nav-ctl"><button id="prev" class="icon-btn" aria-label="Previous Screen">‹</button><button id="next" class="icon-btn" aria-label="Next Screen">›</button><a id="solo" class="btn" target="_blank" rel="noopener">Open Alone ↗</a><button id="rv-toggle" class="btn rvbtn" aria-expanded="false" aria-controls="rv">Review <span id="rv-who"></span></button></div>
+      </div>
+      <p id="hint" class="hint" role="status"></p>
+    </header>
+    <section id="stage" class="stage" aria-label="Screen Preview" tabindex="-1">
+      <div id="frame-wrap" class="frame-wrap"><iframe id="frame" title="Screen Preview"></iframe></div>
+      <div id="empty" class="emptyws" hidden><div class="emptyico" aria-hidden="true">◌</div><h2>Nothing Here Yet</h2><p id="empty-t"></p><p>RioLabs projects are a placeholder in this mockup. Pick <b>AlignSynch</b> under Client to keep reviewing.</p></div>
+    </section>
+  </main>
+  <aside id="rv" class="rv" aria-label="Review" hidden><div class="rv-head"><strong>Review</strong><span class="small muted">Feedback Beside the Spec</span><button id="rv-close" class="icon-btn" aria-label="Close Review">✕</button></div><div id="rv-body"></div></aside>
+</div>
+<script src="assets/screens.js"></script>
+<script src="assets/review.js"></script>
+<script src="assets/review-store.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/review-panel.js"></script>
+</body>
+</html>

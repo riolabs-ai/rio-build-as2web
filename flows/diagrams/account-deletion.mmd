@@ -1,0 +1,20 @@
+%% Account Deletion With Grace Period · v2.2.0 · generated from flows/account-deletion.json
+flowchart TD
+  t(["Delete Confirmed (Type DELETE)"])
+  s>"Deletion Scheduled"]
+  g{"Cancelled in Grace Period?"}
+  rm>"Reminder 3 Days Before"]
+  run["Delete Account; Close Relationships"]
+  cp>"Relationship Closed (Other Person)"]
+  fin>"Account Deleted"]
+  done(["Deleted"])
+  keep(["Nothing Changed"])
+  t --> s
+  s --> g
+  g -->|yes| keep
+  g -->|no| rm
+  rm --> run
+  run --> cp
+  run --> fin
+  cp --> done
+  fin --> done

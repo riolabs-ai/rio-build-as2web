@@ -1,0 +1,758 @@
+{
+ "version": "2.2.0",
+ "description": "Lifecycle email registry. Tokens stay unresolved here; emails/<id>.html are rendered samples.",
+ "emails": [
+  {
+   "id": "verify-email",
+   "name": "Confirm Your Email",
+   "audience": "member",
+   "flow": "sign-up-and-verify",
+   "trigger": "Standalone sign-up completed",
+   "subject": "Confirm your email for {{product.name}}",
+   "preheader": "One click and you’re set.",
+   "kicker": "Account",
+   "heading": "Confirm Your Email",
+   "body": [
+    "Hi {{initiator.first}}, press the button to confirm this is your email. It keeps your invites and results safe.",
+    "The link works for 24 hours."
+   ],
+   "button": [
+    "Confirm Email",
+    "alignsynch.com/verify"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": "Didn’t sign up? Ignore this email and nothing happens.",
+   "group": "Account"
+  },
+  {
+   "id": "welcome",
+   "name": "Welcome",
+   "audience": "member",
+   "flow": "sign-up-and-verify",
+   "trigger": "Email confirmed",
+   "subject": "Welcome to {{product.name}}, {{initiator.first}}",
+   "preheader": "Your first relationship takes a few minutes.",
+   "kicker": "Welcome",
+   "heading": "Welcome, {{initiator.first}}",
+   "body": [
+    "Pick a template, invite one person, and you’ll each answer in private. When you’re both done, you see where you agree and where to talk."
+   ],
+   "button": [
+    "Browse Templates",
+    "alignsynch.com/templates"
+   ],
+   "facts": [],
+   "note": [
+    "lock",
+    "{{copy.sealed}}"
+   ],
+   "secondary": null,
+   "group": "Account"
+  },
+  {
+   "id": "magic-link",
+   "name": "Sign-In Link",
+   "audience": "member",
+   "flow": "sign-in-security",
+   "trigger": "Sign-in link requested",
+   "subject": "Your {{product.name}} sign-in link",
+   "preheader": "Works once, for 15 minutes.",
+   "kicker": "Sign In",
+   "heading": "Here’s Your Sign-In Link",
+   "body": [
+    "Press the button to sign in. Or type this code: <strong style=\"font-size:18px;letter-spacing:3px\">{{auth.code}}</strong>"
+   ],
+   "button": [
+    "Sign In",
+    "alignsynch.com/auth/link"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": "We never ask for your password by email. Didn’t ask for this? You can ignore it.",
+   "group": "Account"
+  },
+  {
+   "id": "password-reset",
+   "name": "Reset Your Password",
+   "audience": "member",
+   "flow": "sign-in-security",
+   "trigger": "Password reset requested",
+   "subject": "Reset your {{product.name}} password",
+   "preheader": "The link works for 1 hour.",
+   "kicker": "Password",
+   "heading": "Reset Your Password",
+   "body": [
+    "Someone asked to reset the password for {{initiator.email}}. If it was you, choose a new one below."
+   ],
+   "button": [
+    "Choose a New Password",
+    "alignsynch.com/reset"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": "Didn’t ask? Ignore this email; your password stays the same.",
+   "group": "Account"
+  },
+  {
+   "id": "password-changed",
+   "name": "Password Changed",
+   "audience": "member",
+   "flow": "sign-in-security",
+   "trigger": "Password changed",
+   "subject": "Your {{product.name}} password was changed",
+   "preheader": "Your other devices were signed out.",
+   "kicker": "Security",
+   "heading": "Your Password Was Changed",
+   "body": [
+    "Your password was changed on {{security.when}} from {{security.device}}. Other devices were signed out."
+   ],
+   "button": [
+    "Review Security",
+    "alignsynch.com/settings/security"
+   ],
+   "facts": [],
+   "note": [
+    "status",
+    "Wasn’t you? Reset your password now and contact support."
+   ],
+   "secondary": null,
+   "group": "Account"
+  },
+  {
+   "id": "new-sign-in",
+   "name": "New Sign-In Alert",
+   "audience": "member",
+   "flow": "sign-in-security",
+   "trigger": "Sign-in from a new device",
+   "subject": "New sign-in to {{product.name}}",
+   "preheader": "{{security.device}} · {{security.place}}",
+   "kicker": "Security",
+   "heading": "Was This You?",
+   "body": [
+    "We noticed a sign-in from a new device."
+   ],
+   "button": [
+    "Review Devices",
+    "alignsynch.com/settings/security"
+   ],
+   "facts": [
+    [
+     "Device",
+     "{{security.device}}"
+    ],
+    [
+     "Place (Approximate)",
+     "{{security.place}}"
+    ],
+    [
+     "When",
+     "{{security.when}}"
+    ]
+   ],
+   "note": null,
+   "secondary": "If it was you, there’s nothing to do.",
+   "group": "Account"
+  },
+  {
+   "id": "invitation",
+   "name": "Invitation",
+   "audience": "counterparty",
+   "flow": "counterparty-invite-and-join",
+   "trigger": "Initiator sends the invite (Stage 5)",
+   "subject": "{{initiator.first}} invited you to a {{template.name}} assessment",
+   "preheader": "{{initiator.first}}: “{{invite.note}}”",
+   "kicker": "Invitation",
+   "heading": "{{initiator.first}} Invited You to Align",
+   "body": [
+    "This is {{initiator.first}}’s invitation to answer {{template.name}}: a short set of statements about the two of you. You each answer in private, then see the results together.",
+    "<em style=\"color:{muted}\">“{{invite.note}}”</em>"
+   ],
+   "button": [
+    "See the Invitation",
+    "{{invite.url}}"
+   ],
+   "facts": [
+    [
+     "Template",
+     "{{template.name}}"
+    ],
+    [
+     "Aspects",
+     "{{template.aspect_count}} · about 3 minutes"
+    ],
+    [
+     "Link Works Until",
+     "{{invite.expires}}"
+    ]
+   ],
+   "note": [
+    "lock",
+    "{{copy.sealed}}"
+   ],
+   "secondary": "Not for you? Decline in one click from the invitation page; {{initiator.first}} isn’t told why.",
+   "group": "Relationship"
+  },
+  {
+   "id": "invitation-reminder",
+   "name": "Invitation Reminder",
+   "audience": "counterparty",
+   "flow": "counterparty-invite-and-join",
+   "trigger": "2 days before the invite expires",
+   "subject": "Your invitation expires in 2 days",
+   "preheader": "{{initiator.first}} is still hoping you’ll join.",
+   "kicker": "Reminder",
+   "heading": "Your Invitation Expires in 2 Days",
+   "body": [
+    "{{initiator.first}} invited you to {{template.name}}. The link works until {{invite.expires}}."
+   ],
+   "button": [
+    "See the Invitation",
+    "{{invite.url}}"
+   ],
+   "facts": [],
+   "note": [
+    "lock",
+    "{{copy.sealed}}"
+   ],
+   "secondary": null,
+   "group": "Relationship"
+  },
+  {
+   "id": "invite-expired",
+   "name": "Invite Expired (to Initiator)",
+   "audience": "initiator",
+   "flow": "counterparty-invite-and-join",
+   "trigger": "Invite link expired unanswered",
+   "subject": "Your invite to {{counterparty.first}} expired",
+   "preheader": "Send a new one any time.",
+   "kicker": "Invite",
+   "heading": "Your Invite to {{counterparty.first}} Expired",
+   "body": [
+    "{{counterparty.first}} didn’t open the invite to {{user.display_relationship_name}} before it expired. Your setup is saved as a Draft."
+   ],
+   "button": [
+    "Send a New Invite",
+    "alignsynch.com/r/busy"
+   ],
+   "facts": [],
+   "note": [
+    "billing",
+    "Your free trial hasn’t started. It starts only when {{counterparty.first}} accepts."
+   ],
+   "secondary": null,
+   "group": "Relationship"
+  },
+  {
+   "id": "counterparty-joined",
+   "name": "Counterparty Joined",
+   "audience": "initiator",
+   "flow": "counterparty-invite-and-join",
+   "trigger": "Counterparty accepts",
+   "subject": "{{counterparty.first}} joined — your assessment can start",
+   "preheader": "Your 7 days free start today.",
+   "kicker": "Joined",
+   "heading": "{{counterparty.first}} Joined",
+   "body": [
+    "{{counterparty.first}} accepted your invite to {{user.display_relationship_name}}. You can both answer now.",
+    "Your {{trial.days}} days free start today."
+   ],
+   "button": [
+    "Start Answering",
+    "alignsynch.com/r/busy/answer"
+   ],
+   "facts": [],
+   "note": [
+    "lock",
+    "{{copy.sealed}}"
+   ],
+   "secondary": null,
+   "group": "Relationship"
+  },
+  {
+   "id": "results-ready",
+   "name": "Results Ready",
+   "audience": "both",
+   "flow": "create-relationship",
+   "trigger": "Both parties submitted",
+   "subject": "Your results are ready",
+   "preheader": "You both answered {{session.round}}.",
+   "kicker": "Stage 6 · Align",
+   "heading": "Your Results Are Ready",
+   "body": [
+    "You both answered {{session.round}} of {{user.display_relationship_name}}. Your answers now appear side by side."
+   ],
+   "button": [
+    "See Results",
+    "alignsynch.com/r/busy/align"
+   ],
+   "facts": [
+    [
+     "Result",
+     "{{gap.summary}}"
+    ],
+    [
+     "Next Step",
+     "Talk about {{gap.widest}}"
+    ]
+   ],
+   "note": null,
+   "secondary": null,
+   "group": "Relationship"
+  },
+  {
+   "id": "change-proposed",
+   "name": "Aspect Change Proposed",
+   "audience": "both",
+   "flow": "create-relationship",
+   "trigger": "A party proposes new Aspect wording",
+   "subject": "A change to review in {{user.display_relationship_name}}",
+   "preheader": "New wording for Showing Up.",
+   "kicker": "Aspects",
+   "heading": "A Change to Review",
+   "body": [
+    "{{counterparty.first}} proposed new wording for <strong>Showing Up</strong>. Accept it, or keep the original. Answers already given stay as they were."
+   ],
+   "button": [
+    "Review the Change",
+    "alignsynch.com/r/busy/aspects"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Relationship"
+  },
+  {
+   "id": "paused-initiator",
+   "name": "Stage 6 Paused (Initiator)",
+   "audience": "initiator",
+   "flow": "trial-and-extra-week",
+   "trigger": "Trial or Extra Week ends without a card",
+   "subject": "Your trial ended — Stage 6 is paused",
+   "preheader": "Nothing was deleted.",
+   "kicker": "Paused",
+   "heading": "Stage 6 Is Paused",
+   "body": [
+    "Your free trial for {{user.display_relationship_name}} ended. {{copy.nothing_lost}}",
+    "Add a card to resume, or take one free Extra Week."
+   ],
+   "button": [
+    "Add a Card",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": "Prefer a free week first? <a href=\"#\" style=\"color:{deep}\">Get 7 More Days Free</a>",
+   "group": "Relationship"
+  },
+  {
+   "id": "paused-counterparty",
+   "name": "Stage 6 Paused (Counterparty)",
+   "audience": "counterparty",
+   "flow": "trial-and-extra-week",
+   "trigger": "Same moment as the Initiator’s pause email",
+   "subject": "Stage 6 is paused for now",
+   "preheader": "You’ll hear when it resumes.",
+   "kicker": "Paused",
+   "heading": "Stage 6 Is Paused for Now",
+   "body": [
+    "Stage 6 of {{user.display_relationship_name}} is paused for now. Your answers are saved. You’ll hear from us when it resumes."
+   ],
+   "button": null,
+   "facts": [],
+   "note": [
+    "lock",
+    "{{copy.sealed}}"
+   ],
+   "secondary": null,
+   "group": "Relationship"
+  },
+  {
+   "id": "resumed-counterparty",
+   "name": "Stage 6 Resumed (Counterparty)",
+   "audience": "counterparty",
+   "flow": "cancel-and-win-back",
+   "trigger": "Relationship resumes",
+   "subject": "Stage 6 is open again",
+   "preheader": "Pick up where you left off.",
+   "kicker": "Resumed",
+   "heading": "Stage 6 Is Open Again",
+   "body": [
+    "{{user.display_relationship_name}} is open again. Everything you answered is where you left it."
+   ],
+   "button": [
+    "Open the Relationship",
+    "alignsynch.com/r/busy"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Relationship"
+  },
+  {
+   "id": "trial-ending",
+   "name": "Trial Ending Soon",
+   "audience": "initiator",
+   "flow": "trial-and-extra-week",
+   "trigger": "2 days before the trial ends",
+   "subject": "Your free trial ends {{trial.end_date}}",
+   "preheader": "Add a card to keep Stage 6 running.",
+   "kicker": "Free Trial",
+   "heading": "Your Free Trial Ends {{trial.end_date}}",
+   "body": [
+    "Your {{trial.days}}-day free trial for {{user.display_relationship_name}} ends on {{trial.end_date}}.",
+    "{{copy.then_price}} If you don’t, Stage 6 pauses. {{copy.nothing_lost}}"
+   ],
+   "button": [
+    "Add a Card",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": [
+    "billing",
+    "{{copy.never_charged}}"
+   ],
+   "secondary": null,
+   "group": "Billing"
+  },
+  {
+   "id": "extra-week-started",
+   "name": "Extra Week Started",
+   "audience": "initiator",
+   "flow": "trial-and-extra-week",
+   "trigger": "Initiator takes the Extra Week",
+   "subject": "Your Extra Week has started",
+   "preheader": "Stage 6 is open until {{extra_week.end_date}}.",
+   "kicker": "Extra Week",
+   "heading": "Your Extra Week Has Started",
+   "body": [
+    "Stage 6 of {{user.display_relationship_name}} is open again until {{extra_week.end_date}}. This is your one free Extra Week."
+   ],
+   "button": [
+    "Add a Card Any Time",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Billing"
+  },
+  {
+   "id": "extra-week-ending",
+   "name": "Extra Week Ending",
+   "audience": "initiator",
+   "flow": "trial-and-extra-week",
+   "trigger": "2 days before the Extra Week ends",
+   "subject": "Your Extra Week ends {{extra_week.end_date}}",
+   "preheader": "Last free days.",
+   "kicker": "Extra Week",
+   "heading": "Your Extra Week Ends {{extra_week.end_date}}",
+   "body": [
+    "After {{extra_week.end_date}}, Stage 6 pauses unless you add a card. {{copy.nothing_lost}}"
+   ],
+   "button": [
+    "Add a Card",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Billing"
+  },
+  {
+   "id": "receipt",
+   "name": "Receipt (Card Added or Renewal)",
+   "audience": "initiator",
+   "flow": "card-added-and-renewal",
+   "trigger": "Successful charge",
+   "subject": "Receipt {{billing.receipt_no}} · {{plan.price}}",
+   "preheader": "Thanks for keeping Stage 6 running.",
+   "kicker": "Receipt",
+   "heading": "Thanks, {{initiator.first}}",
+   "body": [
+    "We charged {{billing.card}} for {{user.display_relationship_name}}."
+   ],
+   "button": [
+    "Download PDF",
+    "alignsynch.com/payment/receipts"
+   ],
+   "facts": [
+    [
+     "Receipt",
+     "{{billing.receipt_no}}"
+    ],
+    [
+     "Plan",
+     "{{plan.name}} · {{plan.covers}}"
+    ],
+    [
+     "Amount",
+     "{{plan.price}}"
+    ],
+    [
+     "Next Charge",
+     "{{billing.next_date}}"
+    ]
+   ],
+   "note": null,
+   "secondary": null,
+   "group": "Billing"
+  },
+  {
+   "id": "renewal-upcoming",
+   "name": "Renewal Reminder",
+   "audience": "initiator",
+   "flow": "card-added-and-renewal",
+   "trigger": "3 days before renewal",
+   "subject": "Renews {{billing.next_date}} · {{plan.price}}",
+   "preheader": "No action needed.",
+   "kicker": "Renewal",
+   "heading": "Renews in 3 Days",
+   "body": [
+    "{{user.display_relationship_name}} renews on {{billing.next_date}} for {{plan.price}}, charged to {{billing.card}}."
+   ],
+   "button": [
+    "Manage Payment",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": "Cancel any time before {{billing.next_date}} and you won’t be charged.",
+   "group": "Billing"
+  },
+  {
+   "id": "payment-failed",
+   "name": "Payment Didn’t Go Through (Dunning 1)",
+   "audience": "initiator",
+   "flow": "failed-payment-dunning",
+   "trigger": "Charge declined (day 0)",
+   "subject": "Your payment didn’t go through",
+   "preheader": "Stage 6 is still running.",
+   "kicker": "Payment",
+   "heading": "Your Payment Didn’t Go Through",
+   "body": [
+    "We couldn’t charge {{billing.card}} for {{user.display_relationship_name}}. Stage 6 is still running.",
+    "We’ll try again on {{billing.retry_date}}."
+   ],
+   "button": [
+    "Update Card",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": [
+    "gap",
+    "If it still doesn’t work by {{billing.pause_date}}, Stage 6 pauses. {{copy.nothing_lost}}"
+   ],
+   "secondary": null,
+   "group": "Billing"
+  },
+  {
+   "id": "payment-final",
+   "name": "Last Notice Before Pause (Dunning 3)",
+   "audience": "initiator",
+   "flow": "failed-payment-dunning",
+   "trigger": "Final retry failed",
+   "subject": "Stage 6 pauses on {{billing.pause_date}}",
+   "preheader": "Update your card to keep going.",
+   "kicker": "Payment",
+   "heading": "Stage 6 Pauses on {{billing.pause_date}}",
+   "body": [
+    "The last try didn’t go through. Update your card before {{billing.pause_date}} to keep Stage 6 running.",
+    "{{counterparty.first}} only gets a short note that Stage 6 is paused; it never says why."
+   ],
+   "button": [
+    "Update Card",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Billing"
+  },
+  {
+   "id": "cancelled",
+   "name": "Plan Cancelled",
+   "audience": "initiator",
+   "flow": "cancel-and-win-back",
+   "trigger": "Initiator cancels",
+   "subject": "Your plan is cancelled",
+   "preheader": "Stage 6 runs until {{billing.next_date}}.",
+   "kicker": "Cancelled",
+   "heading": "Your Plan Is Cancelled",
+   "body": [
+    "{{user.display_relationship_name}} stays open until {{billing.next_date}}. After that Stage 6 pauses for both of you. {{copy.nothing_lost}}"
+   ],
+   "button": [
+    "Keep My Plan",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Billing"
+  },
+  {
+   "id": "win-back",
+   "name": "Win-Back",
+   "audience": "initiator",
+   "flow": "cancel-and-win-back",
+   "trigger": "14 days after the plan ended",
+   "subject": "Everything with {{counterparty.first}} is still here",
+   "preheader": "Pick up where you left off.",
+   "kicker": "Still Here",
+   "heading": "Pick Up Where You Left Off",
+   "body": [
+    "Your answers, results and chat in {{user.display_relationship_name}} are saved. Restart to reopen Stage 6 for both of you."
+   ],
+   "button": [
+    "Restart Plan",
+    "alignsynch.com/payment"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": "This is the only reminder we’ll send. <a href=\"#\" style=\"color:{deep}\">Stop these emails</a>.",
+   "group": "Billing"
+  },
+  {
+   "id": "reactivated",
+   "name": "Plan Restarted",
+   "audience": "initiator",
+   "flow": "cancel-and-win-back",
+   "trigger": "Initiator restarts",
+   "subject": "Welcome back — Stage 6 is open",
+   "preheader": "Charged {{plan.price}} today.",
+   "kicker": "Restarted",
+   "heading": "Welcome Back, {{initiator.first}}",
+   "body": [
+    "Stage 6 of {{user.display_relationship_name}} is open again for both of you."
+   ],
+   "button": [
+    "Open the Relationship",
+    "alignsynch.com/r/busy"
+   ],
+   "facts": [
+    [
+     "Charged Today",
+     "{{plan.price}}"
+    ],
+    [
+     "Next Charge",
+     "Jan 16, 2027"
+    ]
+   ],
+   "note": null,
+   "secondary": null,
+   "group": "Billing"
+  },
+  {
+   "id": "export-ready",
+   "name": "Data Export Ready",
+   "audience": "member",
+   "flow": "data-export",
+   "trigger": "Export finished",
+   "subject": "Your {{product.name}} data is ready",
+   "preheader": "Download until {{export.ready_until}}.",
+   "kicker": "Your Data",
+   "heading": "Your Export Is Ready",
+   "body": [
+    "Your answers, results, chat and account details are ready as plain files (JSON and CSV) with a short guide."
+   ],
+   "button": [
+    "Download ZIP",
+    "alignsynch.com/settings/data"
+   ],
+   "facts": [],
+   "note": [
+    "status",
+    "For your safety the link works until {{export.ready_until}} and only after you sign in."
+   ],
+   "secondary": null,
+   "group": "Data"
+  },
+  {
+   "id": "deletion-scheduled",
+   "name": "Account Deletion Scheduled",
+   "audience": "member",
+   "flow": "account-deletion",
+   "trigger": "Deletion requested",
+   "subject": "Your account will be deleted on {{account.deletion_date}}",
+   "preheader": "You can cancel until then.",
+   "kicker": "Your Data",
+   "heading": "Deletion Scheduled",
+   "body": [
+    "We’ll delete your account on {{account.deletion_date}}, {{retention.deletion_grace_days}} days from now. Until then, everything works as normal and you can cancel."
+   ],
+   "button": [
+    "Cancel Deletion",
+    "alignsynch.com/settings/data"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": "Want a copy first? Download your data from Settings.",
+   "group": "Data"
+  },
+  {
+   "id": "deletion-reminder",
+   "name": "Deletion in 3 Days",
+   "audience": "member",
+   "flow": "account-deletion",
+   "trigger": "3 days before deletion",
+   "subject": "Your account will be deleted in 3 days",
+   "preheader": "Last chance to cancel or download.",
+   "kicker": "Your Data",
+   "heading": "Deletion in 3 Days",
+   "body": [
+    "Your account will be deleted on {{account.deletion_date}}."
+   ],
+   "button": [
+    "Cancel Deletion",
+    "alignsynch.com/settings/data"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Data"
+  },
+  {
+   "id": "account-deleted",
+   "name": "Account Deleted",
+   "audience": "member",
+   "flow": "account-deletion",
+   "trigger": "Deletion ran",
+   "subject": "Your account has been deleted",
+   "preheader": "Thanks for trying {{product.name}}.",
+   "kicker": "Your Data",
+   "heading": "Your Account Has Been Deleted.",
+   "body": [
+    "We removed your account and sign-ins. Relationships you were in are closed. This is the last email we’ll send."
+   ],
+   "button": null,
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Data"
+  },
+  {
+   "id": "relationship-closed-counterparty",
+   "name": "Relationship Closed (Counterparty)",
+   "audience": "counterparty",
+   "flow": "account-deletion",
+   "trigger": "Other party closes or deletes",
+   "subject": "{{user.display_relationship_name}} has closed",
+   "preheader": "You can download your answers for 30 days.",
+   "kicker": "Closed",
+   "heading": "This Relationship Has Closed",
+   "body": [
+    "{{user.display_relationship_name}} has closed. Your answers stay readable to you for 30 days. Download them from the relationship any time before then."
+   ],
+   "button": [
+    "Open and Download",
+    "alignsynch.com/r/busy"
+   ],
+   "facts": [],
+   "note": null,
+   "secondary": null,
+   "group": "Relationship"
+  }
+ ]
+}

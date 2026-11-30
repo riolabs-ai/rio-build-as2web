@@ -1,0 +1,855 @@
+{
+ "$schema": "./registry.schema.json",
+ "level": "global",
+ "version": "2.2.0",
+ "description": "Product constants, enums, lexicons and micro-copy.",
+ "tokens": [
+  {
+   "key": "product.name",
+   "type": "constant",
+   "value": "AlignSynch",
+   "description": "Product name in UI, emails and page titles.",
+   "scope": [
+    "micro-copy",
+    "emails",
+    "entity-display"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "plan.name",
+   "type": "constant",
+   "value": "Basic",
+   "description": "The one plan (PM decision 2026-11-19, #1241).",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "plan.price",
+   "type": "money",
+   "value": "$9.99",
+   "description": "Price of Basic, per relationship, per period.",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "plan.period",
+   "type": "constant",
+   "value": "month",
+   "description": "Billing period word.",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "plan.covers",
+   "type": "constant",
+   "value": "1 Relationship",
+   "description": "Capacity note (#1161).",
+   "scope": [
+    "micro-copy"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "trial.days",
+   "type": "number",
+   "value": 7,
+   "description": "Free days per relationship. The clock starts when the Counterparty accepts.",
+   "scope": [
+    "relationships",
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "extra_week.days",
+   "type": "number",
+   "value": 7,
+   "description": "Length of the one free Extra Week after a trial ends without a card.",
+   "scope": [
+    "relationships",
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "extra_week.count",
+   "type": "number",
+   "value": 1,
+   "description": "How many Extra Weeks a relationship can take.",
+   "scope": [
+    "relationships"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "invite.expiry_days",
+   "type": "number",
+   "value": 14,
+   "description": "Days before an unanswered invite link expires. A reminder goes 2 days before.",
+   "scope": [
+    "relationships",
+    "emails"
+   ],
+   "owner": "pm",
+   "decision": "pm-open"
+  },
+  {
+   "key": "retention.deletion_grace_days",
+   "type": "number",
+   "value": 30,
+   "description": "Days between asking to delete an account and the deletion running. Cancel any time before.",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "pm",
+   "decision": "pm-open"
+  },
+  {
+   "key": "retention.export_link_days",
+   "type": "number",
+   "value": 7,
+   "description": "Days a data export download link stays valid.",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "pm",
+   "decision": "pm-open"
+  },
+  {
+   "key": "billing.dunning_retry_days",
+   "type": "constant",
+   "value": "2 and 5",
+   "description": "Days after a failed charge when the card is retried.",
+   "scope": [
+    "emails",
+    "micro-copy"
+   ],
+   "owner": "pm",
+   "decision": "pm-open"
+  },
+  {
+   "key": "billing.dunning_pause_day",
+   "type": "number",
+   "value": 7,
+   "description": "Day after a failed charge when Stage 6 pauses if the card still fails. Nothing is deleted.",
+   "scope": [
+    "emails",
+    "micro-copy"
+   ],
+   "owner": "pm",
+   "decision": "pm-open"
+  },
+  {
+   "key": "stage.names",
+   "type": "enum",
+   "value": [
+    {
+     "id": 1,
+     "label": "Details"
+    },
+    {
+     "id": 2,
+     "label": "Settings"
+    },
+    {
+     "id": 3,
+     "label": "Aspects"
+    },
+    {
+     "id": 4,
+     "label": "Account"
+    },
+    {
+     "id": 5,
+     "label": "Invite"
+    },
+    {
+     "id": 6,
+     "label": "Align"
+    }
+   ],
+   "description": "The six stages. Stages 1–5 are Set Up; Stage 6 is Align.",
+   "scope": [
+    "relationships",
+    "micro-copy"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "stage.6",
+   "type": "constant",
+   "value": "Align",
+   "description": "Stage 6 name. Always \"Stage 6 · Align\" or \"Stage 6\", never \"Align is paused\".",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "pm",
+   "locked": true
+  },
+  {
+   "key": "enum.relationship_state",
+   "type": "enum",
+   "value": [
+    {
+     "id": "draft",
+     "label": "Draft",
+     "icon": "✎",
+     "tone": "neutral"
+    },
+    {
+     "id": "invited",
+     "label": "Invite Sent",
+     "icon": "✉",
+     "tone": "status"
+    },
+    {
+     "id": "joined",
+     "label": "Joined",
+     "icon": "✓",
+     "tone": "status"
+    },
+    {
+     "id": "waiting",
+     "label": "Waiting on Answers",
+     "icon": "◷",
+     "tone": "status"
+    },
+    {
+     "id": "live",
+     "label": "Live",
+     "icon": "●",
+     "tone": "synch"
+    },
+    {
+     "id": "trial",
+     "label": "Free Trial",
+     "icon": "◷",
+     "tone": "billing",
+     "initiator_only": true
+    },
+    {
+     "id": "extra_week",
+     "label": "Extra Week",
+     "icon": "◷",
+     "tone": "billing",
+     "initiator_only": true
+    },
+    {
+     "id": "paused",
+     "label": "Paused",
+     "icon": "⏸",
+     "tone": "small-gap"
+    },
+    {
+     "id": "closed",
+     "label": "Closed",
+     "icon": "■",
+     "tone": "neutral"
+    }
+   ],
+   "description": "Relationship states with their status word and icon. Billing states are never shown to the Counterparty; they see Live or Paused.",
+   "scope": [
+    "relationships",
+    "entity-display"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "enum.gap_status",
+   "type": "enum",
+   "value": [
+    {
+     "id": "synch",
+     "label": "In Synch",
+     "icon": "✓",
+     "tone": "synch"
+    },
+    {
+     "id": "small",
+     "label": "Small Gap",
+     "icon": "◐",
+     "tone": "small-gap"
+    },
+    {
+     "id": "gap",
+     "label": "Gap",
+     "icon": "◆",
+     "tone": "gap"
+    }
+   ],
+   "description": "Gap analysis results per Aspect.",
+   "scope": [
+    "gap-analysis",
+    "entity-display",
+    "emails"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "enum.alignment_tolerance",
+   "type": "enum",
+   "value": [
+    {
+     "id": "strict",
+     "label": "Strict",
+     "hint": "Same number counts as In Synch"
+    },
+    {
+     "id": "standard",
+     "label": "Standard",
+     "hint": "Within 1 counts as In Synch"
+    },
+    {
+     "id": "relaxed",
+     "label": "Relaxed",
+     "hint": "Within 2 counts as a Small Gap"
+    }
+   ],
+   "description": "Alignment Tolerance (the one name everywhere; Stage 2 still says \"Setting\" on main).",
+   "scope": [
+    "templates",
+    "gap-analysis"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "enum.mode",
+   "type": "enum",
+   "value": [
+    {
+     "id": "basic",
+     "label": "Basic Mode",
+     "hint": "Feel and Wish"
+    },
+    {
+     "id": "advanced",
+     "label": "Advanced Mode",
+     "hint": "Adds Think and Guess"
+    }
+   ],
+   "description": "Opinion modes.",
+   "scope": [
+    "templates",
+    "opinions"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "enum.opinion_kinds",
+   "type": "enum",
+   "value": [
+    {
+     "id": "feel",
+     "label": "Feel",
+     "hint": "How It Is Now"
+    },
+    {
+     "id": "wish",
+     "label": "Wish",
+     "hint": "How You Want It"
+    },
+    {
+     "id": "think",
+     "label": "Think",
+     "hint": "Advanced Mode"
+    },
+    {
+     "id": "guess",
+     "label": "Guess",
+     "hint": "Advanced Mode"
+    }
+   ],
+   "description": "The questions asked per Aspect.",
+   "scope": [
+    "opinions",
+    "assessments"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "enum.scale",
+   "type": "enum",
+   "value": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "description": "Answer scale 1–5. Colour runs apricot (1) to sage (5); never red.",
+   "scope": [
+    "opinions"
+   ],
+   "owner": "cpo",
+   "locked": true
+  },
+  {
+   "key": "enum.category",
+   "type": "enum",
+   "value": [
+    {
+     "id": "family",
+     "label": "Family"
+    },
+    {
+     "id": "couples",
+     "label": "Couples"
+    },
+    {
+     "id": "work",
+     "label": "Work"
+    },
+    {
+     "id": "friends",
+     "label": "Friends"
+    },
+    {
+     "id": "community",
+     "label": "Community"
+    }
+   ],
+   "description": "Template categories (Library filters).",
+   "scope": [
+    "templates"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "enum.reminder_cadence",
+   "type": "enum",
+   "value": [
+    {
+     "id": "off",
+     "label": "Off"
+    },
+    {
+     "id": "gentle",
+     "label": "Gentle",
+     "hint": "Every 4 days"
+    },
+    {
+     "id": "standard",
+     "label": "Standard",
+     "hint": "Every 2 days"
+    }
+   ],
+   "description": "How often we nudge someone who has not answered.",
+   "scope": [
+    "sessions",
+    "emails"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "lexicon.party_labels",
+   "type": "lexicon",
+   "value": [
+    {
+     "label": "Brother",
+     "hint": "Family"
+    },
+    {
+     "label": "Sister",
+     "hint": "Family"
+    },
+    {
+     "label": "Sibling",
+     "hint": "Family"
+    },
+    {
+     "label": "Parent",
+     "hint": "Family"
+    },
+    {
+     "label": "Adult Child",
+     "hint": "Family"
+    },
+    {
+     "label": "Partner",
+     "hint": "Couples"
+    },
+    {
+     "label": "Spouse",
+     "hint": "Couples"
+    },
+    {
+     "label": "Co-Parent",
+     "hint": "Family"
+    },
+    {
+     "label": "Co-Founder",
+     "hint": "Work"
+    },
+    {
+     "label": "Business Partner",
+     "hint": "Work"
+    },
+    {
+     "label": "Manager",
+     "hint": "Work"
+    },
+    {
+     "label": "Teammate",
+     "hint": "Work"
+    },
+    {
+     "label": "Friend",
+     "hint": "Friends"
+    },
+    {
+     "label": "Roommate",
+     "hint": "Friends"
+    },
+    {
+     "label": "Neighbour",
+     "hint": "Community"
+    }
+   ],
+   "description": "Suggested party labels (type-ahead in the Template Builder and Stage 1).",
+   "scope": [
+    "templates",
+    "relationships",
+    "entity-display"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "lexicon.aspects",
+   "type": "lexicon",
+   "value": [
+    {
+     "label": "Contact Frequency",
+     "hint": "Brother–Sister",
+     "question": "How does how often you are in touch compare to what each wants?",
+     "low": "Far Short",
+     "high": "As Wanted"
+    },
+    {
+     "label": "Old Roles",
+     "hint": "Brother–Sister",
+     "question": "How much do old roles still decide how you treat each other?",
+     "low": "Entirely",
+     "high": "Not at All"
+    },
+    {
+     "label": "Showing Up",
+     "hint": "Brother–Sister",
+     "question": "When one of you needs something, how reliably does the other show up?",
+     "low": "Rarely",
+     "high": "Always"
+    },
+    {
+     "label": "Parent Decisions",
+     "hint": "Brother–Sister",
+     "question": "How well do you handle decisions about your parents together?",
+     "low": "Avoided or Fought",
+     "high": "Shared and Agreed"
+    },
+    {
+     "label": "Feeling Respected",
+     "hint": "Brother–Sister",
+     "question": "How much does each of you feel respected by the other?",
+     "low": "Not Much",
+     "high": "Fully"
+    },
+    {
+     "label": "Time Together",
+     "hint": "Partners",
+     "question": "How does the time you spend together compare to what each of you wants?",
+     "low": "Far Short",
+     "high": "As Wanted"
+    },
+    {
+     "label": "Money",
+     "hint": "Partners",
+     "question": "How well do you agree on how money is earned, saved and spent?",
+     "low": "Not at All",
+     "high": "Fully"
+    },
+    {
+     "label": "Chores",
+     "hint": "Partners",
+     "question": "How fair does the split of everyday jobs feel?",
+     "low": "Very Uneven",
+     "high": "Fair"
+    },
+    {
+     "label": "Decision Rights",
+     "hint": "Co-Founders",
+     "question": "How clear is who decides what?",
+     "low": "Unclear",
+     "high": "Clear and Agreed"
+    },
+    {
+     "label": "Pace",
+     "hint": "Co-Founders",
+     "question": "How well does the pace each of you works at fit the other?",
+     "low": "Out of Step",
+     "high": "In Step"
+    },
+    {
+     "label": "How We Disagree",
+     "hint": "Co-Founders",
+     "question": "When you disagree, how well do you work it out?",
+     "low": "Badly",
+     "high": "Well"
+    },
+    {
+     "label": "Independence",
+     "hint": "Parent and Adult Child",
+     "question": "How much room does each of you give the other to decide for themselves?",
+     "low": "Too Little",
+     "high": "Just Right"
+    }
+   ],
+   "description": "Aspect library. Picking one fills its question and its two scale ends.",
+   "scope": [
+    "aspects",
+    "templates"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "lexicon.name_patterns",
+   "type": "lexicon",
+   "value": [
+    {
+     "label": "{{relationship.title}}",
+     "hint": "Your own title (default)"
+    },
+    {
+     "label": "{{initiator.first}} and {{counterparty.first}}",
+     "hint": "First names"
+    },
+    {
+     "label": "{{initiator.first}} as {{initiator.label}} and {{counterparty.first}} as {{counterparty.label}}",
+     "hint": "Names and labels"
+    },
+    {
+     "label": "{{template.name}} · {{counterparty.first}}",
+     "hint": "Template and name"
+    }
+   ],
+   "description": "Ready-made Relationship Name patterns.",
+   "scope": [
+    "relationships",
+    "entity-display"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "lexicon.blame_words",
+   "type": "lexicon",
+   "value": [
+    "always",
+    "never",
+    "fault",
+    "lazy",
+    "selfish",
+    "should have"
+   ],
+   "description": "Words the Best Practice check flags in Aspect questions (they read as blame).",
+   "scope": [
+    "aspects",
+    "templates"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.sealed",
+   "type": "pattern",
+   "value": "Your answers stay hidden from each other until you have both answered.",
+   "description": "Sealed-answer promise (settled copy, Counterparty Joined email).",
+   "scope": [
+    "micro-copy",
+    "emails",
+    "opinions"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.sealed_short",
+   "type": "pattern",
+   "value": "Private until you both finish.",
+   "description": "Short sealed-answer line on the Assessment.",
+   "scope": [
+    "micro-copy",
+    "assessments"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.trial_starts",
+   "type": "pattern",
+   "value": "Your {{trial.days}}-day free trial starts when {{counterparty.first}} accepts.",
+   "description": "Trial anchor (Initiator only).",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.then_price",
+   "type": "pattern",
+   "value": "Then {{plan.price}} a {{plan.period}}, only if you add a card.",
+   "description": "After-trial line (#1261). Initiator only.",
+   "scope": [
+    "micro-copy"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.never_charged",
+   "type": "pattern",
+   "value": "The person you invite is never charged.",
+   "description": "Initiator-facing reassurance.",
+   "scope": [
+    "micro-copy"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.nothing_lost",
+   "type": "pattern",
+   "value": "Nothing was deleted. Everything you both answered is saved.",
+   "description": "Pause reassurance.",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.no_sell",
+   "type": "pattern",
+   "value": "We never sell your data or show it to advertisers.",
+   "description": "Trust line, site-wide.",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.come_back",
+   "type": "pattern",
+   "value": "To come back, use the link in your invitation email.",
+   "description": "Counterparty return line (#1354).",
+   "scope": [
+    "micro-copy"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.aspect_locked_help",
+   "type": "pattern",
+   "value": "This name comes from the template and can’t be changed here.",
+   "description": "Aspect title help line (#1426).",
+   "scope": [
+    "micro-copy",
+    "aspects"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "copy.template_not_found",
+   "type": "pattern",
+   "value": "We couldn’t find that template.",
+   "description": "Template-not-found heading copy (#1261).",
+   "scope": [
+    "micro-copy",
+    "templates"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "display.relationship_name",
+   "type": "pattern",
+   "value": "{{relationship.title}}",
+   "description": "How a relationship is named on cards, lists and emails. Pick a pattern from lexicon.name_patterns or type your own.",
+   "scope": [
+    "entity-display",
+    "relationships",
+    "emails"
+   ],
+   "owner": "cpo",
+   "example": "{{initiator.first}} as {{initiator.label}} and {{counterparty.first}} as {{counterparty.label}}"
+  },
+  {
+   "key": "display.with_line",
+   "type": "pattern",
+   "value": "With {{counterparty.first}} · {{template.name}}",
+   "description": "Second line on a relationship card.",
+   "scope": [
+    "entity-display"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "display.person",
+   "type": "pattern",
+   "value": "{{first}} {{last|initials}}.",
+   "description": "How another member is shown to people outside a relationship (first name and initial).",
+   "scope": [
+    "entity-display"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "email.from_name",
+   "type": "constant",
+   "value": "AlignSynch",
+   "description": "Sender name on every email.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "email.footer",
+   "type": "pattern",
+   "value": "You get this because you have an AlignSynch account. {{copy.no_sell}}",
+   "description": "Footer line on every email.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "cpo"
+  },
+  {
+   "key": "support.url",
+   "type": "constant",
+   "value": "alignsynch.com/support",
+   "description": "Where help links go.",
+   "scope": [
+    "emails",
+    "micro-copy"
+   ],
+   "owner": "cpo"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+%% Download Your Data · v2.2.0 · generated from flows/data-export.json
+flowchart TD
+  t(["Request Export"])
+  b["Build ZIP (Answers, Results, Chat, Templates, Account)"]
+  e>"Export Ready"]
+  d(["Download (Signed In)"])
+  t --> b
+  b --> e
+  e --> d

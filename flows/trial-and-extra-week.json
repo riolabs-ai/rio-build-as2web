@@ -1,0 +1,217 @@
+{
+ "id": "trial-and-extra-week",
+ "name": "Free Trial and Extra Week",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "PM (pricing) · CPO (copy)",
+ "trigger": "Counterparty accepts",
+ "purpose": "7 free days start on accept; reminder 2 days before; no card means Stage 6 pauses with nothing lost; one free Extra Week.",
+ "config": [
+  {
+   "key": "trial_days",
+   "label": "Trial Days",
+   "type": "token",
+   "default": "{{trial.days}}",
+   "help": "PM locked.",
+   "locked": true
+  },
+  {
+   "key": "extra_days",
+   "label": "Extra Week Days",
+   "type": "token",
+   "default": "{{extra_week.days}}",
+   "help": "PM locked.",
+   "locked": true
+  },
+  {
+   "key": "reminder_days",
+   "label": "Reminder Before End (Days)",
+   "type": "number",
+   "default": 2,
+   "help": ""
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Counterparty Accepted",
+   "next": [
+    {
+     "to": "tr"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "type": "state",
+   "label": "Free Trial (7 Days)",
+   "screen": "bill-trial",
+   "next": [
+    {
+     "to": "te"
+    }
+   ]
+  },
+  {
+   "id": "te",
+   "type": "email",
+   "label": "Trial Ending (2 Days Before)",
+   "email": "trial-ending",
+   "next": [
+    {
+     "to": "card1"
+    }
+   ]
+  },
+  {
+   "id": "card1",
+   "type": "decision",
+   "label": "Card Added by Day 7?",
+   "next": [
+    {
+     "to": "paid",
+     "when": "yes"
+    },
+    {
+     "to": "p1",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "type": "state",
+   "label": "Stage 6 Paused",
+   "screen": "rd-trial-ended-i",
+   "next": [
+    {
+     "to": "pe"
+    }
+   ]
+  },
+  {
+   "id": "pe",
+   "type": "email",
+   "label": "Paused Emails (Both)",
+   "email": "paused-initiator",
+   "next": [
+    {
+     "to": "ew"
+    }
+   ]
+  },
+  {
+   "id": "ew",
+   "type": "decision",
+   "label": "Take Extra Week?",
+   "next": [
+    {
+     "to": "xw",
+     "when": "yes"
+    },
+    {
+     "to": "wait",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "xw",
+   "type": "state",
+   "label": "Extra Week (7 Days)",
+   "screen": "bill-extra",
+   "email": "extra-week-started",
+   "next": [
+    {
+     "to": "xe"
+    }
+   ]
+  },
+  {
+   "id": "xe",
+   "type": "email",
+   "label": "Extra Week Ending",
+   "email": "extra-week-ending",
+   "next": [
+    {
+     "to": "card2"
+    }
+   ]
+  },
+  {
+   "id": "card2",
+   "type": "decision",
+   "label": "Card Added?",
+   "next": [
+    {
+     "to": "paid",
+     "when": "yes"
+    },
+    {
+     "to": "p2",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "type": "state",
+   "label": "Paused After Extra Week",
+   "screen": "rd-paused-i",
+   "next": [
+    {
+     "to": "wait"
+    }
+   ]
+  },
+  {
+   "id": "wait",
+   "type": "end",
+   "label": "Paused · Add a Card Any Time",
+   "next": []
+  },
+  {
+   "id": "paid",
+   "type": "end",
+   "label": "Card Added → Renewal Flow",
+   "screen": "bill-card-added",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "emails": [
+   "trial-ending",
+   "paused-initiator",
+   "paused-counterparty",
+   "extra-week-started",
+   "extra-week-ending"
+  ],
+  "screens": [
+   "bill-trial",
+   "bill-extra",
+   "rd-trial-ended-i",
+   "rd-trial-ended-c",
+   "rd-extra-week",
+   "rd-paused-i",
+   "rd-paused-c"
+  ],
+  "tokens": [
+   "trial.days",
+   "extra_week.days",
+   "copy.nothing_lost"
+  ]
+ },
+ "tests": [
+  {
+   "given": "Invite sent but not accepted",
+   "when": "7 days pass",
+   "then": "no trial has started and nothing pauses"
+  },
+  {
+   "given": "Trial ended without a card",
+   "when": "the Counterparty opens the relationship",
+   "then": "they see Paused with no reason"
+  }
+ ]
+}

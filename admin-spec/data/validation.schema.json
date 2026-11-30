@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alignsynch/admin-project-spec/validation.schema.json",
+  "title": "Project Spec 2.0 · Validation",
+  "type": "object",
+  "required": ["version", "release", "main", "generatedAt", "source", "quotesIncluded", "rows"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "release": { "type": "string", "examples": ["2.0.0-rc1.2"] },
+    "main": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "generatedAt": { "type": "string", "format": "date" },
+    "source": {
+      "type": "object", "required": ["file", "sha256"], "additionalProperties": false,
+      "properties": { "file": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" } }
+    },
+    "quotesIncluded": { "type": "boolean", "description": "true only in private storage; the public repo copy is always false" },
+    "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "required": ["id", "section", "group", "check", "status", "requirement", "definitionOfDone", "today", "release", "evidence", "parity", "review", "approval"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^(WEB|APP|ADMIN|OPS)-\\d{2}$|^B-\\d{2}$" },
+        "section": { "enum": ["Unfinished Work: TBD", "Over-Spec Deliverables in v2.0", "Under-Spec or Moved to a Future Version", "Delivered as Specified"] },
+        "group": { "type": "string" },
+        "check": { "enum": ["☑", "◐", "☐", "→"] },
+        "status": { "enum": ["Delivered", "Over-Delivered", "Partial", "Offset", "Tentative", "Out of Scope"] },
+        "pdfPages": { "type": ["string", "null"] },
+        "quote": { "type": ["string", "null"], "description": "NDA text. null unless quotesIncluded" },
+        "requirement": { "type": "string" },
+        "definitionOfDone": { "type": "string" },
+        "today": { "type": "string" },
+        "release": {
+          "type": "object", "required": ["v200", "rc2", "rc3", "beta"], "additionalProperties": false,
+          "properties": { "v200": { "type": "string" }, "rc2": { "type": "string" }, "rc3": { "type": "string" }, "beta": { "type": "string" } }
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "object", "required": ["kind", "ref"], "additionalProperties": false,
+            "properties": { "kind": { "enum": ["code", "docs"] }, "ref": { "type": "string" } } }
+        },
+        "parity": { "enum": ["Yes", "No", "n.a."] },
+        "parityBasis": { "type": "string" },
+        "review": { "type": "object", "properties": { "pm": { "type": "string" }, "design": { "type": "string" } } },
+        "approval": { "type": "object", "properties": { "jaden": { "type": "string" }, "walt": { "type": "string" } } },
+        "next": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

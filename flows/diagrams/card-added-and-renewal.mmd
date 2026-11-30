@@ -1,0 +1,18 @@
+%% Card Added and Monthly Renewal · v2.2.0 · generated from flows/card-added-and-renewal.json
+flowchart TD
+  t(["Card Saved"])
+  c["Charge When Free Period Ends"]
+  ok{"Charge OK?"}
+  r>"Receipt"]
+  live[("Live · Paid")]
+  rr>"Renewal Reminder (3 Days)"]
+  c2["Monthly Charge"]
+  d(["Dunning Flow"])
+  t --> c
+  c --> ok
+  ok -->|yes| r
+  ok -->|no| d
+  r --> live
+  live --> rr
+  rr --> c2
+  c2 --> ok

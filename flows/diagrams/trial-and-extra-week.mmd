@@ -1,0 +1,29 @@
+%% Free Trial and Extra Week · v2.2.0 · generated from flows/trial-and-extra-week.json
+flowchart TD
+  t(["Counterparty Accepted"])
+  tr[("Free Trial (7 Days)")]
+  te>"Trial Ending (2 Days Before)"]
+  card1{"Card Added by Day 7?"}
+  p1[("Stage 6 Paused")]
+  pe>"Paused Emails (Both)"]
+  ew{"Take Extra Week?"}
+  xw[("Extra Week (7 Days)")]
+  xe>"Extra Week Ending"]
+  card2{"Card Added?"}
+  p2[("Paused After Extra Week")]
+  wait(["Paused · Add a Card Any Time"])
+  paid(["Card Added → Renewal Flow"])
+  t --> tr
+  tr --> te
+  te --> card1
+  card1 -->|yes| paid
+  card1 -->|no| p1
+  p1 --> pe
+  pe --> ew
+  ew -->|yes| xw
+  ew -->|no| wait
+  xw --> xe
+  xe --> card2
+  card2 -->|yes| paid
+  card2 -->|no| p2
+  p2 --> wait

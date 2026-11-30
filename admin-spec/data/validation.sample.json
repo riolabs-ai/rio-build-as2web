@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "release": "2.0.0-rc1.2",
+  "main": "601ce26",
+  "generatedAt": "2026-11-19",
+  "source": {
+    "file": "spec-scope-v2/VALIDATION.csv",
+    "sha256": "b9cd94bcd21dd1a3564a27d3f53fbb8d31b718fd25a62d0bb6ffc4966abb1916"
+  },
+  "quotesIncluded": false,
+  "rows": [
+    {
+      "id": "APP-46",
+      "section": "Unfinished Work: TBD",
+      "group": "Plans and Billing",
+      "check": "◐",
+      "status": "Partial",
+      "pdfPages": "p85",
+      "quote": null,
+      "requirement": "A billing page with plan, status, invoices and card.",
+      "definitionOfDone": "Payment tab shows plan, trial or renewal state, card and invoice access.",
+      "today": "Payment tab shows plan, trial state and after-trial price. Invoice access was not evidenced.",
+      "release": {
+        "v200": "Fills Gap · R1",
+        "rc2": "R1",
+        "rc3": "—",
+        "beta": "—"
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "app/(mainlayout)/dashboard/payment/page.tsx:2"
+        },
+        {
+          "kind": "docs",
+          "ref": "guides/initiator/payment.md"
+        }
+      ],
+      "parity": "Yes",
+      "parityBasis": "Docs page and main citation both verified on disk at 601ce26",
+      "review": {
+        "pm": "Pending",
+        "design": "Pending"
+      },
+      "approval": {
+        "jaden": "Pending",
+        "walt": "Pending"
+      },
+      "next": "Show invoice/receipt link (provider portal) on the Payment tab, or record that the provider emails receipts.",
+      "note": null
+    },
+    {
+      "id": "APP-49",
+      "section": "Unfinished Work: TBD",
+      "group": "Coaches and Professionals",
+      "check": "☐",
+      "status": "Tentative",
+      "pdfPages": "p38, p142",
+      "quote": null,
+      "requirement": "The Initiator can invite a Coach who reads the relationship and gets copied on emails.",
+      "definitionOfDone": "Relationship has Invite Coach; the coach joins read-only and is CC'd.",
+      "today": "Back-end scaffold only: invite/claim/revoke in the store and a read-only coach state; no screen sends it.",
+      "release": {
+        "v200": "Fills Gap · R1",
+        "rc2": "R1",
+        "rc3": "—",
+        "beta": "—"
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "lib/flow/store.ts:3525"
+        },
+        {
+          "kind": "code",
+          "ref": "lib/flow/answer-gate.ts:105"
+        }
+      ],
+      "parity": "n.a.",
+      "parityBasis": "Needs both a docs page and a main citation; this row has only one",
+      "review": {
+        "pm": "Pending",
+        "design": "Pending"
+      },
+      "approval": {
+        "jaden": "Pending",
+        "walt": "Pending"
+      },
+      "next": "Walt decides whether Coach invite is in 2.0 (scaffold exists).",
+      "note": "Needs a decision on whether coaches are in 2.0."
+    },
+    {
+      "id": "WEB-08",
+      "section": "Unfinished Work: TBD",
+      "group": "Website",
+      "check": "◐",
+      "status": "Partial",
+      "pdfPages": "p81, p98",
+      "quote": null,
+      "requirement": "Public pages carry titles, descriptions, social cards and are indexable; internal pages are not.",
+      "definitionOfDone": "Each public route has a title and description; OG image renders; admin routes are noindex; a sitemap lists public routes.",
+      "today": "Per-page metadata, OpenGraph image and noindex on admin pages exist. No sitemap/robots route was found under `app/`.",
+      "release": {
+        "v200": "Fills Gap · R1",
+        "rc2": "R1",
+        "rc3": "—",
+        "beta": "—"
+      },
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "app/layout.tsx:63"
+        },
+        {
+          "kind": "code",
+          "ref": "app/(mainlayout)/admin/docs/page.tsx:46"
+        }
+      ],
+      "parity": "n.a.",
+      "parityBasis": "Needs both a docs page and a main citation; this row has only one",
+      "review": {
+        "pm": "Pending",
+        "design": "Pending"
+      },
+      "approval": {
+        "jaden": "Pending",
+        "walt": "Pending"
+      },
+      "next": "Add `app/sitemap.ts` and `app/robots.ts` for the public routes.",
+      "note": null
+    }
+  ]
+}

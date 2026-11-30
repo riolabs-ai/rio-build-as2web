@@ -1,0 +1,107 @@
+{
+ "$schema": "./registry.schema.json",
+ "level": "user",
+ "version": "2.2.0",
+ "description": "A member’s own defaults and preferences.",
+ "tokens": [
+  {
+   "key": "user.display_relationship_name",
+   "type": "pattern",
+   "value": "{{display.relationship_name}}",
+   "description": "Your own Relationship Name pattern. Leave as is to follow the product default.",
+   "scope": [
+    "entity-display"
+   ],
+   "owner": "user"
+  },
+  {
+   "key": "user.default_mode",
+   "type": "enum-choice",
+   "value": "basic",
+   "description": "Opinion mode new templates start in.",
+   "scope": [
+    "templates"
+   ],
+   "owner": "user",
+   "enum": "enum.mode"
+  },
+  {
+   "key": "user.default_tolerance",
+   "type": "enum-choice",
+   "value": "standard",
+   "description": "Alignment Tolerance new templates start with.",
+   "scope": [
+    "templates"
+   ],
+   "owner": "user",
+   "enum": "enum.alignment_tolerance"
+  },
+  {
+   "key": "user.default_reminders",
+   "type": "enum-choice",
+   "value": "standard",
+   "description": "Reminder cadence for people you invite.",
+   "scope": [
+    "sessions",
+    "emails"
+   ],
+   "owner": "user",
+   "enum": "enum.reminder_cadence"
+  },
+  {
+   "key": "user.my_label",
+   "type": "variable",
+   "value": "",
+   "description": "The label you usually use for yourself. Empty means the template decides.",
+   "scope": [
+    "templates",
+    "entity-display"
+   ],
+   "owner": "user"
+  },
+  {
+   "key": "user.invite_note",
+   "type": "pattern",
+   "value": "Hi {{counterparty.first}}, I’d like us to try this together.",
+   "description": "Starting text for the invite note.",
+   "scope": [
+    "emails",
+    "relationships"
+   ],
+   "owner": "user"
+  },
+  {
+   "key": "user.greeting",
+   "type": "pattern",
+   "value": "Welcome Back, {{initiator.first}}",
+   "description": "Start page greeting.",
+   "scope": [
+    "micro-copy"
+   ],
+   "owner": "user"
+  },
+  {
+   "key": "user.date_format",
+   "type": "enum-choice",
+   "value": "MMM D, YYYY",
+   "description": "Date format.",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "user",
+   "enum": null
+  },
+  {
+   "key": "user.time_zone",
+   "type": "variable",
+   "value": "America/Sao_Paulo",
+   "description": "Time zone for dates and reminders.",
+   "scope": [
+    "micro-copy",
+    "emails"
+   ],
+   "owner": "user"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "data-export",
+ "name": "Download Your Data",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "CPO · Engineering",
+ "trigger": "Member presses Request Export",
+ "purpose": "A readable ZIP (JSON, CSV, guide) within minutes; link needs sign-in and expires.",
+ "config": [
+  {
+   "key": "link_days",
+   "label": "Link Works For (Days)",
+   "type": "token",
+   "default": "{{retention.export_link_days}}",
+   "help": "PM open."
+  },
+  {
+   "key": "formats",
+   "label": "Formats",
+   "type": "list",
+   "default": [
+    "json",
+    "csv"
+   ],
+   "help": ""
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Request Export",
+   "screen": "set2-data",
+   "next": [
+    {
+     "to": "b"
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "type": "action",
+   "label": "Build ZIP (Answers, Results, Chat, Templates, Account)",
+   "next": [
+    {
+     "to": "e"
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "type": "email",
+   "label": "Export Ready",
+   "email": "export-ready",
+   "next": [
+    {
+     "to": "d"
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "type": "end",
+   "label": "Download (Signed In)",
+   "screen": "set2-export-ready",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "emails": [
+   "export-ready"
+  ],
+  "screens": [
+   "set2-data",
+   "set2-export-ready"
+  ]
+ },
+ "tests": []
+}

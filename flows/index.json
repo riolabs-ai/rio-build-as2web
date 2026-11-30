@@ -1,0 +1,65 @@
+{
+ "version": "2.2.0",
+ "flows": [
+  {
+   "id": "create-relationship",
+   "name": "Create New Relationship",
+   "status": "in-review",
+   "owner": "CPO (UX) · PM (scope)"
+  },
+  {
+   "id": "sign-up-and-verify",
+   "name": "Sign Up and Verify",
+   "status": "in-review",
+   "owner": "CPO"
+  },
+  {
+   "id": "sign-in-security",
+   "name": "Sign In and Account Security",
+   "status": "in-review",
+   "owner": "CPO · Engineering"
+  },
+  {
+   "id": "counterparty-invite-and-join",
+   "name": "Invite and Join",
+   "status": "in-review",
+   "owner": "CPO · PM (expiry)"
+  },
+  {
+   "id": "trial-and-extra-week",
+   "name": "Free Trial and Extra Week",
+   "status": "in-review",
+   "owner": "PM (pricing) · CPO (copy)"
+  },
+  {
+   "id": "card-added-and-renewal",
+   "name": "Card Added and Monthly Renewal",
+   "status": "in-review",
+   "owner": "PM · CPO"
+  },
+  {
+   "id": "failed-payment-dunning",
+   "name": "Failed Payment (Dunning)",
+   "status": "in-review",
+   "owner": "PM (retry schedule) · CPO (copy)"
+  },
+  {
+   "id": "cancel-and-win-back",
+   "name": "Cancel, Win-Back and Reactivate",
+   "status": "in-review",
+   "owner": "PM (offers) · CPO"
+  },
+  {
+   "id": "data-export",
+   "name": "Download Your Data",
+   "status": "in-review",
+   "owner": "CPO · Engineering"
+  },
+  {
+   "id": "account-deletion",
+   "name": "Account Deletion With Grace Period",
+   "status": "in-review",
+   "owner": "PM (retention) · CPO"
+  }
+ ]
+}

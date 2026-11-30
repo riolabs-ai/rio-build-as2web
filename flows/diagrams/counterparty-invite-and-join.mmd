@@ -1,0 +1,33 @@
+%% Invite and Join · v2.2.0 · generated from flows/counterparty-invite-and-join.json
+flowchart TD
+  t(["Invitation Email"])
+  open{"Opened Before Expiry?"}
+  rem>"Reminder (2 Days Before)"]
+  exp["Expired Screen; Tell the Initiator"]
+  exm>"Invite Expired (Initiator)"]
+  j1["Join Step 1 · Landing"]
+  dec{"Accept?"}
+  dl(["Declined (One Click)"])
+  j2["Step 2 · Sign Up or Sign In"]
+  cs["Consent Screen"]
+  acc[("Accepted · Trial Starts (Initiator Only)")]
+  cj>"Counterparty Joined (to Initiator)"]
+  cf["Counterparty First Run"]
+  y(["Both Can Answer"])
+  x(["Back to Draft"])
+  t --> open
+  open -->|yes| j1
+  open -->|not yet| rem
+  open -->|expired| exp
+  rem --> open
+  exp --> exm
+  exm --> x
+  j1 --> dec
+  dec -->|accept| j2
+  dec -->|decline| dl
+  j2 --> cs
+  cs --> acc
+  acc --> cj
+  acc --> cf
+  cj --> y
+  cf --> y

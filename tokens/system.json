@@ -1,0 +1,351 @@
+{
+ "$schema": "./registry.schema.json",
+ "level": "system",
+ "version": "2.2.0",
+ "description": "Runtime variables. Values are the prototype sample data.",
+ "tokens": [
+  {
+   "key": "initiator.first",
+   "type": "variable",
+   "value": "Marcus",
+   "description": "First name of the person who set up the relationship.",
+   "scope": [
+    "relationships",
+    "emails",
+    "entity-display"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "initiator.last",
+   "type": "variable",
+   "value": "Reyes",
+   "description": "Last name of the Initiator.",
+   "scope": [
+    "entity-display"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "initiator.email",
+   "type": "variable",
+   "value": "marcus.reyes@example.com",
+   "description": "Initiator sign-in email.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "initiator.label",
+   "type": "variable",
+   "value": "Brother",
+   "description": "The Initiator’s party label in this relationship.",
+   "scope": [
+    "relationships",
+    "entity-display"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "counterparty.first",
+   "type": "variable",
+   "value": "Elena",
+   "description": "First name of the invited person.",
+   "scope": [
+    "relationships",
+    "emails",
+    "entity-display"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "counterparty.last",
+   "type": "variable",
+   "value": "Reyes",
+   "description": "Last name of the Counterparty.",
+   "scope": [
+    "entity-display"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "counterparty.email",
+   "type": "variable",
+   "value": "elena.reyes@example.com",
+   "description": "Where the invite went.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "counterparty.label",
+   "type": "variable",
+   "value": "Sister",
+   "description": "The Counterparty’s party label.",
+   "scope": [
+    "relationships",
+    "entity-display"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "relationship.title",
+   "type": "variable",
+   "value": "Staying Close Through Busy Seasons",
+   "description": "Title typed at Stage 1.",
+   "scope": [
+    "relationships",
+    "entity-display",
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "template.name",
+   "type": "variable",
+   "value": "Brother–Sister",
+   "description": "Template the relationship came from.",
+   "scope": [
+    "templates",
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "template.aspect_count",
+   "type": "variable",
+   "value": 5,
+   "description": "Number of Aspects.",
+   "scope": [
+    "templates",
+    "aspects"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "session.round",
+   "type": "variable",
+   "value": "Round 1",
+   "description": "Current assessment round.",
+   "scope": [
+    "sessions",
+    "assessments"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "gap.widest",
+   "type": "variable",
+   "value": "Parent Decisions",
+   "description": "Aspect with the widest Gap (the Next Step).",
+   "scope": [
+    "gap-analysis",
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "gap.summary",
+   "type": "variable",
+   "value": "1 In Synch · 2 Small Gap · 2 Gap",
+   "description": "Result summary line.",
+   "scope": [
+    "gap-analysis",
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "invite.url",
+   "type": "variable",
+   "value": "alignsynch.com/join/k7Q2",
+   "description": "Personal invite link.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "invite.note",
+   "type": "variable",
+   "value": "Hi Elena, I’d like us to try this together. No pressure, just curious where we land.",
+   "description": "Personal note on the invite (#1431).",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "invite.expires",
+   "type": "variable",
+   "value": "Nov 30, 2026",
+   "description": "Invite expiry date.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "trial.end_date",
+   "type": "variable",
+   "value": "Nov 19, 2026",
+   "description": "Trial end date (Initiator only).",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "trial.days_left",
+   "type": "variable",
+   "value": 3,
+   "description": "Trial days left (Initiator only).",
+   "scope": [
+    "micro-copy"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "extra_week.end_date",
+   "type": "variable",
+   "value": "Nov 26, 2026",
+   "description": "Extra Week end date (Initiator only).",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "billing.card",
+   "type": "variable",
+   "value": "Visa ending 4242",
+   "description": "Card on file (Initiator only).",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "billing.next_date",
+   "type": "variable",
+   "value": "Dec 19, 2026",
+   "description": "Next renewal date.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "billing.retry_date",
+   "type": "variable",
+   "value": "Dec 21, 2026",
+   "description": "Next retry after a failed charge.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "billing.pause_date",
+   "type": "variable",
+   "value": "Dec 26, 2026",
+   "description": "Date Stage 6 pauses if the card keeps failing.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "billing.receipt_no",
+   "type": "variable",
+   "value": "AS-2026-0419",
+   "description": "Receipt number.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "account.deletion_date",
+   "type": "variable",
+   "value": "Dec 16, 2026",
+   "description": "When a scheduled deletion runs.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "export.ready_until",
+   "type": "variable",
+   "value": "Nov 23, 2026",
+   "description": "Last day the export link works.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "security.device",
+   "type": "variable",
+   "value": "Chrome on Mac",
+   "description": "Device of a new sign-in.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "security.place",
+   "type": "variable",
+   "value": "São Paulo, Brazil",
+   "description": "Approximate place of a new sign-in (city level only).",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "security.when",
+   "type": "variable",
+   "value": "Nov 16, 2026 at 9:41 AM",
+   "description": "Time of a new sign-in.",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "auth.code",
+   "type": "variable",
+   "value": "482 913",
+   "description": "One-time code in sign-in emails (sample).",
+   "scope": [
+    "emails"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "first",
+   "type": "variable",
+   "value": "Elena",
+   "description": "Generic first name used by display.person.",
+   "scope": [
+    "entity-display"
+   ],
+   "owner": "system"
+  },
+  {
+   "key": "last",
+   "type": "variable",
+   "value": "Reyes",
+   "description": "Generic last name used by display.person.",
+   "scope": [
+    "entity-display"
+   ],
+   "owner": "system"
+  }
+ ]
+}

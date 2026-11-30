@@ -1,0 +1,19 @@
+{
+ "description": "PIN entry is a convenience gate for the review layer, not security: this repo is public, and anyone can read this file or edit localStorage. Hashes are salted SHA-256 of \"<salt>:<pin>\". PINs are shared with reviewers out of band and never written in this repo.",
+ "reviewers": [
+  {
+   "id": "jaden",
+   "name": "Jaden Black",
+   "role": "Owner",
+   "salt": "ff3ac675faed",
+   "pin_sha256": "1931446186dc23200f9c77e85347560f8c0d85975806d05296fd03190ecd1d4c"
+  },
+  {
+   "id": "walt",
+   "name": "Walt Johnson",
+   "role": "Stakeholder",
+   "salt": "b42604c015aa",
+   "pin_sha256": "8e4cc9eab128e5a377ef7e5a818291b8e9c3f4c0405ed98ed84d06bd26ab1ae2"
+  }
+ ]
+}

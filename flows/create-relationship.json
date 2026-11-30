@@ -1,0 +1,245 @@
+{
+ "id": "create-relationship",
+ "name": "Create New Relationship",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "CPO (UX) · PM (scope)",
+ "trigger": "Initiator picks a template or presses Create Relationship",
+ "purpose": "From a template to a sent invite in under 3 minutes, with every field pre-filled from the template, the token registry and saved preferences.",
+ "config": [
+  {
+   "key": "assistant_default",
+   "label": "Open the Assistant by Default",
+   "type": "boolean",
+   "default": true,
+   "help": "Template page CTA opens the onboarding modal and assisted wizard."
+  },
+  {
+   "key": "quick_fields",
+   "label": "Fields Asked in the Modal",
+   "type": "list",
+   "default": [
+    "their_first",
+    "my_label",
+    "their_label",
+    "name"
+   ],
+   "help": "Everything else is pre-filled."
+  },
+  {
+   "key": "name_pattern",
+   "label": "Default Relationship Name",
+   "type": "token",
+   "default": "{{display.relationship_name}}",
+   "help": "Token or pattern."
+  },
+  {
+   "key": "aspect_range",
+   "label": "Recommended Aspects",
+   "type": "range",
+   "default": [
+    4,
+    6
+   ],
+   "help": "Best Practice Check bounds."
+  },
+  {
+   "key": "autosave_seconds",
+   "label": "Autosave Every (Seconds)",
+   "type": "number",
+   "default": 2,
+   "help": "Draft saves while typing."
+  },
+  {
+   "key": "remember_settings",
+   "label": "Remember Stage 2 Choices",
+   "type": "boolean",
+   "default": true,
+   "help": "Saves Mode, Tolerance and Reminders as user defaults."
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Template Picked",
+   "screen": "pub-template-page",
+   "next": [
+    {
+     "to": "m"
+    }
+   ]
+  },
+  {
+   "id": "m",
+   "type": "action",
+   "label": "Onboarding Modal · 3 Quick Fields",
+   "screen": "onb-modal",
+   "next": [
+    {
+     "to": "signed"
+    }
+   ]
+  },
+  {
+   "id": "signed",
+   "type": "decision",
+   "label": "Signed In?",
+   "next": [
+    {
+     "to": "s1",
+     "when": "yes"
+    },
+    {
+     "to": "acct",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "acct",
+   "type": "action",
+   "label": "Stage 4 Account (Sign Up or Sign In)",
+   "screen": "wiz-s4",
+   "next": [
+    {
+     "to": "s1"
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "type": "action",
+   "label": "Stage 1 Details (Pre-Filled)",
+   "screen": "onb-assist-s1",
+   "next": [
+    {
+     "to": "s2"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "action",
+   "label": "Stage 2 Settings (Defaults)",
+   "screen": "onb-assist-s2",
+   "next": [
+    {
+     "to": "s3"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "action",
+   "label": "Stage 3 Aspects + Best Practice Check",
+   "screen": "onb-assist-s3",
+   "next": [
+    {
+     "to": "bp"
+    }
+   ]
+  },
+  {
+   "id": "bp",
+   "type": "decision",
+   "label": "Check Passes?",
+   "next": [
+    {
+     "to": "s5",
+     "when": "pass or tip"
+    },
+    {
+     "to": "s3",
+     "when": "to fix"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "type": "action",
+   "label": "Stage 5 Invite (Note, Preview)",
+   "screen": "onb-assist-s5",
+   "next": [
+    {
+     "to": "send"
+    }
+   ]
+  },
+  {
+   "id": "send",
+   "type": "email",
+   "label": "Send Invitation",
+   "email": "invitation",
+   "next": [
+    {
+     "to": "st"
+    }
+   ]
+  },
+  {
+   "id": "st",
+   "type": "state",
+   "label": "State: Invite Sent",
+   "screen": "rd-invited",
+   "next": [
+    {
+     "to": "end"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "label": "Hand Off to Invite and Join",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "schema": [
+   "schema/relationship-template.schema.json"
+  ],
+  "tokens": [
+   "display.relationship_name",
+   "user.my_label",
+   "user.default_mode",
+   "user.default_tolerance",
+   "user.invite_note",
+   "copy.trial_starts"
+  ],
+  "emails": [
+   "invitation"
+  ],
+  "screens": [
+   "pub-templates",
+   "pub-template-page",
+   "onb-modal",
+   "onb-assist-s1",
+   "onb-assist-s2",
+   "onb-assist-s3",
+   "onb-assist-s4",
+   "onb-assist-s5",
+   "rd-invited"
+  ],
+  "content": [
+   "ONBOARDING-EVAL.md"
+  ]
+ },
+ "tests": [
+  {
+   "given": "A signed-in Initiator with saved label Brother",
+   "when": "they open the modal from Brother–Sister",
+   "then": "\"You Are Their\" shows Brother and Stage 2 shows their saved Tolerance"
+  },
+  {
+   "given": "Stage 3 with 2 Aspects on",
+   "when": "they press Continue",
+   "then": "the check shows To Fix and Continue stays on Stage 3"
+  },
+  {
+   "given": "Stage 5",
+   "when": "they press Send Invite",
+   "then": "the Invitation email is sent and the trial has NOT started"
+  }
+ ]
+}

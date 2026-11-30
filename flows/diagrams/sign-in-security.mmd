@@ -1,0 +1,27 @@
+%% Sign In and Account Security · v2.2.0 · generated from flows/sign-in-security.json
+flowchart TD
+  t(["Sign In Screen"])
+  how{"Method"}
+  pw{"Password Matches?"}
+  err["Neutral Error; Count Tries"]
+  ml>"Send Sign-In Link + Code"]
+  fp>"Send Reset Link (Same Answer Either Way)"]
+  rp["Choose New Password; Sign Out Others"]
+  pc>"Password Changed Email"]
+  dev{"New Device?"}
+  al>"New Sign-In Alert"]
+  in(["Signed In"])
+  t --> how
+  how -->|password| pw
+  how -->|email link| ml
+  how -->|forgot| fp
+  pw -->|yes| dev
+  pw -->|no| err
+  err --> t
+  ml --> dev
+  fp --> rp
+  rp --> pc
+  pc --> t
+  dev -->|yes| al
+  dev -->|no| in
+  al --> in

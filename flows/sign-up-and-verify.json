@@ -1,0 +1,145 @@
+{
+ "id": "sign-up-and-verify",
+ "name": "Sign Up and Verify",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "CPO",
+ "trigger": "Visitor signs up without a template",
+ "purpose": "Create an account, confirm the email, land on a first-run checklist.",
+ "config": [
+  {
+   "key": "verify_link_hours",
+   "label": "Confirm Link Works For (Hours)",
+   "type": "number",
+   "default": 24,
+   "help": ""
+  },
+  {
+   "key": "allow_unverified_setup",
+   "label": "Allow Setup Before Confirming",
+   "type": "boolean",
+   "default": true,
+   "help": "Invites are held until the email is confirmed."
+  },
+  {
+   "key": "news_default",
+   "label": "Product News Default",
+   "type": "boolean",
+   "default": false,
+   "help": "Off by default (consent)."
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Sign Up Submitted",
+   "screen": "auth-sign-up",
+   "next": [
+    {
+     "to": "v"
+    }
+   ]
+  },
+  {
+   "id": "v",
+   "type": "email",
+   "label": "Send Confirm Email",
+   "email": "verify-email",
+   "next": [
+    {
+     "to": "w"
+    }
+   ]
+  },
+  {
+   "id": "w",
+   "type": "wait",
+   "label": "Wait for Click (24 h)",
+   "screen": "auth-verify",
+   "next": [
+    {
+     "to": "ok",
+     "when": "clicked"
+    },
+    {
+     "to": "re",
+     "when": "not yet"
+    }
+   ]
+  },
+  {
+   "id": "re",
+   "type": "action",
+   "label": "Resend From Screen",
+   "next": [
+    {
+     "to": "w"
+    }
+   ]
+  },
+  {
+   "id": "ok",
+   "type": "state",
+   "label": "Email Confirmed",
+   "screen": "auth-verified",
+   "next": [
+    {
+     "to": "wel"
+    }
+   ]
+  },
+  {
+   "id": "wel",
+   "type": "email",
+   "label": "Welcome Email",
+   "email": "welcome",
+   "next": [
+    {
+     "to": "ob"
+    }
+   ]
+  },
+  {
+   "id": "ob",
+   "type": "action",
+   "label": "Member Onboarding Step 1",
+   "screen": "onb-member",
+   "next": [
+    {
+     "to": "d"
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "type": "end",
+   "label": "First-Run Dashboard",
+   "screen": "dash-i-first",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "tokens": [
+   "copy.sealed"
+  ],
+  "emails": [
+   "verify-email",
+   "welcome"
+  ],
+  "screens": [
+   "auth-sign-up",
+   "auth-verify",
+   "auth-verified",
+   "onb-member",
+   "dash-i-first"
+  ]
+ },
+ "tests": [
+  {
+   "given": "A new email",
+   "when": "Sign Up is submitted",
+   "then": "one Confirm email is sent and the screen says where it went"
+  }
+ ]
+}

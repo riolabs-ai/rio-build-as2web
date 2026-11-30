@@ -1,0 +1,90 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "reviews/review.schema.json",
+ "title": "AlignSynch Review Export",
+ "type": "object",
+ "required": [
+  "format",
+  "schema",
+  "scope",
+  "version",
+  "exported_at",
+  "items"
+ ],
+ "properties": {
+  "format": {
+   "const": "alignsynch-review"
+  },
+  "schema": {
+   "const": 1
+  },
+  "scope": {
+   "type": "string",
+   "description": "org/project@version"
+  },
+  "version": {
+   "type": "string"
+  },
+  "exported_at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "exported_by": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "items": {
+   "type": "object",
+   "description": "Keyed by screen review id (config/screens.json).",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "decisions": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "properties": {
+        "status": {
+         "enum": [
+          "approved",
+          "changes"
+         ]
+        },
+        "at": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "comments": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "by",
+        "at",
+        "kind",
+        "text"
+       ],
+       "properties": {
+        "kind": {
+         "enum": [
+          "comment",
+          "change-request",
+          "approval"
+         ]
+        },
+        "resolved": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "id": "sign-in-security",
+ "name": "Sign In and Account Security",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "CPO · Engineering",
+ "trigger": "Member signs in, asks for a link, or resets a password",
+ "purpose": "Password, magic link and reset paths that never reveal whether an email has an account.",
+ "config": [
+  {
+   "key": "magic_link_minutes",
+   "label": "Sign-In Link Works For (Minutes)",
+   "type": "number",
+   "default": 15,
+   "help": ""
+  },
+  {
+   "key": "reset_link_minutes",
+   "label": "Reset Link Works For (Minutes)",
+   "type": "number",
+   "default": 60,
+   "help": ""
+  },
+  {
+   "key": "lockout_tries",
+   "label": "Tries Before a Wait",
+   "type": "number",
+   "default": 5,
+   "help": ""
+  },
+  {
+   "key": "lockout_minutes",
+   "label": "Wait (Minutes)",
+   "type": "number",
+   "default": 15,
+   "help": ""
+  },
+  {
+   "key": "session_days",
+   "label": "Stay Signed In (Days)",
+   "type": "number",
+   "default": 30,
+   "help": ""
+  },
+  {
+   "key": "new_device_alert",
+   "label": "Alert on New Device",
+   "type": "boolean",
+   "default": true,
+   "help": ""
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Sign In Screen",
+   "screen": "auth-sign-in",
+   "next": [
+    {
+     "to": "how"
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "type": "decision",
+   "label": "Method",
+   "next": [
+    {
+     "to": "pw",
+     "when": "password"
+    },
+    {
+     "to": "ml",
+     "when": "email link"
+    },
+    {
+     "to": "fp",
+     "when": "forgot"
+    }
+   ]
+  },
+  {
+   "id": "pw",
+   "type": "decision",
+   "label": "Password Matches?",
+   "next": [
+    {
+     "to": "dev",
+     "when": "yes"
+    },
+    {
+     "to": "err",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "err",
+   "type": "action",
+   "label": "Neutral Error; Count Tries",
+   "screen": "auth-sign-in-error",
+   "next": [
+    {
+     "to": "t"
+    }
+   ]
+  },
+  {
+   "id": "ml",
+   "type": "email",
+   "label": "Send Sign-In Link + Code",
+   "screen": "auth-magic-link",
+   "email": "magic-link",
+   "next": [
+    {
+     "to": "dev"
+    }
+   ]
+  },
+  {
+   "id": "fp",
+   "type": "email",
+   "label": "Send Reset Link (Same Answer Either Way)",
+   "screen": "auth-forgot-sent",
+   "email": "password-reset",
+   "next": [
+    {
+     "to": "rp"
+    }
+   ]
+  },
+  {
+   "id": "rp",
+   "type": "action",
+   "label": "Choose New Password; Sign Out Others",
+   "screen": "auth-reset",
+   "next": [
+    {
+     "to": "pc"
+    }
+   ]
+  },
+  {
+   "id": "pc",
+   "type": "email",
+   "label": "Password Changed Email",
+   "email": "password-changed",
+   "next": [
+    {
+     "to": "t"
+    }
+   ]
+  },
+  {
+   "id": "dev",
+   "type": "decision",
+   "label": "New Device?",
+   "next": [
+    {
+     "to": "al",
+     "when": "yes"
+    },
+    {
+     "to": "in",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "al",
+   "type": "email",
+   "label": "New Sign-In Alert",
+   "email": "new-sign-in",
+   "next": [
+    {
+     "to": "in"
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "type": "end",
+   "label": "Signed In",
+   "screen": "dash-i",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "emails": [
+   "magic-link",
+   "password-reset",
+   "password-changed",
+   "new-sign-in"
+  ],
+  "screens": [
+   "auth-sign-in",
+   "auth-sign-in-error",
+   "auth-magic-link",
+   "auth-forgot",
+   "auth-forgot-sent",
+   "auth-reset",
+   "auth-reset-expired",
+   "auth-session-expired",
+   "set2-security"
+  ]
+ },
+ "tests": [
+  {
+   "given": "An unknown email",
+   "when": "Forgot Password is submitted",
+   "then": "the same \"Check Your Email\" screen shows and no email is sent"
+  }
+ ]
+}

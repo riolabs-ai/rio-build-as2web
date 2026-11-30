@@ -1,0 +1,149 @@
+{
+ "id": "account-deletion",
+ "name": "Account Deletion With Grace Period",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "PM (retention) · CPO",
+ "trigger": "Member confirms Delete Account",
+ "purpose": "Scheduled deletion with a grace period, a reminder, one-click cancel, and a closed-relationship note to the other person.",
+ "config": [
+  {
+   "key": "grace_days",
+   "label": "Grace Period (Days)",
+   "type": "token",
+   "default": "{{retention.deletion_grace_days}}",
+   "help": "PM open."
+  },
+  {
+   "key": "reminder_days",
+   "label": "Reminder Before (Days)",
+   "type": "number",
+   "default": 3,
+   "help": ""
+  },
+  {
+   "key": "answers_after_close_days",
+   "label": "Other Person Keeps Shared Answers (Days)",
+   "type": "number",
+   "default": 30,
+   "help": "PM open."
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Delete Confirmed (Type DELETE)",
+   "screen": "set2-delete",
+   "next": [
+    {
+     "to": "s"
+    }
+   ]
+  },
+  {
+   "id": "s",
+   "type": "email",
+   "label": "Deletion Scheduled",
+   "screen": "acct-deletion-scheduled",
+   "email": "deletion-scheduled",
+   "next": [
+    {
+     "to": "g"
+    }
+   ]
+  },
+  {
+   "id": "g",
+   "type": "decision",
+   "label": "Cancelled in Grace Period?",
+   "next": [
+    {
+     "to": "keep",
+     "when": "yes"
+    },
+    {
+     "to": "rm",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "rm",
+   "type": "email",
+   "label": "Reminder 3 Days Before",
+   "email": "deletion-reminder",
+   "next": [
+    {
+     "to": "run"
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "type": "action",
+   "label": "Delete Account; Close Relationships",
+   "next": [
+    {
+     "to": "cp"
+    },
+    {
+     "to": "fin"
+    }
+   ]
+  },
+  {
+   "id": "cp",
+   "type": "email",
+   "label": "Relationship Closed (Other Person)",
+   "email": "relationship-closed-counterparty",
+   "next": [
+    {
+     "to": "done"
+    }
+   ]
+  },
+  {
+   "id": "fin",
+   "type": "email",
+   "label": "Account Deleted",
+   "email": "account-deleted",
+   "next": [
+    {
+     "to": "done"
+    }
+   ]
+  },
+  {
+   "id": "done",
+   "type": "end",
+   "label": "Deleted",
+   "screen": "acct-deleted",
+   "next": []
+  },
+  {
+   "id": "keep",
+   "type": "end",
+   "label": "Nothing Changed",
+   "screen": "set2-data",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "emails": [
+   "deletion-scheduled",
+   "deletion-reminder",
+   "account-deleted",
+   "relationship-closed-counterparty"
+  ],
+  "screens": [
+   "set2-delete",
+   "acct-deletion-scheduled",
+   "acct-deleted"
+  ],
+  "tokens": [
+   "retention.deletion_grace_days"
+  ]
+ },
+ "tests": []
+}

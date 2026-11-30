@@ -1,0 +1,18 @@
+%% Sign Up and Verify · v2.2.0 · generated from flows/sign-up-and-verify.json
+flowchart TD
+  t(["Sign Up Submitted"])
+  v>"Send Confirm Email"]
+  w[/"Wait for Click (24 h)"/]
+  re["Resend From Screen"]
+  ok[("Email Confirmed")]
+  wel>"Welcome Email"]
+  ob["Member Onboarding Step 1"]
+  d(["First-Run Dashboard"])
+  t --> v
+  v --> w
+  w -->|clicked| ok
+  w -->|not yet| re
+  re --> w
+  ok --> wel
+  wel --> ob
+  ob --> d

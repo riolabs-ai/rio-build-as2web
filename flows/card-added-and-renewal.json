@@ -1,0 +1,126 @@
+{
+ "id": "card-added-and-renewal",
+ "name": "Card Added and Monthly Renewal",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "PM · CPO",
+ "trigger": "Initiator saves a card",
+ "purpose": "Charge at the end of the free period, then monthly with a reminder 3 days before.",
+ "config": [
+  {
+   "key": "renewal_reminder_days",
+   "label": "Renewal Reminder (Days Before)",
+   "type": "number",
+   "default": 3,
+   "help": ""
+  },
+  {
+   "key": "receipt_email",
+   "label": "Send Receipts",
+   "type": "boolean",
+   "default": true,
+   "help": ""
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Card Saved",
+   "next": [
+    {
+     "to": "c"
+    }
+   ]
+  },
+  {
+   "id": "c",
+   "type": "action",
+   "label": "Charge When Free Period Ends",
+   "screen": "bill-card-added",
+   "next": [
+    {
+     "to": "ok"
+    }
+   ]
+  },
+  {
+   "id": "ok",
+   "type": "decision",
+   "label": "Charge OK?",
+   "next": [
+    {
+     "to": "r",
+     "when": "yes"
+    },
+    {
+     "to": "d",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "r",
+   "type": "email",
+   "label": "Receipt",
+   "email": "receipt",
+   "next": [
+    {
+     "to": "live"
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "type": "state",
+   "label": "Live · Paid",
+   "screen": "rd-live-card",
+   "next": [
+    {
+     "to": "rr"
+    }
+   ]
+  },
+  {
+   "id": "rr",
+   "type": "email",
+   "label": "Renewal Reminder (3 Days)",
+   "screen": "bill-renewal",
+   "email": "renewal-upcoming",
+   "next": [
+    {
+     "to": "c2"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "type": "action",
+   "label": "Monthly Charge",
+   "next": [
+    {
+     "to": "ok"
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "type": "end",
+   "label": "Dunning Flow",
+   "screen": "bill-failed",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "emails": [
+   "receipt",
+   "renewal-upcoming"
+  ],
+  "screens": [
+   "bill-card-added",
+   "bill-renewal",
+   "rd-live-card"
+  ]
+ },
+ "tests": []
+}

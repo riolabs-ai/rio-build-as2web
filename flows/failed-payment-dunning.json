@@ -1,0 +1,170 @@
+{
+ "id": "failed-payment-dunning",
+ "name": "Failed Payment (Dunning)",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "PM (retry schedule) · CPO (copy)",
+ "trigger": "A charge is declined",
+ "purpose": "Retry twice over 7 days; Stage 6 keeps running until the pause day; nothing is deleted; the Counterparty is never told why.",
+ "config": [
+  {
+   "key": "retry_days",
+   "label": "Retry On Days",
+   "type": "list",
+   "default": [
+    2,
+    5
+   ],
+   "help": "PM open."
+  },
+  {
+   "key": "pause_day",
+   "label": "Pause On Day",
+   "type": "token",
+   "default": "{{billing.dunning_pause_day}}",
+   "help": "PM open."
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Charge Declined (Day 0)",
+   "screen": "bill-failed",
+   "next": [
+    {
+     "to": "e1"
+    }
+   ]
+  },
+  {
+   "id": "e1",
+   "type": "email",
+   "label": "Payment Didn’t Go Through",
+   "email": "payment-failed",
+   "next": [
+    {
+     "to": "r1"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "type": "wait",
+   "label": "Retry Day 2",
+   "next": [
+    {
+     "to": "k1"
+    }
+   ]
+  },
+  {
+   "id": "k1",
+   "type": "decision",
+   "label": "Paid?",
+   "next": [
+    {
+     "to": "ok",
+     "when": "yes"
+    },
+    {
+     "to": "r2",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "wait",
+   "label": "Retry Day 5",
+   "next": [
+    {
+     "to": "k2"
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "type": "decision",
+   "label": "Paid?",
+   "next": [
+    {
+     "to": "ok",
+     "when": "yes"
+    },
+    {
+     "to": "e3",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "type": "email",
+   "label": "Last Notice",
+   "screen": "bill-final",
+   "email": "payment-final",
+   "next": [
+    {
+     "to": "k3"
+    }
+   ]
+  },
+  {
+   "id": "k3",
+   "type": "decision",
+   "label": "Card Updated by Day 7?",
+   "next": [
+    {
+     "to": "ok",
+     "when": "yes"
+    },
+    {
+     "to": "pz",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "pz",
+   "type": "state",
+   "label": "Stage 6 Paused (Both Told, No Reason)",
+   "email": "paused-counterparty",
+   "next": [
+    {
+     "to": "end"
+    }
+   ]
+  },
+  {
+   "id": "ok",
+   "type": "end",
+   "label": "Live Again",
+   "screen": "bill-reactivated",
+   "next": []
+  },
+  {
+   "id": "end",
+   "type": "end",
+   "label": "Paused · Update Card Any Time",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "emails": [
+   "payment-failed",
+   "payment-final",
+   "paused-initiator",
+   "paused-counterparty"
+  ],
+  "screens": [
+   "bill-failed",
+   "bill-final"
+  ],
+  "tokens": [
+   "billing.dunning_retry_days",
+   "billing.dunning_pause_day"
+  ]
+ },
+ "tests": []
+}

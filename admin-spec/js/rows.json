@@ -1,0 +1,354 @@
+{
+"APP-05": {
+"req": "Offer a Household Pet Peeves template.",
+"status": "Tentative"
+},
+"APP-09": {
+"req": "Each template carries about a dozen Aspects.",
+"status": "Partial"
+},
+"APP-11": {
+"req": "Key terms carry a short help definition where they appear.",
+"status": "Partial"
+},
+"APP-14": {
+"req": "Collect age at sign-up for future age-based templates.",
+"status": "Tentative"
+},
+"APP-15": {
+"req": "Sign-up sends an email verification link.",
+"status": "Tentative"
+},
+"APP-16": {
+"req": "Optional phone, CC email, text notifications and 2FA.",
+"status": "Tentative"
+},
+"APP-20": {
+"req": "The relationship list shows Gap counts, Mode, Setting and last change per relationship.",
+"status": "Partial"
+},
+"APP-22": {
+"req": "The Initiator can add a personal note to the invitation and see what was sent.",
+"status": "Tentative"
+},
+"APP-34": {
+"req": "A results page per relationship, a heat chart, and a keepable record.",
+"status": "Partial"
+},
+"APP-35": {
+"req": "Celebrate when a relationship is Aligned (screen and email).",
+"status": "Tentative"
+},
+"APP-37": {
+"req": "Both people can message each other in the relationship and tag an Aspect.",
+"status": "Partial"
+},
+"APP-39": {
+"req": "Pending changes are marked and every change is listed in a log both people can read.",
+"status": "Partial"
+},
+"APP-40": {
+"req": "Email the other person on each proposed change and a daily summary of opinion changes.",
+"status": "Tentative"
+},
+"APP-41": {
+"req": "Reminder and retention emails.",
+"status": "Partial"
+},
+"APP-46": {
+"req": "A billing page with plan, status, invoices and card.",
+"status": "Partial"
+},
+"APP-47": {
+"req": "Accept a discount code at payment.",
+"status": "Tentative"
+},
+"APP-49": {
+"req": "The Initiator can invite a Coach who reads the relationship and gets copied on emails.",
+"status": "Tentative"
+},
+"APP-50": {
+"req": "Branded coaches: their logo and templates, prepaid months for clients, coupon-funded relationships.",
+"status": "Tentative"
+},
+"ADMIN-05": {
+"req": "Staff can manage website content and blog posts.",
+"status": "Partial"
+},
+"ADMIN-06": {
+"req": "Staff can change prices and maintain coupon codes.",
+"status": "Partial"
+},
+"WEB-06": {
+"req": "A blog where the Company posts articles.",
+"status": "Tentative"
+},
+"WEB-07": {
+"req": "Public Reviews and Glossary pages.",
+"status": "Tentative"
+},
+"WEB-08": {
+"req": "Public pages carry titles, descriptions, social cards and are indexable; internal pages are not.",
+"status": "Partial"
+},
+"WEB-11": {
+"req": "Unregistered views are watermarked and cannot be copied or printed.",
+"status": "Tentative"
+},
+"WEB-12": {
+"req": "Multi-language site.",
+"status": "Tentative"
+},
+"WEB-13": {
+"req": "Seven hidden pages for the Company's other products.",
+"status": "Tentative"
+},
+"OPS-01": {
+"req": "The 2.0 platform (website, user app, admin) is deployed and accepted.",
+"status": "Partial"
+},
+"OPS-04": {
+"req": "Measure conversion, churn and retention.",
+"status": "Partial"
+},
+"APP-01": {
+"req": "A public catalogue of business and personal Relationship Templates, viewable before sign-up.",
+"status": "Over-Delivered"
+},
+"APP-12": {
+"req": "A visitor can create an account with name, email and password.",
+"status": "Over-Delivered"
+},
+"APP-23": {
+"req": "Invitations expire after 7 days and can be re-sent or voided.",
+"status": "Over-Delivered"
+},
+"APP-24": {
+"req": "The invited person registers from the link and lands on the relationship.",
+"status": "Over-Delivered"
+},
+"ADMIN-01": {
+"req": "An internal admin app only staff can open.",
+"status": "Over-Delivered"
+},
+"ADMIN-07": {
+"req": "Further back-office tools as needed.",
+"status": "Over-Delivered"
+},
+"WEB-05": {
+"req": "User and admin documentation that explains every shipped feature.",
+"status": "Over-Delivered"
+},
+"OPS-03": {
+"req": "The platform is tested before launch.",
+"status": "Over-Delivered"
+},
+"B-01": {
+"req": "Pause, read-only and one free Extra Week instead of deletion",
+"status": "Over-Delivered"
+},
+"B-02": {
+"req": "Leave Relationship / Ask to Be Removed (closed, never erased)",
+"status": "Over-Delivered"
+},
+"B-03": {
+"req": "Delete Account (immediate)",
+"status": "Over-Delivered"
+},
+"B-04": {
+"req": "One-click Decline for the invited person",
+"status": "Over-Delivered"
+},
+"B-05": {
+"req": "Edit a draft or sent invite; Copy Invite Link",
+"status": "Over-Delivered"
+},
+"B-06": {
+"req": "Counterparty can save the Aspects as their own template",
+"status": "Over-Delivered"
+},
+"B-07": {
+"req": "My Templates with archive / restore and template proposals",
+"status": "Over-Delivered"
+},
+"B-08": {
+"req": "Google sign-in",
+"status": "Over-Delivered"
+},
+"B-09": {
+"req": "Admin CRUD & Permissions matrix",
+"status": "Over-Delivered"
+},
+"B-10": {
+"req": "Admin Email Templates register and override editor",
+"status": "Over-Delivered"
+},
+"B-11": {
+"req": "Admin audit log, platform health, release notes",
+"status": "Over-Delivered"
+},
+"B-12": {
+"req": "51-page illustrated docs with file:line evidence",
+"status": "Over-Delivered"
+},
+"APP-03": {
+"req": "A visitor can shape a relationship before registering without losing the work.",
+"status": "Offset"
+},
+"APP-04": {
+"req": "Offer the dating templates.",
+"status": "Out of Scope"
+},
+"APP-13": {
+"req": "A unique username is the account identifier.",
+"status": "Offset"
+},
+"APP-29": {
+"req": "A Stage Bar shows eight stages (A–D user, 1–4 relationship).",
+"status": "Offset"
+},
+"APP-30": {
+"req": "Answers become visible to both once the Counterparty shares.",
+"status": "Offset"
+},
+"APP-32": {
+"req": "Show each Aspect's Gap as a flag, and a green check when In Synch.",
+"status": "Offset"
+},
+"APP-36": {
+"req": "AI-written interpretation and per-gap analytics pages.",
+"status": "Out of Scope"
+},
+"APP-42": {
+"req": "A free full-feature trial week for new accounts.",
+"status": "Offset"
+},
+"APP-43": {
+"req": "Prepaid Relationship Months in an Account Bank, sold as bundles.",
+"status": "Offset"
+},
+"APP-48": {
+"req": "When unpaid, lock the relationship; free relationships are deleted after 30 days.",
+"status": "Offset"
+},
+"WEB-10": {
+"req": "Build the platform on WordPress.",
+"status": "Offset"
+},
+"OPS-05": {
+"req": "Trademark, typo domain, legal and privacy review.",
+"status": "Out of Scope"
+},
+"OPS-06": {
+"req": "Growth (including B2B therapist outreach) and ongoing system operations.",
+"status": "Out of Scope"
+},
+"APP-02": {
+"req": "A fully answered, read-only demo relationship anyone can open.",
+"status": "Delivered"
+},
+"APP-06": {
+"req": "A blank template to start from scratch.",
+"status": "Delivered"
+},
+"APP-07": {
+"req": "The Initiator names the relationship and both people; roles and realm come with the template; a description is optional.",
+"status": "Delivered"
+},
+"APP-08": {
+"req": "The Initiator can edit, add, delete and reorder Aspects and their Left and Right Values before inviting.",
+"status": "Delivered"
+},
+"APP-10": {
+"req": "Per relationship, the Initiator picks Basic or Advanced Mode and Soft or Full Setting.",
+"status": "Delivered"
+},
+"APP-17": {
+"req": "Sign in, sign out and reset a forgotten password.",
+"status": "Delivered"
+},
+"APP-18": {
+"req": "A signed-in person can edit their profile and password.",
+"status": "Delivered"
+},
+"APP-19": {
+"req": "After sign-in, people land on a list of their relationships with access to templates.",
+"status": "Delivered"
+},
+"APP-21": {
+"req": "The Initiator invites the other person by email; the email links to registration and then the relationship.",
+"status": "Delivered"
+},
+"APP-25": {
+"req": "The Initiator is emailed when the other person joins.",
+"status": "Delivered"
+},
+"APP-26": {
+"req": "Each person gives Feel and Wish (Basic) or also Think and Guess (Advanced) per Aspect, on a 1–5 scale between its Left and Right Values.",
+"status": "Delivered"
+},
+"APP-27": {
+"req": "Answers stay private until both people have finished.",
+"status": "Delivered"
+},
+"APP-28": {
+"req": "Once invited, the Aspects are locked; changes go through a proposal the other person approves.",
+"status": "Delivered"
+},
+"APP-31": {
+"req": "The analysis computes the Feel, Wish, Initiator and Counterparty Gaps (Basic) and the four Think/Guess Gaps (Advanced).",
+"status": "Delivered"
+},
+"APP-33": {
+"req": "Both people are emailed when results are ready.",
+"status": "Delivered"
+},
+"APP-38": {
+"req": "Either person proposes a change to an Aspect or Value; the other accepts or declines.",
+"status": "Delivered"
+},
+"APP-44": {
+"req": "The Initiator pays through a payment gateway.",
+"status": "Delivered"
+},
+"APP-45": {
+"req": "Only the Initiator pays; the Counterparty never sees price or card.",
+"status": "Delivered"
+},
+"ADMIN-02": {
+"req": "Staff can see and manage user accounts.",
+"status": "Delivered"
+},
+"ADMIN-03": {
+"req": "Staff can see subscription state and make grants.",
+"status": "Delivered"
+},
+"ADMIN-04": {
+"req": "Staff can read and answer support requests.",
+"status": "Delivered"
+},
+"WEB-01": {
+"req": "A signed-out visitor can open a home page and a How It Works walkthrough that explain the product and lead to templates and sign-up.",
+"status": "Delivered"
+},
+"WEB-02": {
+"req": "A public help centre gives FAQs, help articles and one contact form whose messages reach the support inbox.",
+"status": "Delivered"
+},
+"WEB-03": {
+"req": "A public pricing page shows the plan(s) on sale and leads into the template pick.",
+"status": "Delivered"
+},
+"WEB-04": {
+"req": "Public Terms of Service and Privacy Policy pages.",
+"status": "Delivered"
+},
+"WEB-09": {
+"req": "Every public and member screen works at phone (390 px) and desktop (1280 px) widths.",
+"status": "Delivered"
+},
+"OPS-02": {
+"req": "Transactional email is delivered from the platform.",
+"status": "Delivered"
+}
+}

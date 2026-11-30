@@ -1,0 +1,110 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tokens/registry.schema.json",
+ "title": "AlignSynch Token Registry File",
+ "type": "object",
+ "required": [
+  "level",
+  "version",
+  "tokens"
+ ],
+ "properties": {
+  "level": {
+   "enum": [
+    "global",
+    "system",
+    "user"
+   ]
+  },
+  "version": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "tokens": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "type",
+     "value",
+     "description",
+     "scope",
+     "owner"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$",
+      "description": "Referenced in any string as {{key}} or {{key|upper|lower|title|initials}}."
+     },
+     "type": {
+      "enum": [
+       "constant",
+       "number",
+       "money",
+       "pattern",
+       "enum",
+       "enum-choice",
+       "lexicon",
+       "variable"
+      ]
+     },
+     "value": {},
+     "description": {
+      "type": "string"
+     },
+     "scope": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "templates",
+        "relationships",
+        "sessions",
+        "aspects",
+        "opinions",
+        "assessments",
+        "gap-analysis",
+        "micro-copy",
+        "entity-display",
+        "emails"
+       ]
+      }
+     },
+     "owner": {
+      "enum": [
+       "pm",
+       "cpo",
+       "system",
+       "user"
+      ],
+      "description": "pm = Hermes (product, pricing, scope); cpo = UX and copy; system = runtime value; user = member preference."
+     },
+     "locked": {
+      "type": "boolean",
+      "description": "Locked tokens cannot be overridden in the editor; propose a change through review instead."
+     },
+     "decision": {
+      "enum": [
+       "pm-open"
+      ],
+      "description": "Value is a placeholder until the PM decides."
+     },
+     "enum": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "For enum-choice: the enum token that lists the choices."
+     },
+     "example": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "x-resolution": "user override (localStorage as.tokens.user.v1) > user.json > system.json > global.json"
+}

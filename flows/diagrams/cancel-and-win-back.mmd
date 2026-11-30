@@ -1,0 +1,26 @@
+%% Cancel, Win-Back and Reactivate · v2.2.0 · generated from flows/cancel-and-win-back.json
+flowchart TD
+  t(["Cancel Plan"])
+  dlg{"Confirm?"}
+  k(["Kept"])
+  c>"Cancelled Email"]
+  run[("Runs to Period End")]
+  undo{"Kept Before End?"}
+  pz[("Paused · Plan Ended")]
+  wb>"Win-Back (Day 14, Once)"]
+  re{"Restart?"}
+  ra>"Restarted (+ Resumed Note to Counterparty)"]
+  live(["Live Again"])
+  stay(["Stays Paused · Data Kept"])
+  t --> dlg
+  dlg -->|cancel| c
+  dlg -->|keep| k
+  c --> run
+  run --> undo
+  undo -->|yes| k
+  undo -->|no| pz
+  pz --> wb
+  wb --> re
+  re -->|yes| ra
+  re -->|no| stay
+  ra --> live

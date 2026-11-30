@@ -1,0 +1,91 @@
+{
+ "description": "Client → project → version switcher. AlignSynch is the working org; RioLabs is a mocked placeholder.",
+ "default": {
+  "org": "alignsynch",
+  "project": "alignsynch-web",
+  "version": "2.2.0"
+ },
+ "orgs": [
+  {
+   "id": "alignsynch",
+   "name": "AlignSynch",
+   "status": "active",
+   "projects": [
+    {
+     "id": "alignsynch-web",
+     "name": "alignsynch-web",
+     "versions": [
+      {
+       "id": "2.0.0",
+       "label": "2.0.0 · Spec Baseline",
+       "includes": [
+        "2.0.0"
+       ],
+       "note": "The v2 Design Specification as consolidated on 2026-11-29."
+      },
+      {
+       "id": "2.2.0",
+       "label": "2.2.0 · Baseline Plus New Work",
+       "includes": [
+        "2.0.0",
+        "2.2.0"
+       ],
+       "note": "Adds lifecycle, settings, privacy, template builder, tokens, flows, emails and review."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "riolabs",
+   "name": "RioLabs",
+   "status": "mocked",
+   "projects": [
+    {
+     "id": "rio.build",
+     "name": "rio.build",
+     "versions": [
+      {
+       "id": "1.0",
+       "label": "1.0",
+       "includes": []
+      }
+     ]
+    },
+    {
+     "id": "rio.stack",
+     "name": "rio.stack",
+     "versions": [
+      {
+       "id": "1.0",
+       "label": "1.0",
+       "includes": []
+      }
+     ]
+    },
+    {
+     "id": "rio.vault",
+     "name": "rio.vault",
+     "versions": [
+      {
+       "id": "1.0",
+       "label": "1.0",
+       "includes": []
+      }
+     ]
+    },
+    {
+     "id": "rio.flow",
+     "name": "rio.flow",
+     "versions": [
+      {
+       "id": "1.0",
+       "label": "1.0",
+       "includes": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "id": "counterparty-invite-and-join",
+ "name": "Invite and Join",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "CPO · PM (expiry)",
+ "trigger": "Invitation sent",
+ "purpose": "The Counterparty joins free in three steps; reminders are gentle; expiry is explained to both sides; billing is never mentioned to them.",
+ "config": [
+  {
+   "key": "expiry_days",
+   "label": "Invite Expires After (Days)",
+   "type": "token",
+   "default": "{{invite.expiry_days}}",
+   "help": "PM open."
+  },
+  {
+   "key": "reminder_before_days",
+   "label": "Reminder Before Expiry (Days)",
+   "type": "number",
+   "default": 2,
+   "help": ""
+  },
+  {
+   "key": "reminders",
+   "label": "Reminder Cadence",
+   "type": "enum",
+   "default": "standard",
+   "help": "",
+   "enum": "enum.reminder_cadence"
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Invitation Email",
+   "email": "invitation",
+   "next": [
+    {
+     "to": "open"
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "type": "decision",
+   "label": "Opened Before Expiry?",
+   "next": [
+    {
+     "to": "j1",
+     "when": "yes"
+    },
+    {
+     "to": "rem",
+     "when": "not yet"
+    },
+    {
+     "to": "exp",
+     "when": "expired"
+    }
+   ]
+  },
+  {
+   "id": "rem",
+   "type": "email",
+   "label": "Reminder (2 Days Before)",
+   "email": "invitation-reminder",
+   "next": [
+    {
+     "to": "open"
+    }
+   ]
+  },
+  {
+   "id": "exp",
+   "type": "action",
+   "label": "Expired Screen; Tell the Initiator",
+   "screen": "err-invite-expired",
+   "next": [
+    {
+     "to": "exm"
+    }
+   ]
+  },
+  {
+   "id": "exm",
+   "type": "email",
+   "label": "Invite Expired (Initiator)",
+   "email": "invite-expired",
+   "next": [
+    {
+     "to": "x"
+    }
+   ]
+  },
+  {
+   "id": "j1",
+   "type": "action",
+   "label": "Join Step 1 · Landing",
+   "screen": "join-s1",
+   "next": [
+    {
+     "to": "dec"
+    }
+   ]
+  },
+  {
+   "id": "dec",
+   "type": "decision",
+   "label": "Accept?",
+   "next": [
+    {
+     "to": "j2",
+     "when": "accept"
+    },
+    {
+     "to": "dl",
+     "when": "decline"
+    }
+   ]
+  },
+  {
+   "id": "dl",
+   "type": "end",
+   "label": "Declined (One Click)",
+   "screen": "join-decline",
+   "next": []
+  },
+  {
+   "id": "j2",
+   "type": "action",
+   "label": "Step 2 · Sign Up or Sign In",
+   "screen": "join-s2",
+   "next": [
+    {
+     "to": "cs"
+    }
+   ]
+  },
+  {
+   "id": "cs",
+   "type": "action",
+   "label": "Consent Screen",
+   "screen": "prv-consent",
+   "next": [
+    {
+     "to": "acc"
+    }
+   ]
+  },
+  {
+   "id": "acc",
+   "type": "state",
+   "label": "Accepted · Trial Starts (Initiator Only)",
+   "next": [
+    {
+     "to": "cj"
+    },
+    {
+     "to": "cf"
+    }
+   ]
+  },
+  {
+   "id": "cj",
+   "type": "email",
+   "label": "Counterparty Joined (to Initiator)",
+   "email": "counterparty-joined",
+   "next": [
+    {
+     "to": "y"
+    }
+   ]
+  },
+  {
+   "id": "cf",
+   "type": "action",
+   "label": "Counterparty First Run",
+   "screen": "dash-c-first",
+   "next": [
+    {
+     "to": "y"
+    }
+   ]
+  },
+  {
+   "id": "y",
+   "type": "end",
+   "label": "Both Can Answer",
+   "next": []
+  },
+  {
+   "id": "x",
+   "type": "end",
+   "label": "Back to Draft",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "emails": [
+   "invitation",
+   "invitation-reminder",
+   "invite-expired",
+   "counterparty-joined"
+  ],
+  "screens": [
+   "join-s1",
+   "join-s2",
+   "join-s3",
+   "prv-consent",
+   "dash-c-first",
+   "err-invite-expired",
+   "err-invite-used"
+  ],
+  "tokens": [
+   "invite.expiry_days",
+   "copy.sealed"
+  ]
+ },
+ "tests": [
+  {
+   "given": "A Counterparty",
+   "when": "they read any email or screen in this flow",
+   "then": "no price, trial, card or plan word appears"
+  }
+ ]
+}

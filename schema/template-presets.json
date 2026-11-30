@@ -1,0 +1,103 @@
+{
+ "blank": {
+  "name": "",
+  "summary": "",
+  "category": "family",
+  "initiator_label": "",
+  "counterparty_label": "",
+  "name_pattern": "{{relationship.title}}",
+  "mode": "basic",
+  "tolerance": "standard",
+  "reminders": "standard",
+  "aspects": []
+ },
+ "brother-sister": {
+  "name": "Brother–Sister (My Copy)",
+  "summary": "For a brother and sister who want to stay close as adults, see where they agree and talk about the rest.",
+  "category": "family",
+  "initiator_label": "Brother",
+  "counterparty_label": "Sister",
+  "name_pattern": "{{relationship.title}}",
+  "mode": "basic",
+  "tolerance": "standard",
+  "reminders": "standard",
+  "aspects": [
+   {
+    "title": "Contact Frequency",
+    "question": "How does how often you are in touch compare to what each wants?",
+    "low": "Far Short",
+    "high": "As Wanted",
+    "enabled": true
+   },
+   {
+    "title": "Old Roles",
+    "question": "How much do old roles still decide how you treat each other?",
+    "low": "Entirely",
+    "high": "Not at All",
+    "enabled": true
+   },
+   {
+    "title": "Showing Up",
+    "question": "When one of you needs something, how reliably does the other show up?",
+    "low": "Rarely",
+    "high": "Always",
+    "enabled": true
+   },
+   {
+    "title": "Parent Decisions",
+    "question": "How well do you handle decisions about your parents together?",
+    "low": "Avoided or Fought",
+    "high": "Shared and Agreed",
+    "enabled": true
+   },
+   {
+    "title": "Feeling Respected",
+    "question": "How much does each of you feel respected by the other?",
+    "low": "Not Much",
+    "high": "Fully",
+    "enabled": true
+   }
+  ]
+ },
+ "co-founders": {
+  "name": "Co-Founders (My Copy)",
+  "summary": "Roles, decision rights, pace, money and how you disagree.",
+  "category": "work",
+  "initiator_label": "Co-Founder",
+  "counterparty_label": "Co-Founder",
+  "name_pattern": "{{template.name}} · {{counterparty.first}}",
+  "mode": "basic",
+  "tolerance": "standard",
+  "reminders": "gentle",
+  "aspects": [
+   {
+    "title": "Decision Rights",
+    "question": "How clear is who decides what?",
+    "low": "Unclear",
+    "high": "Clear and Agreed",
+    "enabled": true
+   },
+   {
+    "title": "Pace",
+    "question": "How well does the pace each of you works at fit the other?",
+    "low": "Out of Step",
+    "high": "In Step",
+    "enabled": true
+   },
+   {
+    "title": "How We Disagree",
+    "question": "When you disagree, how well do you work it out?",
+    "low": "Badly",
+    "high": "Well",
+    "enabled": true
+   },
+   {
+    "title": "Money",
+    "question": "How well do you agree on how money is earned, saved and spent?",
+    "low": "Not at All",
+    "high": "Fully",
+    "enabled": true
+   }
+  ]
+ }
+}

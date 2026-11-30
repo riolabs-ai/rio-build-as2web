@@ -1,0 +1,187 @@
+{
+ "id": "cancel-and-win-back",
+ "name": "Cancel, Win-Back and Reactivate",
+ "version": "2.2.0",
+ "status": "in-review",
+ "owner": "PM (offers) · CPO",
+ "trigger": "Initiator presses Cancel Plan",
+ "purpose": "Cancel in two clicks, keep access to period end, one win-back email, restart in one click.",
+ "config": [
+  {
+   "key": "reason_optional",
+   "label": "Reason Is Optional",
+   "type": "boolean",
+   "default": true,
+   "help": ""
+  },
+  {
+   "key": "winback_days",
+   "label": "Win-Back Email After (Days)",
+   "type": "number",
+   "default": 14,
+   "help": ""
+  },
+  {
+   "key": "winback_count",
+   "label": "Win-Back Emails",
+   "type": "number",
+   "default": 1,
+   "help": "Only one."
+  },
+  {
+   "key": "offer",
+   "label": "Offer in Win-Back",
+   "type": "enum",
+   "default": "none",
+   "help": "PM open: none, Extra Week, discount."
+  }
+ ],
+ "steps": [
+  {
+   "id": "t",
+   "type": "trigger",
+   "label": "Cancel Plan",
+   "screen": "bill-cancel",
+   "next": [
+    {
+     "to": "dlg"
+    }
+   ]
+  },
+  {
+   "id": "dlg",
+   "type": "decision",
+   "label": "Confirm?",
+   "next": [
+    {
+     "to": "c",
+     "when": "cancel"
+    },
+    {
+     "to": "k",
+     "when": "keep"
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "type": "end",
+   "label": "Kept",
+   "screen": "bill-card-added",
+   "next": []
+  },
+  {
+   "id": "c",
+   "type": "email",
+   "label": "Cancelled Email",
+   "email": "cancelled",
+   "next": [
+    {
+     "to": "run"
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "type": "state",
+   "label": "Runs to Period End",
+   "screen": "bill-cancelled",
+   "next": [
+    {
+     "to": "undo"
+    }
+   ]
+  },
+  {
+   "id": "undo",
+   "type": "decision",
+   "label": "Kept Before End?",
+   "next": [
+    {
+     "to": "k",
+     "when": "yes"
+    },
+    {
+     "to": "pz",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "pz",
+   "type": "state",
+   "label": "Paused · Plan Ended",
+   "screen": "bill-winback",
+   "next": [
+    {
+     "to": "wb"
+    }
+   ]
+  },
+  {
+   "id": "wb",
+   "type": "email",
+   "label": "Win-Back (Day 14, Once)",
+   "email": "win-back",
+   "next": [
+    {
+     "to": "re"
+    }
+   ]
+  },
+  {
+   "id": "re",
+   "type": "decision",
+   "label": "Restart?",
+   "next": [
+    {
+     "to": "ra",
+     "when": "yes"
+    },
+    {
+     "to": "stay",
+     "when": "no"
+    }
+   ]
+  },
+  {
+   "id": "ra",
+   "type": "email",
+   "label": "Restarted (+ Resumed Note to Counterparty)",
+   "email": "reactivated",
+   "next": [
+    {
+     "to": "live"
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "type": "end",
+   "label": "Live Again",
+   "screen": "bill-reactivated",
+   "next": []
+  },
+  {
+   "id": "stay",
+   "type": "end",
+   "label": "Stays Paused · Data Kept",
+   "next": []
+  }
+ ],
+ "artifacts": {
+  "emails": [
+   "cancelled",
+   "win-back",
+   "reactivated",
+   "resumed-counterparty"
+  ],
+  "screens": [
+   "bill-cancel",
+   "bill-cancelled",
+   "bill-winback",
+   "bill-reactivated"
+  ]
+ },
+ "tests": []
+}

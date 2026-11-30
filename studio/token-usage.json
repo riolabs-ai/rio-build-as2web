@@ -1,0 +1,394 @@
+{
+ "account.deletion_date": [
+  "emails/deletion-reminder",
+  "emails/deletion-scheduled",
+  "v22/account-deletion-scheduled-c.html",
+  "v22/account-deletion-scheduled.html",
+  "v22/settings-data-delete-c.html",
+  "v22/settings-data-delete.html"
+ ],
+ "auth.code": [
+  "emails/magic-link"
+ ],
+ "billing.card": [
+  "emails/payment-failed",
+  "emails/receipt",
+  "emails/renewal-upcoming",
+  "v22/billing-cancel.html",
+  "v22/billing-cancelled.html",
+  "v22/billing-card-added.html",
+  "v22/billing-failed.html",
+  "v22/billing-final-notice.html",
+  "v22/billing-reactivated.html",
+  "v22/billing-renewal.html",
+  "v22/rd-live-card-added.html"
+ ],
+ "billing.dunning_pause_day": [
+  "flows/failed-payment-dunning"
+ ],
+ "billing.next_date": [
+  "emails/cancelled",
+  "emails/receipt",
+  "emails/renewal-upcoming",
+  "v22/billing-cancel.html",
+  "v22/billing-cancelled.html",
+  "v22/billing-card-added.html",
+  "v22/billing-renewal.html",
+  "v22/rd-live-card-added.html"
+ ],
+ "billing.pause_date": [
+  "emails/payment-failed",
+  "emails/payment-final",
+  "v22/billing-failed.html",
+  "v22/billing-final-notice.html"
+ ],
+ "billing.receipt_no": [
+  "emails/receipt"
+ ],
+ "billing.retry_date": [
+  "emails/payment-failed",
+  "v22/billing-failed.html"
+ ],
+ "copy.aspect_locked_help": [
+  "v22/assessment-locked.html",
+  "v22/assisted-s3.html"
+ ],
+ "copy.come_back": [
+  "v22/invite-used.html",
+  "v22/session-expired.html",
+  "v22/sign-in-error.html",
+  "v22/sign-in-signed-out.html",
+  "v22/sign-in.html"
+ ],
+ "copy.never_charged": [
+  "emails/trial-ending",
+  "v22/assisted-s5.html",
+  "v22/billing-cancel.html",
+  "v22/billing-cancelled.html",
+  "v22/billing-card-added.html",
+  "v22/billing-extra-week.html",
+  "v22/billing-failed.html",
+  "v22/billing-final-notice.html",
+  "v22/billing-reactivated.html",
+  "v22/billing-renewal.html",
+  "v22/billing-trial.html",
+  "v22/billing-winback.html",
+  "v22/dashboard.html"
+ ],
+ "copy.no_sell": [
+  "token email.footer",
+  "v22/404.html",
+  "v22/consent.html",
+  "v22/forgot-password-sent.html",
+  "v22/forgot-password.html",
+  "v22/magic-link.html",
+  "v22/onboard-modal.html",
+  "v22/reset-password-expired.html",
+  "v22/reset-password.html",
+  "v22/session-expired.html",
+  "v22/sign-in-error.html",
+  "v22/sign-in-signed-out.html",
+  "v22/sign-in.html",
+  "v22/sign-up.html",
+  "v22/template-not-found-public.html",
+  "v22/trust.html",
+  "v22/verify-email-done.html",
+  "v22/verify-email.html"
+ ],
+ "copy.nothing_lost": [
+  "emails/cancelled",
+  "emails/extra-week-ending",
+  "emails/paused-initiator",
+  "emails/payment-failed",
+  "emails/trial-ending",
+  "v22/assessment-locked.html",
+  "v22/billing-cancel.html",
+  "v22/billing-failed.html",
+  "v22/billing-trial.html"
+ ],
+ "copy.sealed": [
+  "emails/counterparty-joined",
+  "emails/invitation",
+  "emails/invitation-reminder",
+  "emails/paused-counterparty",
+  "emails/welcome",
+  "v22/404.html",
+  "v22/consent.html",
+  "v22/forgot-password-sent.html",
+  "v22/forgot-password.html",
+  "v22/help-article-c.html",
+  "v22/help-article.html",
+  "v22/magic-link.html",
+  "v22/onboard-modal.html",
+  "v22/onboarding.html",
+  "v22/reset-password-expired.html",
+  "v22/reset-password.html",
+  "v22/sealed-answers-c.html",
+  "v22/sealed-answers.html",
+  "v22/session-expired.html",
+  "v22/settings-privacy-c.html",
+  "v22/settings-privacy.html",
+  "v22/sign-in-error.html",
+  "v22/sign-in-signed-out.html",
+  "v22/sign-in.html",
+  "v22/sign-up.html",
+  "v22/template-not-found-public.html",
+  "v22/trust.html",
+  "v22/verify-email-done.html",
+  "v22/verify-email.html"
+ ],
+ "copy.template_not_found": [
+  "v22/template-not-found-public.html",
+  "v22/template-not-found.html"
+ ],
+ "copy.then_price": [
+  "emails/trial-ending",
+  "v22/assisted-s5.html"
+ ],
+ "copy.trial_starts": [
+  "v22/assisted-s5.html"
+ ],
+ "counterparty.first": [
+  "emails/change-proposed",
+  "emails/counterparty-joined",
+  "emails/invite-expired",
+  "emails/payment-final",
+  "emails/win-back",
+  "token copy.trial_starts",
+  "token display.with_line",
+  "token lexicon.name_patterns",
+  "token user.invite_note",
+  "v22/onboard-modal.html"
+ ],
+ "counterparty.label": [
+  "token lexicon.name_patterns",
+  "v22/onboard-modal.html"
+ ],
+ "display.person": [
+  "v22/settings-profile-c.html",
+  "v22/settings-profile.html"
+ ],
+ "display.relationship_name": [
+  "flows/create-relationship",
+  "token user.display_relationship_name"
+ ],
+ "display.with_line": [
+  "v22/assisted-s1.html",
+  "v22/dashboard.html"
+ ],
+ "export.ready_until": [
+  "emails/export-ready",
+  "v22/settings-data-export-ready-c.html",
+  "v22/settings-data-export-ready.html"
+ ],
+ "extra_week.days": [
+  "flows/trial-and-extra-week"
+ ],
+ "extra_week.end_date": [
+  "emails/extra-week-ending",
+  "emails/extra-week-started",
+  "v22/billing-extra-week.html"
+ ],
+ "first": [
+  "token display.person"
+ ],
+ "gap.summary": [
+  "emails/results-ready"
+ ],
+ "gap.widest": [
+  "emails/results-ready"
+ ],
+ "initiator.email": [
+  "emails/password-reset"
+ ],
+ "initiator.first": [
+  "emails/invitation",
+  "emails/invitation-reminder",
+  "emails/reactivated",
+  "emails/receipt",
+  "emails/verify-email",
+  "emails/welcome",
+  "token lexicon.name_patterns",
+  "token user.greeting",
+  "v22/onboard-modal.html"
+ ],
+ "initiator.label": [
+  "token lexicon.name_patterns",
+  "v22/onboard-modal.html"
+ ],
+ "invite.expires": [
+  "emails/invitation",
+  "emails/invitation-reminder"
+ ],
+ "invite.expiry_days": [
+  "flows/counterparty-invite-and-join",
+  "v22/settings-data-c.html",
+  "v22/settings-data-delete-c.html",
+  "v22/settings-data-delete.html",
+  "v22/settings-data-export-ready-c.html",
+  "v22/settings-data-export-ready.html",
+  "v22/settings-data.html"
+ ],
+ "invite.note": [
+  "emails/invitation"
+ ],
+ "invite.url": [
+  "emails/invitation",
+  "emails/invitation-reminder"
+ ],
+ "last": [
+  "token display.person"
+ ],
+ "plan.covers": [
+  "emails/receipt",
+  "v22/billing-cancel.html",
+  "v22/billing-cancelled.html",
+  "v22/billing-card-added.html",
+  "v22/billing-extra-week.html",
+  "v22/billing-failed.html",
+  "v22/billing-final-notice.html",
+  "v22/billing-reactivated.html",
+  "v22/billing-renewal.html",
+  "v22/billing-trial.html",
+  "v22/billing-winback.html",
+  "v22/rd-live-card-added.html"
+ ],
+ "plan.name": [
+  "emails/receipt"
+ ],
+ "plan.period": [
+  "token copy.then_price",
+  "v22/billing-cancel.html",
+  "v22/billing-cancelled.html",
+  "v22/billing-card-added.html",
+  "v22/billing-extra-week.html",
+  "v22/billing-failed.html",
+  "v22/billing-final-notice.html",
+  "v22/billing-reactivated.html",
+  "v22/billing-renewal.html",
+  "v22/billing-trial.html",
+  "v22/billing-winback.html",
+  "v22/dashboard.html",
+  "v22/rd-live-card-added.html",
+  "v22/trust.html"
+ ],
+ "plan.price": [
+  "emails/reactivated",
+  "emails/receipt",
+  "emails/renewal-upcoming",
+  "token copy.then_price",
+  "v22/billing-cancel.html",
+  "v22/billing-cancelled.html",
+  "v22/billing-card-added.html",
+  "v22/billing-extra-week.html",
+  "v22/billing-failed.html",
+  "v22/billing-final-notice.html",
+  "v22/billing-reactivated.html",
+  "v22/billing-renewal.html",
+  "v22/billing-trial.html",
+  "v22/billing-winback.html",
+  "v22/dashboard.html",
+  "v22/rd-live-card-added.html",
+  "v22/trust.html"
+ ],
+ "product.name": [
+  "emails/account-deleted",
+  "emails/export-ready",
+  "emails/magic-link",
+  "emails/new-sign-in",
+  "emails/password-changed",
+  "emails/password-reset",
+  "emails/verify-email",
+  "emails/welcome"
+ ],
+ "relationship.title": [
+  "token display.relationship_name",
+  "token lexicon.name_patterns",
+  "v22/onboard-modal.html"
+ ],
+ "retention.deletion_grace_days": [
+  "emails/deletion-scheduled",
+  "flows/account-deletion",
+  "v22/relationship-admin.html",
+  "v22/settings-data-c.html",
+  "v22/settings-data-delete-c.html",
+  "v22/settings-data-delete.html",
+  "v22/settings-data-export-ready-c.html",
+  "v22/settings-data-export-ready.html",
+  "v22/settings-data.html"
+ ],
+ "retention.export_link_days": [
+  "flows/data-export"
+ ],
+ "security.device": [
+  "emails/new-sign-in",
+  "emails/password-changed"
+ ],
+ "security.place": [
+  "emails/new-sign-in"
+ ],
+ "security.when": [
+  "emails/new-sign-in",
+  "emails/password-changed"
+ ],
+ "session.round": [
+  "emails/results-ready"
+ ],
+ "template.aspect_count": [
+  "emails/invitation"
+ ],
+ "template.name": [
+  "emails/invitation",
+  "emails/invitation-reminder",
+  "token display.with_line",
+  "token lexicon.name_patterns"
+ ],
+ "trial.days": [
+  "emails/counterparty-joined",
+  "emails/trial-ending",
+  "flows/trial-and-extra-week",
+  "token copy.trial_starts"
+ ],
+ "trial.end_date": [
+  "emails/trial-ending",
+  "v22/billing-trial.html"
+ ],
+ "user.display_relationship_name": [
+  "emails/cancelled",
+  "emails/change-proposed",
+  "emails/counterparty-joined",
+  "emails/extra-week-started",
+  "emails/invite-expired",
+  "emails/paused-counterparty",
+  "emails/paused-initiator",
+  "emails/payment-failed",
+  "emails/reactivated",
+  "emails/receipt",
+  "emails/relationship-closed-counterparty",
+  "emails/renewal-upcoming",
+  "emails/results-ready",
+  "emails/resumed-counterparty",
+  "emails/trial-ending",
+  "emails/win-back",
+  "v22/assisted-s1.html",
+  "v22/billing-cancel.html",
+  "v22/billing-cancelled.html",
+  "v22/billing-card-added.html",
+  "v22/billing-extra-week.html",
+  "v22/billing-failed.html",
+  "v22/billing-final-notice.html",
+  "v22/billing-reactivated.html",
+  "v22/billing-renewal.html",
+  "v22/billing-trial.html",
+  "v22/billing-winback.html",
+  "v22/dashboard.html",
+  "v22/rd-live-card-added.html",
+  "v22/relationship-admin.html"
+ ],
+ "user.greeting": [
+  "v22/dashboard.html"
+ ],
+ "user.invite_note": [
+  "v22/assisted-s5.html"
+ ]
+}

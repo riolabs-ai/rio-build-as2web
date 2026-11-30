@@ -1,0 +1,27 @@
+%% Create New Relationship · v2.2.0 · generated from flows/create-relationship.json
+flowchart TD
+  t(["Template Picked"])
+  m["Onboarding Modal · 3 Quick Fields"]
+  signed{"Signed In?"}
+  acct["Stage 4 Account (Sign Up or Sign In)"]
+  s1["Stage 1 Details (Pre-Filled)"]
+  s2["Stage 2 Settings (Defaults)"]
+  s3["Stage 3 Aspects + Best Practice Check"]
+  bp{"Check Passes?"}
+  s5["Stage 5 Invite (Note, Preview)"]
+  send>"Send Invitation"]
+  st[("State: Invite Sent")]
+  end(["Hand Off to Invite and Join"])
+  t --> m
+  m --> signed
+  signed -->|yes| s1
+  signed -->|no| acct
+  acct --> s1
+  s1 --> s2
+  s2 --> s3
+  s3 --> bp
+  bp -->|pass or tip| s5
+  bp -->|to fix| s3
+  s5 --> send
+  send --> st
+  st --> end

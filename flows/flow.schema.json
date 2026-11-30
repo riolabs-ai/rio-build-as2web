@@ -1,0 +1,134 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "flows/flow.schema.json",
+ "title": "Flow Routine (SOP)",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "version",
+  "status",
+  "owner",
+  "trigger",
+  "config",
+  "steps",
+  "artifacts"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "name": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "in-review",
+    "approved",
+    "changes-requested"
+   ]
+  },
+  "owner": {
+   "type": "string"
+  },
+  "trigger": {
+   "type": "string"
+  },
+  "purpose": {
+   "type": "string"
+  },
+  "config": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "type",
+     "default"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "boolean",
+       "number",
+       "list",
+       "range",
+       "token",
+       "enum"
+      ]
+     },
+     "locked": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "steps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "label",
+     "next"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "trigger",
+       "action",
+       "decision",
+       "wait",
+       "email",
+       "state",
+       "end"
+      ]
+     },
+     "screen": {
+      "description": "Review id in config/screens.json"
+     },
+     "email": {
+      "description": "Id in emails/emails.json"
+     },
+     "next": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "to"
+       ],
+       "properties": {
+        "to": {
+         "type": "string"
+        },
+        "when": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "artifacts": {
+   "type": "object",
+   "description": "Grouped package: schema, tokens, emails, screens, content."
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "required": [
+     "given",
+     "when",
+     "then"
+    ]
+   }
+  }
+ }
+}
