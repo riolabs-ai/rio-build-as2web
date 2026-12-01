@@ -28,7 +28,7 @@
   }
   window.AS_REVIEW = { match: match, norm: norm, root: root };
   if (window.__asReviewBadge || document.documentElement.hasAttribute('data-as-shell')) return; window.__asReviewBadge = 1;
-  function scope() { return localStorage.getItem('as.review.scope') || 'alignsynch/alignsynch-web@2.2.0'; }
+  function scope() { return localStorage.getItem('as.review.scope') || 'alignsynch/alignsynch-web@2.3.0'; }
   function status(id) {
     var s; try { s = JSON.parse(localStorage.getItem('as.review.v1')); } catch (e) {}
     var e = s && s.items && s.items[scope()] && s.items[scope()][id]; if (!e) return '<span aria-hidden="true">◌</span> Not Reviewed';
@@ -54,6 +54,7 @@
         if (window.parent !== window) { try { window.parent.postMessage({ asReviewOpen: 1 }, '*'); } catch (x) {} }
         el.dataset.open = el.dataset.open ? '' : '1'; render();
       });
+      if (document.querySelector('[data-tabbar]')) el.style.bottom = (innerWidth < 768 ? 64 : 8) + 'px';
       document.body.appendChild(el);
     }
     var open = !!el.dataset.open;

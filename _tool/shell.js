@@ -3,24 +3,55 @@
   var S = window.AS_SCREENS, GR = window.AS_GROUPS, R = window.AS_REVIEW;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.from(document.querySelectorAll(s)); };
   var frame = $('#frame'), wrap = $('#frame-wrap'), stage = $('#stage');
-  var st = { id: S[0].id, url: S[0].path, vp: 1280, role: 'initiator', state: 'live', empty: '0' };
+  var st = { id: S[0].id, url: S[0].path, vp: window.innerWidth < 700 ? 390 : 1280, role: 'initiator', state: 'live', empty: '0' };
   var FID = { hifi: 'Hi-Fi Prototype', wire: 'Wireframe', ref: 'Reference' };
   var byId = {}; S.forEach(function (s) { byId[s.id] = s; });
 
-  // ---- nav ----
+  // ---- nav (2.3.0: sections → collapsible journey groups; current group open; search opens all) ----
+  var SEC = window.AS_SECTIONS || [['Screens', GR]], OPEN = {};
+  try { OPEN = JSON.parse(localStorage.getItem('as.nav.open')) || {}; } catch (e) {}
+  function revKey(id) { try { return window.ASR ? ASR.summary(id).key : 'none'; } catch (e) { return 'none'; } }
   function renderNav(filter) {
-    var f = (filter || '').toLowerCase(), html = '';
-    GR.forEach(function (g) {
-      var rows = S.filter(function (s) { return s.group === g && inVer(s) && (!f || (s.id + ' ' + s.title + ' ' + s.src).toLowerCase().indexOf(f) >= 0); });
-      if (!rows.length) return;
-      html += '<h2>' + g + '</h2>' + rows.map(function (s) {
-        return '<button data-id="' + s.id + '" aria-current="' + (s.id === st.id) + '"><code>' + s.id + '</code><span class="t">' + s.title + '</span>' + (s.fid && s.fid !== 'hifi' ? '<span class="tag">' + FID[s.fid] + '</span>' : '') + '</button>';
-      }).join('');
+    var f = (filter || '').toLowerCase(), html = '', curG = byId[st.id] ? byId[st.id].group : '';
+    SEC.forEach(function (sec) {
+      var part = '';
+      sec[1].forEach(function (g) {
+        var rows = S.filter(function (s) { return s.group === g && inVer(s) && (!f || (s.id + ' ' + s.title + ' ' + s.src + ' ' + g).toLowerCase().indexOf(f) >= 0); });
+        if (!rows.length) return;
+        var ap = rows.filter(function (s) { return revKey(s.id) === 'approved'; }).length;
+        var open = f || g === curG || OPEN[g];
+        part += '<details data-g="' + g + '"' + (open ? ' open' : '') + '><summary><span class="car" aria-hidden="true">›</span>' + g + '<span class="n" title="Approved by both / screens">' + (ap ? '✓ ' + ap + ' / ' : '') + rows.length + '</span></summary>' + rows.map(function (s) {
+          var tag = s.superseded_by ? '<span class="tag old">Superseded</span>' : (s.ver && s.ver === WS.def && WS.def !== '2.0.0' ? '<span class="tag new">New</span>' : (s.fid && s.fid !== 'hifi' ? '<span class="tag">' + FID[s.fid] + '</span>' : ''));
+          return '<button data-id="' + s.id + '" aria-current="' + (s.id === st.id) + '"><code>' + s.id + '</code><span class="t">' + s.title + '</span>' + tag + '</button>';
+        }).join('') + '</details>';
+      });
+      if (part) html += '<p class="sec">' + sec[0] + '</p>' + part;
     });
     if (WS.mock) html = '<p class="hint" style="padding:12px 16px">' + WS.org.name + ' is a placeholder in this mockup. Pick AlignSynch to review.</p>';
     $('#nav').innerHTML = html || '<p class="hint" style="padding:8px">No screen matches.</p>';
     var n = S.filter(inVer).length; $('#count').textContent = WS.mock ? '0 screens' : n + ' screens';
+    $$('.modes [data-go]').forEach(function (b) { b.setAttribute('aria-current', st.id.indexOf(b.dataset.go.replace(/-system$/, '')) === 0); });
   }
+  $('#nav').addEventListener('toggle', function (e) { var d = e.target; if (d.tagName === 'DETAILS' && !$('#q').value) { OPEN[d.dataset.g] = d.open; localStorage.setItem('as.nav.open', JSON.stringify(OPEN)); } }, true);
+  $$('.modes [data-go]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); $('.rail').classList.remove('open'); }); });
+  $('#ctl-toggle').addEventListener('click', function () { var c = $('#ctl'), o = !c.classList.contains('open'); c.classList.toggle('open', o); $('#t-docs').classList.toggle('open', o); this.setAttribute('aria-expanded', o); });
+  // ---- 2.3.0: Spec and Docs strip for the current screen (reviewer-only; reads config/docs-map.json) ----
+  var DM = null; fetch('config/docs-map.json').then(function (r) { return r.json(); }).then(function (d) { DM = d; header(); }).catch(function () {});
+  function docsStrip(s) {
+    var el = $('#t-docs'); if (!el) return; var m = DM && s && DM.screens[s.id];
+    if (!m) { el.innerHTML = ''; return; }
+    var a = function (h, t, ext, title) { return '<a href="' + h + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + (title ? ' title="' + title + '"' : '') + '>' + t + '</a>'; };
+    var h = '<span class="dl">Spec and Docs</span>';
+    m.docs.slice(0, 3).forEach(function (d) { h += a(d.url, '▤ ' + d.title + ' ↗', true, d.kind); });
+    if (!m.docs.length) h += '<span class="gap">◆ No Guide Yet</span>';
+    if (m.flows.length) h += a('#/st-flow-' + m.flows[0], '⇢ Flow' + (m.flows.length > 1 ? 's (' + m.flows.length + ')' : ''), false, m.flows.join(', '));
+    var scp = function (k) { return /^user\./.test(k) ? 'user' : /^rel\./.test(k) ? 'relationship' : /^account\./.test(k) ? 'account' : 'system'; };
+    if (m.settings.length) h += a('#/st-settings-' + scp(m.settings[0]), '⚙ Settings (' + m.settings.length + ')', false, m.settings.join(', '));
+    if (m.decisions.length) h += '<span class="chip quiet" title="Decisions waiting on Hermes">' + m.decisions.join(' · ') + '</span>';
+    h += a('#/st-docs', 'All Docs →');
+    el.innerHTML = h;
+  }
+  window.addEventListener('hashchange', function () { var h = location.hash.replace(/^#\//, '').replace(/\?.*$/, ''); if (byId[h] && h !== st.id) go(h); });
   $('#nav').addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (b) { go(b.dataset.id); $('.rail').classList.remove('open'); } });
   $('#q').addEventListener('input', function () { renderNav(this.value); });
   $('#menu').addEventListener('click', function () { var r = $('.rail'); r.classList.toggle('open'); this.setAttribute('aria-expanded', r.classList.contains('open')); });
@@ -89,6 +120,7 @@
     $('#t-fid').textContent = s ? FID[s.fid || 'hifi'] : '';
     $('#t-src').textContent = s ? 'Source: ' + s.src : st.url;
     $('#solo').href = st.url;
+    docsStrip(s); var tn = $('#t-new'); if (tn) { tn.hidden = !(s && (s.superseded_by || s.ver === '2.3.0')); tn.textContent = s && s.superseded_by ? 'Superseded by ' + s.superseded_by : 'New in 2.3.0'; }
     var f = famOf(s);
     $$('.ctl[data-ctl]').forEach(function (c) { var on = !!(f && f[c.dataset.ctl]); c.setAttribute('aria-disabled', !on); c.querySelectorAll('button,select').forEach(function (x) { x.disabled = !on; }); });
     $$('[data-role]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.role === st.role); });
@@ -142,7 +174,7 @@
     size();
   }
   // ---- workspace: org → project → version (config/workspace.json, config/version.json) ----
-  var WS = { org: null, proj: null, ver: null, def: '2.2.0', mock: false, inc: ['2.0.0', '2.2.0'] };
+  var WS = { org: null, proj: null, ver: null, def: '2.3.0', mock: false, inc: ['2.0.0', '2.2.0', '2.3.0'] };
   window.AS_WS = WS;
   function inVer(s) { return !WS.mock && WS.inc.indexOf(s.ver || '2.0.0') >= 0; }
   function wsApply() {
@@ -155,7 +187,7 @@
     $('#empty').hidden = !WS.mock; $('#frame-wrap').hidden = WS.mock; $('.controls').style.visibility = WS.mock ? 'hidden' : '';
     if (WS.mock) { $('#empty-t').textContent = p.name + ' · ' + v.label; $('#t-group').textContent = o.name; $('#t-title').textContent = p.name; $('#t-id').textContent = v.id; $('#t-fid').textContent = 'Placeholder'; $('#t-src').textContent = ''; hint(''); }
     $('#ver-badge').textContent = 'v' + v.id;
-    localStorage.setItem('as.ws', JSON.stringify({ org: o.id, proj: p.id, ver: v.id }));
+    localStorage.setItem('as.ws', JSON.stringify({ org: o.id, proj: p.id, ver: v.id, seen: WS.def }));
     if (window.ASR) ASR.setScope(o.id + '/' + p.id + '@' + v.id);
     renderNav($('#q').value);
     if (!WS.mock) { if (byId[st.id] && !inVer(byId[st.id])) go(S.filter(inVer)[0].id); else { setHash(); header(); } }
@@ -163,6 +195,7 @@
   ['#ws-org', '#ws-proj', '#ws-ver'].forEach(function (sel, i) { $(sel).addEventListener('change', function () { if (i === 0) { WS.orgId = this.value; WS.projId = null; WS.ver = null; } if (i === 1) { WS.projId = this.value; WS.ver = null; } if (i === 2) WS.ver = this.value; wsApply(); }); });
   Promise.all([fetch('config/workspace.json').then(function (r) { return r.json(); }), fetch('config/version.json').then(function (r) { return r.json(); })]).then(function (r) {
     WS.cfg = r[0]; WS.def = r[1].version; var saved = {}; try { saved = JSON.parse(localStorage.getItem('as.ws')) || {}; } catch (e) {}
+    if (saved.seen !== r[1].version) saved.ver = null; /* a new release opens on the new version once */
     WS.orgId = saved.org || r[0].default.org; WS.projId = saved.proj || r[0].default.project; if (!WS.ver) WS.ver = saved.ver || r[1].version;
     $('#app-ver').textContent = 'App Version ' + r[1].version + ' · Baseline ' + r[1].baseline;
     $('#ws-org').innerHTML = r[0].orgs.map(function (o) { return '<option value="' + o.id + '">' + o.name + (o.status === 'mocked' ? ' (Mocked)' : '') + '</option>'; }).join('');

@@ -2,12 +2,12 @@
 flowchart TD
   t(["Charge Declined (Day 0)"])
   e1>"Payment Didn’t Go Through"]
-  r1[/"Retry Day 2"/]
+  r1[/"Smart Retries (Up to 8 in 14 Days)"/]
   k1{"Paid?"}
-  r2[/"Retry Day 5"/]
+  r2[/"Day 10 Reached"/]
   k2{"Paid?"}
   e3>"Last Notice"]
-  k3{"Card Updated by Day 7?"}
+  k3{"Card Updated by Day 14?"}
   pz[("Stage 6 Paused (Both Told, No Reason)")]
   ok(["Live Again"])
   end(["Paused · Update Card Any Time"])

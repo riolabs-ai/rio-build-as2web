@@ -1,0 +1,5069 @@
+{
+ "version": "2.3.0",
+ "audience": "reviewers only (build docs). Product screens never load this file; they load config/help.json.",
+ "docs_site": "https://as2designui.vercel.app",
+ "rule": "Every screen links to its spec and docs here; every doc links back to its screens (Studio › Docs). Approved changes open doc follow-ups (see config/release-gate.json).",
+ "screens": {
+  "pub-home": {
+   "spec": "spec-website-v2/01-home/index.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    },
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-how-it-works": {
+   "spec": "spec-website-v2/01-home/index.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    },
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-features": {
+   "spec": "spec-website-v2/02-features/wireframe.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    },
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-pricing": {
+   "spec": "spec-design-v2-prototype/pricing.html",
+   "docs": [
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    },
+    {
+     "title": "Your 7 Days Free",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/your-7-days-free.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "plan.covers",
+    "plan.name",
+    "plan.price",
+    "trial.starts_on"
+   ],
+   "decisions": []
+  },
+  "pub-templates": {
+   "spec": "spec-design-v2-prototype/relationship-templates.html",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-template-page": {
+   "spec": "spec-design-v2-prototype/relationship-template-public.html",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-templates-from-pricing": {
+   "spec": "spec-design-v2-prototype/relationship-templates.html",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-pricing-wire": {
+   "spec": "spec-website-v2/03-pricing/wireframe.html",
+   "docs": [
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    },
+    {
+     "title": "Your 7 Days Free",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/your-7-days-free.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-about": {
+   "spec": "spec-website-v2/04-about/wireframe.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    },
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-contact": {
+   "spec": "spec-website-v2/05-contact-support/wireframe.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-blog": {
+   "spec": "spec-website-v2/06-blog/wireframe.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-blog-post": {
+   "spec": "spec-website-v2/06-blog/wireframe-post.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-terms": {
+   "spec": "spec-website-v2/07-legal/wireframe.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-privacy": {
+   "spec": "spec-website-v2/07-legal/wireframe-privacy.html",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pub-trust": {
+   "spec": "spec-prototype-v2-unified/v22/trust.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    },
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "trust.publish_rule"
+   ],
+   "decisions": [
+    "PM-11"
+   ]
+  },
+  "tpl-not-found-pub": {
+   "spec": "spec-prototype-v2-unified/v22/template-not-found-public.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "touch-og": {
+   "spec": "spec-prototype-v2-unified/v22/share-card.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "What Is AlignSynch",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/what-is-alignsynch.html"
+    },
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "onb-modal": {
+   "spec": "spec-prototype-v2-unified/v22/onboard-modal.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [
+    "account.default_template"
+   ],
+   "decisions": []
+  },
+  "auth-sign-up": {
+   "spec": "spec-prototype-v2-unified/v22/sign-up.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Create Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/create-your-account.html"
+    },
+    {
+     "title": "Stage 4 · Account",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-4-account.html"
+    }
+   ],
+   "flows": [
+    "sign-up-and-verify"
+   ],
+   "emails": [
+    "verify-email",
+    "welcome"
+   ],
+   "settings": [
+    "user.consent.product_news"
+   ],
+   "decisions": []
+  },
+  "auth-verify": {
+   "spec": "spec-prototype-v2-unified/v22/verify-email.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Create Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/create-your-account.html"
+    },
+    {
+     "title": "Stage 4 · Account",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-4-account.html"
+    }
+   ],
+   "flows": [
+    "sign-up-and-verify"
+   ],
+   "emails": [
+    "verify-email",
+    "welcome"
+   ],
+   "settings": [
+    "invite.auto_send_on_verify"
+   ],
+   "decisions": [
+    "PM-8"
+   ]
+  },
+  "auth-verified": {
+   "spec": "spec-prototype-v2-unified/v22/verify-email-done.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Create Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/create-your-account.html"
+    },
+    {
+     "title": "Stage 4 · Account",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-4-account.html"
+    }
+   ],
+   "flows": [
+    "sign-up-and-verify"
+   ],
+   "emails": [
+    "verify-email",
+    "welcome"
+   ],
+   "settings": [
+    "invite.auto_send_on_verify"
+   ],
+   "decisions": [
+    "PM-8"
+   ]
+  },
+  "onb-member": {
+   "spec": "spec-prototype-v2-unified/v22/onboarding.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Create Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/create-your-account.html"
+    },
+    {
+     "title": "Stage 4 · Account",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-4-account.html"
+    }
+   ],
+   "flows": [
+    "sign-up-and-verify"
+   ],
+   "emails": [
+    "verify-email",
+    "welcome"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "onb-assist-s1": {
+   "spec": "spec-prototype-v2-unified/v22/assisted-s1.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Set Up Details, Settings and Aspects",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/set-up-details-settings-and-aspects.html"
+    },
+    {
+     "title": "Stage 1 · Details",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-1-details.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "onb-assist-s2": {
+   "spec": "spec-prototype-v2-unified/v22/assisted-s2.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Set Up Details, Settings and Aspects",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/set-up-details-settings-and-aspects.html"
+    },
+    {
+     "title": "Stage 2 · Settings",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-2-settings.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "onb-assist-s3": {
+   "spec": "spec-prototype-v2-unified/v22/assisted-s3.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Set Up Details, Settings and Aspects",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/set-up-details-settings-and-aspects.html"
+    },
+    {
+     "title": "Stage 3 · Aspects",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-3-aspects.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "onb-assist-s4": {
+   "spec": "spec-prototype-v2-unified/v22/assisted-s4.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Create Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/create-your-account.html"
+    },
+    {
+     "title": "Stage 4 · Account",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-4-account.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "onb-assist-s5": {
+   "spec": "spec-prototype-v2-unified/v22/assisted-s5.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Send the Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/send-the-invite.html"
+    },
+    {
+     "title": "Stage 5 · Invite",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-5-invite.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [
+    "invite.auto_send_on_verify"
+   ],
+   "decisions": [
+    "PM-8"
+   ]
+  },
+  "wiz-s1": {
+   "spec": "spec-design-v2-prototype/wizard.html",
+   "docs": [
+    {
+     "title": "Set Up Details, Settings and Aspects",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/set-up-details-settings-and-aspects.html"
+    },
+    {
+     "title": "Stage 1 · Details",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-1-details.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "account.name_pattern"
+   ],
+   "decisions": []
+  },
+  "wiz-s2": {
+   "spec": "spec-design-v2-prototype/wizard.html",
+   "docs": [
+    {
+     "title": "Set Up Details, Settings and Aspects",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/set-up-details-settings-and-aspects.html"
+    },
+    {
+     "title": "Stage 2 · Settings",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-2-settings.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "rel.role_labels",
+    "roles.custom"
+   ],
+   "decisions": [
+    "PM-9"
+   ]
+  },
+  "wiz-s3": {
+   "spec": "spec-design-v2-prototype/wizard.html",
+   "docs": [
+    {
+     "title": "Set Up Details, Settings and Aspects",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/set-up-details-settings-and-aspects.html"
+    },
+    {
+     "title": "Stage 3 · Aspects",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-3-aspects.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "wiz-s4": {
+   "spec": "spec-design-v2-prototype/wizard.html",
+   "docs": [
+    {
+     "title": "Create Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/create-your-account.html"
+    },
+    {
+     "title": "Stage 4 · Account",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-4-account.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "wiz-s5": {
+   "spec": "spec-design-v2-prototype/wizard.html",
+   "docs": [
+    {
+     "title": "Send the Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/send-the-invite.html"
+    },
+    {
+     "title": "Stage 5 · Invite",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-5-invite.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "trial.starts_on"
+   ],
+   "decisions": []
+  },
+  "wiz-s5-plan": {
+   "spec": "spec-design-v2-prototype/wizard.html",
+   "docs": [
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    },
+    {
+     "title": "Your 7 Days Free",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/your-7-days-free.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "wiz-from-mt": {
+   "spec": "spec-design-v2-prototype/wizard.html",
+   "docs": [
+    {
+     "title": "Set Up Details, Settings and Aspects",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/set-up-details-settings-and-aspects.html"
+    },
+    {
+     "title": "Stage 1 · Details",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-1-details.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "wiz-edit-invited": {
+   "spec": "spec-design-v2-prototype/wizard.html",
+   "docs": [
+    {
+     "title": "Edit a Draft or Sent Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/edit-a-draft-or-sent-invite.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "wiz-create-failed": {
+   "spec": "spec-design-v2-prototype/create-failed.html",
+   "docs": [
+    {
+     "title": "If a Draft Can’t Be Created",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/if-a-draft-cant-be-created.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "auth-sign-in": {
+   "spec": "spec-prototype-v2-unified/v22/sign-in.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "auth-sign-in-out": {
+   "spec": "spec-prototype-v2-unified/v22/sign-in-signed-out.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "auth-sign-in-error": {
+   "spec": "spec-prototype-v2-unified/v22/sign-in-error.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [
+    "auth.signin_errors",
+    "ui.problem_tone"
+   ],
+   "decisions": []
+  },
+  "auth-session-expired": {
+   "spec": "spec-prototype-v2-unified/v22/session-expired.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [
+    "auth.session_days"
+   ],
+   "decisions": []
+  },
+  "auth-magic-link": {
+   "spec": "spec-prototype-v2-unified/v22/magic-link.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "auth-forgot": {
+   "spec": "spec-prototype-v2-unified/v22/forgot-password.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "auth-forgot-sent": {
+   "spec": "spec-prototype-v2-unified/v22/forgot-password-sent.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "auth-reset": {
+   "spec": "spec-prototype-v2-unified/v22/reset-password.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "auth-reset-expired": {
+   "spec": "spec-prototype-v2-unified/v22/reset-password-expired.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "join-s1": {
+   "spec": "spec-design-v2-prototype/counterparty-join.html",
+   "docs": [
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [
+    "counterparty-joined",
+    "invitation",
+    "invitation-reminder",
+    "invite-expired"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "join-s2": {
+   "spec": "spec-design-v2-prototype/counterparty-join.html",
+   "docs": [
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [
+    "counterparty-joined",
+    "invitation",
+    "invitation-reminder",
+    "invite-expired"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "join-s3": {
+   "spec": "spec-design-v2-prototype/counterparty-join.html",
+   "docs": [
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [
+    "counterparty-joined",
+    "invitation",
+    "invitation-reminder",
+    "invite-expired"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "prv-consent": {
+   "spec": "spec-prototype-v2-unified/v22/consent.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [
+    "counterparty-joined",
+    "invitation",
+    "invitation-reminder",
+    "invite-expired"
+   ],
+   "settings": [
+    "user.consent.product_news",
+    "user.consent.usage_counts"
+   ],
+   "decisions": []
+  },
+  "dash-c-first": {
+   "spec": "spec-prototype-v2-unified/v22/dashboard-c-first.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    },
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [
+    "counterparty-joined",
+    "invitation",
+    "invitation-reminder",
+    "invite-expired"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "join-landed": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "join-decline": {
+   "spec": "spec-design-v2-prototype/counterparty-join.html",
+   "docs": [
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [
+    "counterparty-joined",
+    "invitation",
+    "invitation-reminder",
+    "invite-expired"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "err-invite-expired": {
+   "spec": "spec-prototype-v2-unified/v22/invite-expired.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [
+    "counterparty-joined",
+    "invitation",
+    "invitation-reminder",
+    "invite-expired"
+   ],
+   "settings": [
+    "invite.expiry_days"
+   ],
+   "decisions": [
+    "PM-3"
+   ]
+  },
+  "err-invite-used": {
+   "spec": "spec-prototype-v2-unified/v22/invite-used.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [
+    "counterparty-joined",
+    "invitation",
+    "invitation-reminder",
+    "invite-expired"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "dash-i-first": {
+   "spec": "spec-prototype-v2-unified/v22/dashboard-first.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "My Relationships and Start",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-relationships-and-start.html"
+    },
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [
+    "sign-up-and-verify"
+   ],
+   "emails": [
+    "verify-email",
+    "welcome"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "dash-i": {
+   "spec": "spec-prototype-v2-unified/v22/dashboard.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "My Relationships and Start",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-relationships-and-start.html"
+    },
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [
+    "account.name_pattern"
+   ],
+   "decisions": []
+  },
+  "dash-c": {
+   "spec": "spec-prototype-v2-unified/v22/dashboard-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    },
+    {
+     "title": "Accept or Decline an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "app-myrel": {
+   "spec": "spec-design-v2-prototype/my-relationships.html",
+   "docs": [
+    {
+     "title": "My Relationships and Start",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-relationships-and-start.html"
+    },
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "app-myrel-empty": {
+   "spec": "spec-design-v2-prototype/my-relationships.html",
+   "docs": [
+    {
+     "title": "My Relationships and Start",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-relationships-and-start.html"
+    },
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "dash-admin": {
+   "spec": "spec-prototype-v2-unified/v22/relationship-admin.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "My Relationships and Start",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-relationships-and-start.html"
+    },
+    {
+     "title": "Leave a Relationship",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/leave-a-relationship.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "rel.pause_by",
+    "rel.reminder_rhythm"
+   ],
+   "decisions": []
+  },
+  "notif": {
+   "spec": "spec-prototype-v2-unified/v22/notifications.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "notify.channels"
+   ],
+   "decisions": [
+    "PM-10"
+   ]
+  },
+  "notif-c": {
+   "spec": "spec-prototype-v2-unified/v22/notifications-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "notif-empty": {
+   "spec": "spec-prototype-v2-unified/v22/notifications-empty.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "app-start": {
+   "spec": "spec-design-v2-prototype/start.html",
+   "docs": [
+    {
+     "title": "My Relationships and Start",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-relationships-and-start.html"
+    },
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-draft": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Edit a Draft or Sent Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/edit-a-draft-or-sent-invite.html"
+    },
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-draft-members": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Edit a Draft or Sent Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/edit-a-draft-or-sent-invite.html"
+    },
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-draft-saved": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Edit a Draft or Sent Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/edit-a-draft-or-sent-invite.html"
+    },
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-invite-cancelled": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Edit a Draft or Sent Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/edit-a-draft-or-sent-invite.html"
+    },
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-invited": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Copy, Resend or Cancel an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/copy-resend-or-cancel-an-invite.html"
+    },
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [
+    "create-relationship"
+   ],
+   "emails": [
+    "invitation"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-invited-members": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Copy, Resend or Cancel an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/copy-resend-or-cancel-an-invite.html"
+    },
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "invite.expiry_days"
+   ],
+   "decisions": [
+    "PM-3"
+   ]
+  },
+  "rd-invited-aspects": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Copy, Resend or Cancel an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/copy-resend-or-cancel-an-invite.html"
+    },
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-invited-payment": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Copy, Resend or Cancel an Invite",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/copy-resend-or-cancel-an-invite.html"
+    },
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-joined-i": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    },
+    {
+     "title": "Answer the Assessment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/answer-the-assessment.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-joined-c": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    },
+    {
+     "title": "Answer the Assessment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/answer-the-assessment.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-waiting-i": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    },
+    {
+     "title": "Answer the Assessment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/answer-the-assessment.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-waiting-c": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    },
+    {
+     "title": "Answer the Assessment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/answer-the-assessment.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-live-i": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Results and Align",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/results-and-align.html"
+    },
+    {
+     "title": "Stage 6 · Align",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-6-align.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-live-c": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Results and Align",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/results-and-align.html"
+    },
+    {
+     "title": "Stage 6 · Align",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-6-align.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-live-aspects-i": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Propose a Change",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/propose-a-change.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "rel.aspect_changes"
+   ],
+   "decisions": []
+  },
+  "rd-live-aspects-c": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Propose a Change",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/propose-a-change.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "rel.aspect_changes"
+   ],
+   "decisions": []
+  },
+  "rd-live-members-i": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Relationship States by Role",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "rel.role_labels",
+    "roles.custom"
+   ],
+   "decisions": [
+    "PM-9"
+   ]
+  },
+  "rd-live-members-c": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Leave a Relationship",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/leave-a-relationship.html"
+    },
+    {
+     "title": "Ask to Be Removed",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/ask-to-be-removed.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "rel.pause_by"
+   ],
+   "decisions": []
+  },
+  "rd-trial-payment": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "Your 7 Days Free",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/your-7-days-free.html"
+    },
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "trial.days"
+   ],
+   "decisions": []
+  },
+  "rd-trial-ended-i": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Initiator)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html"
+    },
+    {
+     "title": "Add a Card or Take Your Extra Week",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [
+    "extra-week-ending",
+    "extra-week-started",
+    "paused-counterparty",
+    "paused-initiator",
+    "trial-ending"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-trial-ended-i-pay": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Initiator)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html"
+    },
+    {
+     "title": "Add a Card or Take Your Extra Week",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-trial-ended-c": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Counterparty)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/when-a-relationship-pauses.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [
+    "extra-week-ending",
+    "extra-week-started",
+    "paused-counterparty",
+    "paused-initiator",
+    "trial-ending"
+   ],
+   "settings": [
+    "billing.visible_to_counterparty"
+   ],
+   "decisions": []
+  },
+  "rd-extra-week": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Initiator)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html"
+    },
+    {
+     "title": "Add a Card or Take Your Extra Week",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [
+    "extra-week-ending",
+    "extra-week-started",
+    "paused-counterparty",
+    "paused-initiator",
+    "trial-ending"
+   ],
+   "settings": [
+    "extra_week.days"
+   ],
+   "decisions": []
+  },
+  "rd-paused-i": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Initiator)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html"
+    },
+    {
+     "title": "Add a Card or Take Your Extra Week",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [
+    "extra-week-ending",
+    "extra-week-started",
+    "paused-counterparty",
+    "paused-initiator",
+    "trial-ending"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-paused-i-pay": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Initiator)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html"
+    },
+    {
+     "title": "Add a Card or Take Your Extra Week",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-paused-c": {
+   "spec": "spec-design-v2-prototype/relationship-detail.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Counterparty)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/when-a-relationship-pauses.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [
+    "extra-week-ending",
+    "extra-week-started",
+    "paused-counterparty",
+    "paused-initiator",
+    "trial-ending"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "as-answer": {
+   "spec": "spec-design-v2-prototype/assessment.html",
+   "docs": [
+    {
+     "title": "Answer the Assessment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/answer-the-assessment.html"
+    },
+    {
+     "title": "Answer Scale",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/answer-scale.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "as-answer-c": {
+   "spec": "spec-design-v2-prototype/assessment.html",
+   "docs": [
+    {
+     "title": "Answer the Assessment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/answer-the-assessment.html"
+    },
+    {
+     "title": "Answer Scale",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/answer-scale.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "as-paused": {
+   "spec": "spec-design-v2-prototype/assessment.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Initiator)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html"
+    },
+    {
+     "title": "Add a Card or Take Your Extra Week",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "as-paused-c": {
+   "spec": "spec-design-v2-prototype/assessment.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Counterparty)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/when-a-relationship-pauses.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "as-lapsed": {
+   "spec": "spec-design-v2-prototype/assessment.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Initiator)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html"
+    },
+    {
+     "title": "Add a Card or Take Your Extra Week",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "as-lapsed-c": {
+   "spec": "spec-design-v2-prototype/assessment.html",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Counterparty)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/counterparty/when-a-relationship-pauses.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "align": {
+   "spec": "spec-design-v2-prototype/align.html",
+   "docs": [
+    {
+     "title": "Results and Align",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/results-and-align.html"
+    },
+    {
+     "title": "Stage 6 · Align",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/stages/stage-6-align.html"
+    },
+    {
+     "title": "Answer Scale",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/answer-scale.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "as-locked": {
+   "spec": "spec-prototype-v2-unified/v22/assessment-locked.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "When a Relationship Pauses (Initiator)",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html"
+    },
+    {
+     "title": "Add a Card or Take Your Extra Week",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "chat-all": {
+   "spec": "spec-design-v2-prototype/chat.html",
+   "docs": [
+    {
+     "title": "Chat and Discussion",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/chat-and-discussion.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "chat-rel": {
+   "spec": "spec-design-v2-prototype/chat.html",
+   "docs": [
+    {
+     "title": "Chat and Discussion",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/chat-and-discussion.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "rel.chat"
+   ],
+   "decisions": []
+  },
+  "chat-rel-invited": {
+   "spec": "spec-design-v2-prototype/chat.html",
+   "docs": [
+    {
+     "title": "Chat and Discussion",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/chat-and-discussion.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "chat-rel-paused": {
+   "spec": "spec-design-v2-prototype/chat.html",
+   "docs": [
+    {
+     "title": "Chat and Discussion",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/shared/chat-and-discussion.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "rel.chat"
+   ],
+   "decisions": []
+  },
+  "tpl-library": {
+   "spec": "spec-design-v2-prototype/templates.html",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "tpl-mine": {
+   "spec": "spec-design-v2-prototype/templates.html",
+   "docs": [
+    {
+     "title": "My Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "account.default_template",
+    "templates.my_templates_in_basic"
+   ],
+   "decisions": [
+    "PM-1"
+   ]
+  },
+  "tpl-mine-empty": {
+   "spec": "spec-design-v2-prototype/templates.html",
+   "docs": [
+    {
+     "title": "My Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "tpl-work": {
+   "spec": "spec-design-v2-prototype/templates.html",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "tpl-in-app": {
+   "spec": "spec-design-v2-prototype/relationship-template.html",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "tpl-mt-detail": {
+   "spec": "spec-design-v2-prototype/my-template-detail.html",
+   "docs": [
+    {
+     "title": "My Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "templates.delete_policy",
+    "templates.my_templates_in_basic"
+   ],
+   "decisions": [
+    "PM-1",
+    "PM-2"
+   ]
+  },
+  "tpl-mt-detail-unused": {
+   "spec": "spec-design-v2-prototype/my-template-detail.html",
+   "docs": [
+    {
+     "title": "My Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "templates.delete_policy"
+   ],
+   "decisions": [
+    "PM-2"
+   ]
+  },
+  "tpl-proposal": {
+   "spec": "spec-design-v2-prototype/template-proposal.html",
+   "docs": [
+    {
+     "title": "My Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "tpl-not-found": {
+   "spec": "spec-prototype-v2-unified/v22/template-not-found.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Pick a Template",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/pick-a-template.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "tb-new": {
+   "spec": "spec-prototype-v2-unified/v22/template-builder.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "My Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "tb-edit": {
+   "spec": "spec-prototype-v2-unified/v22/template-builder-edit.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "My Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "tb-cofounders": {
+   "spec": "spec-prototype-v2-unified/v22/template-builder-cofounders.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "My Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/my-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "pay-billing": {
+   "spec": "spec-design-v2-prototype/payment.html",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "account.plan",
+    "account.receipt_email",
+    "plan.name"
+   ],
+   "decisions": []
+  },
+  "bill-trial": {
+   "spec": "spec-prototype-v2-unified/v22/billing-trial.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [
+    "extra-week-ending",
+    "extra-week-started",
+    "paused-counterparty",
+    "paused-initiator",
+    "trial-ending"
+   ],
+   "settings": [
+    "plan.name",
+    "plan.price",
+    "trial.days"
+   ],
+   "decisions": []
+  },
+  "bill-extra": {
+   "spec": "spec-prototype-v2-unified/v22/billing-extra-week.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [
+    "extra-week-ending",
+    "extra-week-started",
+    "paused-counterparty",
+    "paused-initiator",
+    "trial-ending"
+   ],
+   "settings": [
+    "extra_week.days"
+   ],
+   "decisions": []
+  },
+  "bill-card-added": {
+   "spec": "spec-prototype-v2-unified/v22/billing-card-added.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back",
+    "card-added-and-renewal",
+    "trial-and-extra-week"
+   ],
+   "emails": [
+    "cancelled",
+    "extra-week-ending",
+    "extra-week-started",
+    "paused-counterparty",
+    "paused-initiator",
+    "reactivated",
+    "receipt",
+    "renewal-upcoming"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "rd-live-card": {
+   "spec": "spec-prototype-v2-unified/v22/rd-live-card-added.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "card-added-and-renewal"
+   ],
+   "emails": [
+    "receipt",
+    "renewal-upcoming"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "bill-renewal": {
+   "spec": "spec-prototype-v2-unified/v22/billing-renewal.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "card-added-and-renewal"
+   ],
+   "emails": [
+    "receipt",
+    "renewal-upcoming"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "bill-failed": {
+   "spec": "spec-prototype-v2-unified/v22/billing-failed.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "card-added-and-renewal",
+    "failed-payment-dunning"
+   ],
+   "emails": [
+    "paused-counterparty",
+    "paused-initiator",
+    "payment-failed",
+    "payment-final",
+    "receipt",
+    "renewal-upcoming"
+   ],
+   "settings": [
+    "billing.dunning_mode",
+    "billing.dunning_window_days",
+    "ui.problem_tone"
+   ],
+   "decisions": [
+    "PM-6"
+   ]
+  },
+  "bill-final": {
+   "spec": "spec-prototype-v2-unified/v22/billing-final-notice.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "failed-payment-dunning"
+   ],
+   "emails": [
+    "paused-counterparty",
+    "paused-initiator",
+    "payment-failed",
+    "payment-final"
+   ],
+   "settings": [
+    "billing.dunning_final_notice_day",
+    "billing.dunning_mode",
+    "billing.dunning_window_days"
+   ],
+   "decisions": [
+    "PM-6"
+   ]
+  },
+  "bill-cancel": {
+   "spec": "spec-prototype-v2-unified/v22/billing-cancel.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back"
+   ],
+   "emails": [
+    "cancelled",
+    "reactivated",
+    "resumed-counterparty",
+    "win-back"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "bill-cancelled": {
+   "spec": "spec-prototype-v2-unified/v22/billing-cancelled.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back"
+   ],
+   "emails": [
+    "cancelled",
+    "reactivated",
+    "resumed-counterparty",
+    "win-back"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "bill-winback": {
+   "spec": "spec-prototype-v2-unified/v22/billing-winback.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back"
+   ],
+   "emails": [
+    "cancelled",
+    "reactivated",
+    "resumed-counterparty",
+    "win-back"
+   ],
+   "settings": [
+    "winback.offer"
+   ],
+   "decisions": [
+    "PM-7"
+   ]
+  },
+  "bill-reactivated": {
+   "spec": "spec-prototype-v2-unified/v22/billing-reactivated.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back",
+    "failed-payment-dunning"
+   ],
+   "emails": [
+    "cancelled",
+    "paused-counterparty",
+    "paused-initiator",
+    "payment-failed",
+    "payment-final",
+    "reactivated",
+    "resumed-counterparty",
+    "win-back"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "pay-c": {
+   "spec": "spec-design-v2-prototype/payment.html",
+   "docs": [
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "billing.visible_to_counterparty"
+   ],
+   "decisions": []
+  },
+  "bill-c-guard": {
+   "spec": "spec-prototype-v2-unified/v22/billing-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Payment",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/initiator/payment.html"
+    },
+    {
+     "title": "Plans and Trial",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/plans-and-trial.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "billing.visible_to_counterparty"
+   ],
+   "decisions": []
+  },
+  "set-account": {
+   "spec": "spec-design-v2-prototype/settings.html",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "set2-profile": {
+   "spec": "spec-prototype-v2-unified/v22/settings-profile.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "set2-security": {
+   "spec": "spec-prototype-v2-unified/v22/settings-security.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [
+    "magic-link",
+    "new-sign-in",
+    "password-changed",
+    "password-reset"
+   ],
+   "settings": [
+    "auth.session_days"
+   ],
+   "decisions": []
+  },
+  "set2-notifications": {
+   "spec": "spec-prototype-v2-unified/v22/settings-notifications.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "notify.channels",
+    "user.notify.digest",
+    "user.notify.quiet_hours",
+    "user.notify.security_and_payment"
+   ],
+   "decisions": [
+    "PM-10"
+   ]
+  },
+  "set2-privacy": {
+   "spec": "spec-prototype-v2-unified/v22/settings-privacy.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "support.access_grant",
+    "user.consent.product_news",
+    "user.consent.usage_counts",
+    "user.privacy.hide_last_seen"
+   ],
+   "decisions": [
+    "PM-12"
+   ]
+  },
+  "set2-data": {
+   "spec": "spec-prototype-v2-unified/v22/settings-data.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "account-deletion",
+    "data-export"
+   ],
+   "emails": [
+    "account-deleted",
+    "deletion-reminder",
+    "deletion-scheduled",
+    "export-ready",
+    "relationship-closed-counterparty"
+   ],
+   "settings": [
+    "retention.export_link_days"
+   ],
+   "decisions": [
+    "PM-5"
+   ]
+  },
+  "set2-export-ready": {
+   "spec": "spec-prototype-v2-unified/v22/settings-data-export-ready.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [
+    "data-export"
+   ],
+   "emails": [
+    "export-ready"
+   ],
+   "settings": [
+    "retention.export_link_days"
+   ],
+   "decisions": [
+    "PM-5"
+   ]
+  },
+  "set2-delete": {
+   "spec": "spec-prototype-v2-unified/v22/settings-data-delete.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Delete Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/delete-your-account.html"
+    }
+   ],
+   "flows": [
+    "account-deletion"
+   ],
+   "emails": [
+    "account-deleted",
+    "deletion-reminder",
+    "deletion-scheduled",
+    "relationship-closed-counterparty"
+   ],
+   "settings": [
+    "retention.deletion_grace_days",
+    "retention.shared_during_grace",
+    "retention.shared_results_after_close_days"
+   ],
+   "decisions": [
+    "PM-4"
+   ]
+  },
+  "set2-prefs": {
+   "spec": "spec-prototype-v2-unified/v22/settings-preferences.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "user.language",
+    "user.theme"
+   ],
+   "decisions": []
+  },
+  "acct-deletion-scheduled": {
+   "spec": "spec-prototype-v2-unified/v22/account-deletion-scheduled.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Delete Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/delete-your-account.html"
+    }
+   ],
+   "flows": [
+    "account-deletion"
+   ],
+   "emails": [
+    "account-deleted",
+    "deletion-reminder",
+    "deletion-scheduled",
+    "relationship-closed-counterparty"
+   ],
+   "settings": [
+    "retention.deletion_grace_days",
+    "retention.shared_during_grace",
+    "retention.shared_results_after_close_days"
+   ],
+   "decisions": [
+    "PM-4"
+   ]
+  },
+  "set2-profile-c": {
+   "spec": "spec-prototype-v2-unified/v22/settings-profile-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "set2-security-c": {
+   "spec": "spec-prototype-v2-unified/v22/settings-security-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "set2-notifications-c": {
+   "spec": "spec-prototype-v2-unified/v22/settings-notifications-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "user.notify.digest"
+   ],
+   "decisions": []
+  },
+  "set2-privacy-c": {
+   "spec": "spec-prototype-v2-unified/v22/settings-privacy-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "user.privacy.hide_last_seen"
+   ],
+   "decisions": []
+  },
+  "set2-data-c": {
+   "spec": "spec-prototype-v2-unified/v22/settings-data-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "set2-export-ready-c": {
+   "spec": "spec-prototype-v2-unified/v22/settings-data-export-ready-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "set2-delete-c": {
+   "spec": "spec-prototype-v2-unified/v22/settings-data-delete-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Delete Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/delete-your-account.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "set2-prefs-c": {
+   "spec": "spec-prototype-v2-unified/v22/settings-preferences-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Profile and Password",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/profile-and-password.html"
+    },
+    {
+     "title": "Account Menu",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/account-menu.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "acct-deletion-scheduled-c": {
+   "spec": "spec-prototype-v2-unified/v22/account-deletion-scheduled-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Delete Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/delete-your-account.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "retention.shared_during_grace"
+   ],
+   "decisions": [
+    "PM-4"
+   ]
+  },
+  "acct-deleted": {
+   "spec": "spec-prototype-v2-unified/v22/account-deleted.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Delete Your Account",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/account/delete-your-account.html"
+    }
+   ],
+   "flows": [
+    "account-deletion"
+   ],
+   "emails": [
+    "account-deleted",
+    "deletion-reminder",
+    "deletion-scheduled",
+    "relationship-closed-counterparty"
+   ],
+   "settings": [],
+   "decisions": []
+  },
+  "prv-center": {
+   "spec": "spec-prototype-v2-unified/v22/privacy-center.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "trust.publish_rule"
+   ],
+   "decisions": [
+    "PM-11"
+   ]
+  },
+  "prv-center-c": {
+   "spec": "spec-prototype-v2-unified/v22/privacy-center-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "prv-sealed": {
+   "spec": "spec-prototype-v2-unified/v22/sealed-answers.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "answers.reveal"
+   ],
+   "decisions": []
+  },
+  "prv-sealed-c": {
+   "spec": "spec-prototype-v2-unified/v22/sealed-answers-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Core Concepts",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/core-concepts.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "answers.reveal"
+   ],
+   "decisions": []
+  },
+  "sup-help": {
+   "spec": "spec-prototype-v2-unified/v22/help.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "sup-help-c": {
+   "spec": "spec-prototype-v2-unified/v22/help-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "sup-article": {
+   "spec": "spec-prototype-v2-unified/v22/help-article.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "sup-article-c": {
+   "spec": "spec-prototype-v2-unified/v22/help-article-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "sup-contact": {
+   "spec": "spec-prototype-v2-unified/v22/help-contact.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [
+    "support.access_grant"
+   ],
+   "decisions": [
+    "PM-12"
+   ]
+  },
+  "sup-contact-c": {
+   "spec": "spec-prototype-v2-unified/v22/help-contact-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "sup-sent": {
+   "spec": "spec-prototype-v2-unified/v22/help-sent.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "sup-sent-c": {
+   "spec": "spec-prototype-v2-unified/v22/help-sent-c.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Quickstart",
+     "kind": "Get Started",
+     "url": "https://as2designui.vercel.app/start/quickstart.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "err-404": {
+   "spec": "spec-prototype-v2-unified/v22/404.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Copy Rules",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/copy-rules.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "err-500": {
+   "spec": "spec-prototype-v2-unified/v22/error.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Copy Rules",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/copy-rules.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "err-offline": {
+   "spec": "spec-prototype-v2-unified/v22/offline.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Copy Rules",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/copy-rules.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-verify-email": {
+   "spec": "spec-prototype-v2-unified/emails/verify-email.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "sign-up-and-verify"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-welcome": {
+   "spec": "spec-prototype-v2-unified/emails/welcome.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "sign-up-and-verify"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-magic-link": {
+   "spec": "spec-prototype-v2-unified/emails/magic-link.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-password-reset": {
+   "spec": "spec-prototype-v2-unified/emails/password-reset.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-password-changed": {
+   "spec": "spec-prototype-v2-unified/emails/password-changed.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-new-sign-in": {
+   "spec": "spec-prototype-v2-unified/emails/new-sign-in.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "sign-in-security"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-invitation": {
+   "spec": "spec-prototype-v2-unified/emails/invitation.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    },
+    {
+     "title": "Email · Invitation",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/emails/invitation.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join",
+    "create-relationship"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-invitation-reminder": {
+   "spec": "spec-prototype-v2-unified/emails/invitation-reminder.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-invite-expired": {
+   "spec": "spec-prototype-v2-unified/emails/invite-expired.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [],
+   "settings": [
+    "invite.expiry_days"
+   ],
+   "decisions": [
+    "PM-3"
+   ]
+  },
+  "em-counterparty-joined": {
+   "spec": "spec-prototype-v2-unified/emails/counterparty-joined.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    },
+    {
+     "title": "Email · Counterparty Joined",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/emails/counterparty-joined.html"
+    }
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-results-ready": {
+   "spec": "spec-prototype-v2-unified/emails/results-ready.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-change-proposed": {
+   "spec": "spec-prototype-v2-unified/emails/change-proposed.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-paused-initiator": {
+   "spec": "spec-prototype-v2-unified/emails/paused-initiator.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    },
+    {
+     "title": "Email · Paused (Initiator)",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/emails/paused-initiator.html"
+    }
+   ],
+   "flows": [
+    "failed-payment-dunning",
+    "trial-and-extra-week"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-paused-counterparty": {
+   "spec": "spec-prototype-v2-unified/emails/paused-counterparty.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    },
+    {
+     "title": "Email · Paused (Counterparty)",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/emails/paused-counterparty.html"
+    }
+   ],
+   "flows": [
+    "failed-payment-dunning",
+    "trial-and-extra-week"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-resumed-counterparty": {
+   "spec": "spec-prototype-v2-unified/emails/resumed-counterparty.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-trial-ending": {
+   "spec": "spec-prototype-v2-unified/emails/trial-ending.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    },
+    {
+     "title": "Email · Trial Started",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/emails/trial-started.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-extra-week-started": {
+   "spec": "spec-prototype-v2-unified/emails/extra-week-started.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-extra-week-ending": {
+   "spec": "spec-prototype-v2-unified/emails/extra-week-ending.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-receipt": {
+   "spec": "spec-prototype-v2-unified/emails/receipt.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "card-added-and-renewal"
+   ],
+   "emails": [],
+   "settings": [
+    "account.receipt_email"
+   ],
+   "decisions": []
+  },
+  "em-renewal-upcoming": {
+   "spec": "spec-prototype-v2-unified/emails/renewal-upcoming.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "card-added-and-renewal"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-payment-failed": {
+   "spec": "spec-prototype-v2-unified/emails/payment-failed.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "failed-payment-dunning"
+   ],
+   "emails": [],
+   "settings": [
+    "billing.dunning_mode"
+   ],
+   "decisions": [
+    "PM-6"
+   ]
+  },
+  "em-payment-final": {
+   "spec": "spec-prototype-v2-unified/emails/payment-final.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "failed-payment-dunning"
+   ],
+   "emails": [],
+   "settings": [
+    "billing.dunning_mode"
+   ],
+   "decisions": [
+    "PM-6"
+   ]
+  },
+  "em-cancelled": {
+   "spec": "spec-prototype-v2-unified/emails/cancelled.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-win-back": {
+   "spec": "spec-prototype-v2-unified/emails/win-back.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back"
+   ],
+   "emails": [],
+   "settings": [
+    "winback.offer"
+   ],
+   "decisions": [
+    "PM-7"
+   ]
+  },
+  "em-reactivated": {
+   "spec": "spec-prototype-v2-unified/emails/reactivated.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "cancel-and-win-back"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-export-ready": {
+   "spec": "spec-prototype-v2-unified/emails/export-ready.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "data-export"
+   ],
+   "emails": [],
+   "settings": [
+    "retention.export_link_days"
+   ],
+   "decisions": [
+    "PM-5"
+   ]
+  },
+  "em-deletion-scheduled": {
+   "spec": "spec-prototype-v2-unified/emails/deletion-scheduled.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "account-deletion"
+   ],
+   "emails": [],
+   "settings": [
+    "retention.deletion_grace_days"
+   ],
+   "decisions": [
+    "PM-4"
+   ]
+  },
+  "em-deletion-reminder": {
+   "spec": "spec-prototype-v2-unified/emails/deletion-reminder.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "account-deletion"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-account-deleted": {
+   "spec": "spec-prototype-v2-unified/emails/account-deleted.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "account-deletion"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "em-relationship-closed-counterparty": {
+   "spec": "spec-prototype-v2-unified/emails/relationship-closed-counterparty.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Email Templates",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/email-templates.html"
+    }
+   ],
+   "flows": [
+    "account-deletion"
+   ],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-review": {
+   "spec": "spec-prototype-v2-unified/studio/review.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-settings-system": {
+   "spec": "spec-prototype-v2-unified/studio/settings-system.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-settings-account": {
+   "spec": "spec-prototype-v2-unified/studio/settings-account.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-settings-user": {
+   "spec": "spec-prototype-v2-unified/studio/settings-user.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-settings-relationship": {
+   "spec": "spec-prototype-v2-unified/studio/settings-relationship.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-docs": {
+   "spec": "spec-prototype-v2-unified/studio/docs.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-release": {
+   "spec": "spec-prototype-v2-unified/studio/release.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-tokens": {
+   "spec": "spec-prototype-v2-unified/studio/tokens.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flows": {
+   "spec": "spec-prototype-v2-unified/studio/flows.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-create-relationship": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-sign-up-and-verify": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-sign-in-security": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-counterparty-invite-and-join": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-trial-and-extra-week": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-card-added-and-renewal": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-failed-payment-dunning": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-cancel-and-win-back": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-data-export": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-flow-account-deletion": {
+   "spec": "spec-prototype-v2-unified/studio/flow.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-emails": {
+   "spec": "spec-prototype-v2-unified/studio/emails.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "st-touchpoints": {
+   "spec": "spec-prototype-v2-unified/studio/touchpoints.html (generated by _tool/v22)",
+   "docs": [
+    {
+     "title": "Docs Changelog",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/changelog.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-crud": {
+   "spec": "spec-design-v2-prototype/admin-crud-matrix.html",
+   "docs": [
+    {
+     "title": "CRUD and Permissions",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/crud-and-permissions.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-crud-broken": {
+   "spec": "spec-design-v2-prototype/admin-crud-matrix.html",
+   "docs": [
+    {
+     "title": "CRUD and Permissions",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/crud-and-permissions.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-spec-overview": {
+   "spec": "spec-design-v2-bundles/13-admin-project-spec/s01-overview.html",
+   "docs": [
+    {
+     "title": "Who Sees the Admin Rail",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-spec-validation": {
+   "spec": "spec-design-v2-bundles/13-admin-project-spec/s02-validation.html",
+   "docs": [
+    {
+     "title": "Who Sees the Admin Rail",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-spec-story": {
+   "spec": "spec-design-v2-bundles/13-admin-project-spec/s03-story-07-billing.html",
+   "docs": [
+    {
+     "title": "Who Sees the Admin Rail",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-spec-noaccess": {
+   "spec": "spec-design-v2-bundles/13-admin-project-spec/s04-no-access.html",
+   "docs": [
+    {
+     "title": "Who Sees the Admin Rail",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-spec-empty": {
+   "spec": "spec-design-v2-bundles/13-admin-project-spec/s04b-empty.html",
+   "docs": [
+    {
+     "title": "Who Sees the Admin Rail",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-spec-suggest": {
+   "spec": "spec-design-v2-bundles/13-admin-project-spec/s05-annotate.html",
+   "docs": [
+    {
+     "title": "Who Sees the Admin Rail",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-spec-suggest-chat": {
+   "spec": "spec-design-v2-bundles/13-admin-project-spec/s05-annotate.html",
+   "docs": [
+    {
+     "title": "Who Sees the Admin Rail",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "adm-spec-suggest-sent": {
+   "spec": "spec-design-v2-bundles/13-admin-project-spec/s05-annotate.html",
+   "docs": [
+    {
+     "title": "Who Sees the Admin Rail",
+     "kind": "Guide",
+     "url": "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "ds-baseline": {
+   "spec": "spec-design-v2-prototype/baseline.html",
+   "docs": [
+    {
+     "title": "Status Chips",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/status-chips.html"
+    },
+    {
+     "title": "Copy Rules",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/copy-rules.html"
+    },
+    {
+     "title": "Glossary",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/glossary.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "ds-patterns": {
+   "spec": "spec-design-v2-bundles/09-spec-design-system-tokens-v2/patterns.html",
+   "docs": [
+    {
+     "title": "Status Chips",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/status-chips.html"
+    },
+    {
+     "title": "Copy Rules",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/copy-rules.html"
+    },
+    {
+     "title": "Glossary",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/glossary.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  },
+  "ds-flow-map": {
+   "spec": "spec-design-v2-prototype/index.html",
+   "docs": [
+    {
+     "title": "Status Chips",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/states/status-chips.html"
+    },
+    {
+     "title": "Copy Rules",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/copy-rules.html"
+    },
+    {
+     "title": "Glossary",
+     "kind": "Reference",
+     "url": "https://as2designui.vercel.app/reference/copy/glossary.html"
+    }
+   ],
+   "flows": [],
+   "emails": [],
+   "settings": [],
+   "decisions": []
+  }
+ },
+ "docs": {
+  "studio/flow.html?id=account-deletion": {
+   "title": "Flow · Account Deletion With Grace Period",
+   "kind": "Flow",
+   "screens": [
+    "set2-data",
+    "set2-delete",
+    "acct-deletion-scheduled",
+    "acct-deleted",
+    "em-deletion-scheduled",
+    "em-deletion-reminder",
+    "em-account-deleted",
+    "em-relationship-closed-counterparty"
+   ]
+  },
+  "studio/flow.html?id=cancel-and-win-back": {
+   "title": "Flow · Cancel, Win-Back and Reactivate",
+   "kind": "Flow",
+   "screens": [
+    "bill-card-added",
+    "bill-cancel",
+    "bill-cancelled",
+    "bill-winback",
+    "bill-reactivated",
+    "em-resumed-counterparty",
+    "em-cancelled",
+    "em-win-back",
+    "em-reactivated"
+   ]
+  },
+  "studio/flow.html?id=card-added-and-renewal": {
+   "title": "Flow · Card Added and Monthly Renewal",
+   "kind": "Flow",
+   "screens": [
+    "bill-card-added",
+    "rd-live-card",
+    "bill-renewal",
+    "bill-failed",
+    "em-receipt",
+    "em-renewal-upcoming"
+   ]
+  },
+  "studio/flow.html?id=create-relationship": {
+   "title": "Flow · Create New Relationship",
+   "kind": "Flow",
+   "screens": [
+    "pub-templates",
+    "pub-template-page",
+    "onb-modal",
+    "onb-assist-s1",
+    "onb-assist-s2",
+    "onb-assist-s3",
+    "onb-assist-s4",
+    "onb-assist-s5",
+    "wiz-s4",
+    "rd-invited",
+    "em-invitation"
+   ]
+  },
+  "studio/flow.html?id=data-export": {
+   "title": "Flow · Download Your Data",
+   "kind": "Flow",
+   "screens": [
+    "set2-data",
+    "set2-export-ready",
+    "em-export-ready"
+   ]
+  },
+  "studio/flow.html?id=failed-payment-dunning": {
+   "title": "Flow · Failed Payment (Dunning)",
+   "kind": "Flow",
+   "screens": [
+    "bill-failed",
+    "bill-final",
+    "bill-reactivated",
+    "em-paused-initiator",
+    "em-paused-counterparty",
+    "em-payment-failed",
+    "em-payment-final"
+   ]
+  },
+  "studio/flow.html?id=trial-and-extra-week": {
+   "title": "Flow · Free Trial and Extra Week",
+   "kind": "Flow",
+   "screens": [
+    "rd-trial-ended-i",
+    "rd-trial-ended-c",
+    "rd-extra-week",
+    "rd-paused-i",
+    "rd-paused-c",
+    "bill-trial",
+    "bill-extra",
+    "bill-card-added",
+    "em-paused-initiator",
+    "em-paused-counterparty",
+    "em-trial-ending",
+    "em-extra-week-started",
+    "em-extra-week-ending"
+   ]
+  },
+  "studio/flow.html?id=counterparty-invite-and-join": {
+   "title": "Flow · Invite and Join",
+   "kind": "Flow",
+   "screens": [
+    "join-s1",
+    "join-s2",
+    "join-s3",
+    "prv-consent",
+    "dash-c-first",
+    "join-decline",
+    "err-invite-expired",
+    "err-invite-used",
+    "em-invitation",
+    "em-invitation-reminder",
+    "em-invite-expired",
+    "em-counterparty-joined"
+   ]
+  },
+  "studio/flow.html?id=sign-in-security": {
+   "title": "Flow · Sign In and Account Security",
+   "kind": "Flow",
+   "screens": [
+    "auth-sign-in",
+    "auth-sign-in-error",
+    "auth-session-expired",
+    "auth-magic-link",
+    "auth-forgot",
+    "auth-forgot-sent",
+    "auth-reset",
+    "auth-reset-expired",
+    "dash-i",
+    "set2-security",
+    "em-magic-link",
+    "em-password-reset",
+    "em-password-changed",
+    "em-new-sign-in"
+   ]
+  },
+  "studio/flow.html?id=sign-up-and-verify": {
+   "title": "Flow · Sign Up and Verify",
+   "kind": "Flow",
+   "screens": [
+    "auth-sign-up",
+    "auth-verify",
+    "auth-verified",
+    "onb-member",
+    "dash-i-first",
+    "em-verify-email",
+    "em-welcome"
+   ]
+  },
+  "https://as2designui.vercel.app/start/core-concepts.html": {
+   "title": "Core Concepts",
+   "kind": "Get Started",
+   "screens": [
+    "pub-home",
+    "pub-how-it-works",
+    "pub-features",
+    "pub-about",
+    "pub-trust",
+    "touch-og",
+    "dash-c-first",
+    "dash-c",
+    "pay-c",
+    "prv-center",
+    "prv-center-c",
+    "prv-sealed",
+    "prv-sealed-c"
+   ]
+  },
+  "https://as2designui.vercel.app/start/plans-and-trial.html": {
+   "title": "Plans and Trial",
+   "kind": "Get Started",
+   "screens": [
+    "pub-pricing",
+    "pub-pricing-wire",
+    "onb-assist-s5",
+    "wiz-s5",
+    "wiz-s5-plan",
+    "pay-billing",
+    "bill-trial",
+    "bill-extra",
+    "bill-card-added",
+    "rd-live-card",
+    "bill-renewal",
+    "bill-failed",
+    "bill-final",
+    "bill-cancel",
+    "bill-cancelled",
+    "bill-winback",
+    "bill-reactivated",
+    "bill-c-guard"
+   ]
+  },
+  "https://as2designui.vercel.app/start/quickstart.html": {
+   "title": "Quickstart",
+   "kind": "Get Started",
+   "screens": [
+    "dash-i-first",
+    "dash-i",
+    "app-myrel",
+    "app-myrel-empty",
+    "app-start",
+    "sup-help",
+    "sup-help-c",
+    "sup-article",
+    "sup-article-c",
+    "sup-contact",
+    "sup-contact-c",
+    "sup-sent",
+    "sup-sent-c"
+   ]
+  },
+  "https://as2designui.vercel.app/start/what-is-alignsynch.html": {
+   "title": "What Is AlignSynch",
+   "kind": "Get Started",
+   "screens": [
+    "pub-home",
+    "pub-how-it-works",
+    "pub-features",
+    "pub-about",
+    "pub-contact",
+    "pub-blog",
+    "pub-blog-post",
+    "pub-terms",
+    "pub-privacy",
+    "pub-trust",
+    "touch-og"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/counterparty/accept-or-decline-an-invite.html": {
+   "title": "Accept or Decline an Invite",
+   "kind": "Guide",
+   "screens": [
+    "join-s1",
+    "join-s2",
+    "join-s3",
+    "prv-consent",
+    "dash-c-first",
+    "join-landed",
+    "join-decline",
+    "err-invite-expired",
+    "err-invite-used",
+    "dash-c"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/account/account-menu.html": {
+   "title": "Account Menu",
+   "kind": "Guide",
+   "screens": [
+    "notif",
+    "notif-c",
+    "notif-empty",
+    "set-account",
+    "set2-profile",
+    "set2-security",
+    "set2-notifications",
+    "set2-privacy",
+    "set2-prefs",
+    "set2-profile-c",
+    "set2-security-c",
+    "set2-notifications-c",
+    "set2-privacy-c",
+    "set2-prefs-c"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/add-a-card-or-take-your-extra-week.html": {
+   "title": "Add a Card or Take Your Extra Week",
+   "kind": "Guide",
+   "screens": [
+    "rd-trial-ended-i",
+    "rd-trial-ended-i-pay",
+    "rd-extra-week",
+    "rd-paused-i",
+    "rd-paused-i-pay",
+    "as-paused",
+    "as-lapsed",
+    "as-locked"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/shared/answer-the-assessment.html": {
+   "title": "Answer the Assessment",
+   "kind": "Guide",
+   "screens": [
+    "rd-joined-i",
+    "rd-joined-c",
+    "rd-waiting-i",
+    "rd-waiting-c",
+    "as-answer",
+    "as-answer-c"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/counterparty/ask-to-be-removed.html": {
+   "title": "Ask to Be Removed",
+   "kind": "Guide",
+   "screens": [
+    "rd-live-members-c"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/admin/crud-and-permissions.html": {
+   "title": "CRUD and Permissions",
+   "kind": "Guide",
+   "screens": [
+    "adm-crud",
+    "adm-crud-broken"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/shared/chat-and-discussion.html": {
+   "title": "Chat and Discussion",
+   "kind": "Guide",
+   "screens": [
+    "chat-all",
+    "chat-rel",
+    "chat-rel-invited",
+    "chat-rel-paused"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/copy-resend-or-cancel-an-invite.html": {
+   "title": "Copy, Resend or Cancel an Invite",
+   "kind": "Guide",
+   "screens": [
+    "rd-invited",
+    "rd-invited-members",
+    "rd-invited-aspects",
+    "rd-invited-payment"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/create-your-account.html": {
+   "title": "Create Your Account",
+   "kind": "Guide",
+   "screens": [
+    "auth-sign-up",
+    "auth-verify",
+    "auth-verified",
+    "onb-member",
+    "onb-assist-s4",
+    "wiz-s4"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/account/delete-your-account.html": {
+   "title": "Delete Your Account",
+   "kind": "Guide",
+   "screens": [
+    "set2-delete",
+    "acct-deletion-scheduled",
+    "set2-delete-c",
+    "acct-deletion-scheduled-c",
+    "acct-deleted"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/edit-a-draft-or-sent-invite.html": {
+   "title": "Edit a Draft or Sent Invite",
+   "kind": "Guide",
+   "screens": [
+    "wiz-edit-invited",
+    "rd-draft",
+    "rd-draft-members",
+    "rd-draft-saved",
+    "rd-invite-cancelled"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/admin/email-templates.html": {
+   "title": "Email Templates",
+   "kind": "Guide",
+   "screens": [
+    "em-verify-email",
+    "em-welcome",
+    "em-magic-link",
+    "em-password-reset",
+    "em-password-changed",
+    "em-new-sign-in",
+    "em-invitation",
+    "em-invitation-reminder",
+    "em-invite-expired",
+    "em-counterparty-joined",
+    "em-results-ready",
+    "em-change-proposed",
+    "em-paused-initiator",
+    "em-paused-counterparty",
+    "em-resumed-counterparty",
+    "em-trial-ending",
+    "em-extra-week-started",
+    "em-extra-week-ending",
+    "em-receipt",
+    "em-renewal-upcoming",
+    "em-payment-failed",
+    "em-payment-final",
+    "em-cancelled",
+    "em-win-back",
+    "em-reactivated",
+    "em-export-ready",
+    "em-deletion-scheduled",
+    "em-deletion-reminder",
+    "em-account-deleted",
+    "em-relationship-closed-counterparty"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/if-a-draft-cant-be-created.html": {
+   "title": "If a Draft Can’t Be Created",
+   "kind": "Guide",
+   "screens": [
+    "wiz-create-failed"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/shared/leave-a-relationship.html": {
+   "title": "Leave a Relationship",
+   "kind": "Guide",
+   "screens": [
+    "dash-admin",
+    "rd-live-members-c"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/my-relationships-and-start.html": {
+   "title": "My Relationships and Start",
+   "kind": "Guide",
+   "screens": [
+    "dash-i-first",
+    "dash-i",
+    "app-myrel",
+    "app-myrel-empty",
+    "dash-admin",
+    "app-start"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/my-templates.html": {
+   "title": "My Templates",
+   "kind": "Guide",
+   "screens": [
+    "tpl-mine",
+    "tpl-mine-empty",
+    "tpl-mt-detail",
+    "tpl-mt-detail-unused",
+    "tpl-proposal",
+    "tb-new",
+    "tb-edit",
+    "tb-cofounders"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/payment.html": {
+   "title": "Payment",
+   "kind": "Guide",
+   "screens": [
+    "rd-trial-payment",
+    "pay-billing",
+    "bill-trial",
+    "bill-extra",
+    "bill-card-added",
+    "rd-live-card",
+    "bill-renewal",
+    "bill-failed",
+    "bill-final",
+    "bill-cancel",
+    "bill-cancelled",
+    "bill-winback",
+    "bill-reactivated",
+    "bill-c-guard"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/pick-a-template.html": {
+   "title": "Pick a Template",
+   "kind": "Guide",
+   "screens": [
+    "pub-templates",
+    "pub-template-page",
+    "pub-templates-from-pricing",
+    "tpl-not-found-pub",
+    "onb-modal",
+    "tpl-library",
+    "tpl-work",
+    "tpl-in-app",
+    "tpl-not-found"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/account/profile-and-password.html": {
+   "title": "Profile and Password",
+   "kind": "Guide",
+   "screens": [
+    "auth-sign-in",
+    "auth-sign-in-out",
+    "auth-sign-in-error",
+    "auth-session-expired",
+    "auth-magic-link",
+    "auth-forgot",
+    "auth-forgot-sent",
+    "auth-reset",
+    "auth-reset-expired",
+    "set-account",
+    "set2-profile",
+    "set2-security",
+    "set2-notifications",
+    "set2-privacy",
+    "set2-data",
+    "set2-export-ready",
+    "set2-prefs",
+    "set2-profile-c",
+    "set2-security-c",
+    "set2-notifications-c",
+    "set2-privacy-c",
+    "set2-data-c",
+    "set2-export-ready-c",
+    "set2-prefs-c"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/shared/propose-a-change.html": {
+   "title": "Propose a Change",
+   "kind": "Guide",
+   "screens": [
+    "rd-live-aspects-i",
+    "rd-live-aspects-c"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/shared/results-and-align.html": {
+   "title": "Results and Align",
+   "kind": "Guide",
+   "screens": [
+    "rd-live-i",
+    "rd-live-c",
+    "align"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/counterparty/save-these-aspects-as-a-template.html": {
+   "title": "Save These Aspects as a Template",
+   "kind": "Guide",
+   "screens": []
+  },
+  "https://as2designui.vercel.app/guides/initiator/send-the-invite.html": {
+   "title": "Send the Invite",
+   "kind": "Guide",
+   "screens": [
+    "onb-assist-s5",
+    "wiz-s5"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/set-up-details-settings-and-aspects.html": {
+   "title": "Set Up Details, Settings and Aspects",
+   "kind": "Guide",
+   "screens": [
+    "onb-assist-s1",
+    "onb-assist-s2",
+    "onb-assist-s3",
+    "wiz-s1",
+    "wiz-s2",
+    "wiz-s3",
+    "wiz-from-mt"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/counterparty/when-a-relationship-pauses.html": {
+   "title": "When a Relationship Pauses (Counterparty)",
+   "kind": "Guide",
+   "screens": [
+    "rd-trial-ended-c",
+    "rd-paused-c",
+    "as-paused-c",
+    "as-lapsed-c"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/when-a-relationship-pauses.html": {
+   "title": "When a Relationship Pauses (Initiator)",
+   "kind": "Guide",
+   "screens": [
+    "rd-trial-ended-i",
+    "rd-trial-ended-i-pay",
+    "rd-extra-week",
+    "rd-paused-i",
+    "rd-paused-i-pay",
+    "as-paused",
+    "as-lapsed",
+    "as-locked"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/admin/who-sees-the-admin-rail.html": {
+   "title": "Who Sees the Admin Rail",
+   "kind": "Guide",
+   "screens": [
+    "adm-spec-overview",
+    "adm-spec-validation",
+    "adm-spec-story",
+    "adm-spec-noaccess",
+    "adm-spec-empty",
+    "adm-spec-suggest",
+    "adm-spec-suggest-chat",
+    "adm-spec-suggest-sent"
+   ]
+  },
+  "https://as2designui.vercel.app/guides/initiator/your-7-days-free.html": {
+   "title": "Your 7 Days Free",
+   "kind": "Guide",
+   "screens": [
+    "pub-pricing",
+    "pub-pricing-wire",
+    "wiz-s5-plan",
+    "rd-trial-payment"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/states/answer-scale.html": {
+   "title": "Answer Scale",
+   "kind": "Reference",
+   "screens": [
+    "as-answer",
+    "as-answer-c",
+    "align"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/copy/copy-rules.html": {
+   "title": "Copy Rules",
+   "kind": "Reference",
+   "screens": [
+    "err-404",
+    "err-500",
+    "err-offline",
+    "ds-baseline",
+    "ds-patterns",
+    "ds-flow-map"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/changelog.html": {
+   "title": "Docs Changelog",
+   "kind": "Reference",
+   "screens": [
+    "st-review",
+    "st-settings-system",
+    "st-settings-account",
+    "st-settings-user",
+    "st-settings-relationship",
+    "st-docs",
+    "st-release",
+    "st-tokens",
+    "st-flows",
+    "st-flow-create-relationship",
+    "st-flow-sign-up-and-verify",
+    "st-flow-sign-in-security",
+    "st-flow-counterparty-invite-and-join",
+    "st-flow-trial-and-extra-week",
+    "st-flow-card-added-and-renewal",
+    "st-flow-failed-payment-dunning",
+    "st-flow-cancel-and-win-back",
+    "st-flow-data-export",
+    "st-flow-account-deletion",
+    "st-emails",
+    "st-touchpoints"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/emails/counterparty-joined.html": {
+   "title": "Email · Counterparty Joined",
+   "kind": "Reference",
+   "screens": [
+    "em-counterparty-joined"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/emails/invitation.html": {
+   "title": "Email · Invitation",
+   "kind": "Reference",
+   "screens": [
+    "em-invitation"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/emails/paused-counterparty.html": {
+   "title": "Email · Paused (Counterparty)",
+   "kind": "Reference",
+   "screens": [
+    "em-paused-counterparty"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/emails/paused-initiator.html": {
+   "title": "Email · Paused (Initiator)",
+   "kind": "Reference",
+   "screens": [
+    "em-paused-initiator"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/emails/trial-started.html": {
+   "title": "Email · Trial Started",
+   "kind": "Reference",
+   "screens": [
+    "em-trial-ending"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/copy/glossary.html": {
+   "title": "Glossary",
+   "kind": "Reference",
+   "screens": [
+    "ds-baseline",
+    "ds-patterns",
+    "ds-flow-map"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/states/relationship-states-by-role.html": {
+   "title": "Relationship States by Role",
+   "kind": "Reference",
+   "screens": [
+    "rd-draft",
+    "rd-draft-members",
+    "rd-draft-saved",
+    "rd-invite-cancelled",
+    "rd-invited",
+    "rd-invited-members",
+    "rd-invited-aspects",
+    "rd-invited-payment",
+    "rd-joined-i",
+    "rd-joined-c",
+    "rd-waiting-i",
+    "rd-waiting-c",
+    "rd-live-members-i"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/stages/stage-1-details.html": {
+   "title": "Stage 1 · Details",
+   "kind": "Reference",
+   "screens": [
+    "onb-assist-s1",
+    "wiz-s1",
+    "wiz-from-mt"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/stages/stage-2-settings.html": {
+   "title": "Stage 2 · Settings",
+   "kind": "Reference",
+   "screens": [
+    "onb-assist-s2",
+    "wiz-s2"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/stages/stage-3-aspects.html": {
+   "title": "Stage 3 · Aspects",
+   "kind": "Reference",
+   "screens": [
+    "onb-assist-s3",
+    "wiz-s3"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/stages/stage-4-account.html": {
+   "title": "Stage 4 · Account",
+   "kind": "Reference",
+   "screens": [
+    "auth-sign-up",
+    "auth-verify",
+    "auth-verified",
+    "onb-member",
+    "onb-assist-s4",
+    "wiz-s4"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/stages/stage-5-invite.html": {
+   "title": "Stage 5 · Invite",
+   "kind": "Reference",
+   "screens": [
+    "onb-assist-s5",
+    "wiz-s5"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/stages/stage-6-align.html": {
+   "title": "Stage 6 · Align",
+   "kind": "Reference",
+   "screens": [
+    "rd-live-i",
+    "rd-live-c",
+    "align"
+   ]
+  },
+  "https://as2designui.vercel.app/reference/states/status-chips.html": {
+   "title": "Status Chips",
+   "kind": "Reference",
+   "screens": [
+    "ds-baseline",
+    "ds-patterns",
+    "ds-flow-map"
+   ]
+  }
+ },
+ "gaps_no_doc": [
+  "rd-live-members-i",
+  "err-404",
+  "err-500",
+  "err-offline"
+ ]
+}

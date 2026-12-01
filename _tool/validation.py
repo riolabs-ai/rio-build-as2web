@@ -17,13 +17,14 @@ fid = collections.Counter(s.get('fid', 'hifi') for s in SCREENS)
 lint = json.load(open(U + '/lint22.json'))
 vc = collections.Counter(s.get('ver') for s in SCREENS)
 new = [s for s in SCREENS if s.get('ver') == '2.2.0']
+new23 = [s for s in SCREENS if s.get('ver') == '2.3.0']
 nk = collections.Counter(('Email' if s['id'].startswith('em-') else 'Studio' if s['id'].startswith('st-') else 'Screen') for s in new)
 cp_new = [s['id'] for s in new if s.get('role') == 'counterparty']
 L = []
 w = L.append
 w('# VALIDATION · AlignSynch v2 Unified Prototype')
 w('')
-w('Version **2.2.0** (baseline 2.0.0 plus new work), rebuilt 2026-11-30 (São Paulo, UTC-3). 2.0.0 was built 2026-11-29 from the canonical files listed in `INVENTORY.csv`. Checks were run by `tool/qa.py` (Playwright, Chromium) on every registered screen at 1280 and 390. The rules come from the product facts and the Launch Desk copy calls already decided.')
+w('Version **2.3.0** (2.2.0 plus one app nav, the journey IA, scoped settings and docs folding), built 2026-11-30 (São Paulo, UTC-3). 2.2.0 (baseline 2.0.0 plus new work) was rebuilt 2026-11-30 (São Paulo, UTC-3). 2.0.0 was built 2026-11-29 from the canonical files listed in `INVENTORY.csv`. Checks were run by `tool/qa.py` (Playwright, Chromium) on every registered screen at 1280 and 390. The rules come from the product facts and the Launch Desk copy calls already decided.')
 w('')
 w('## Counts')
 w(f'- **HTML files found on prodesk:** {len(inv)}. That covers project-spec, project-reqs, the repo `prototypes/` folder, the docs preview deploy, inbox and _archive.')
@@ -33,6 +34,7 @@ w(f'  - {kinds["bundle-copy"]} bundle copies (bundles 01–12 and rc1.3). **{len
 w(f'  - {kinds["stale-copy"]} inbox push copies (11-16/11-17) and {kinds["backup"]} files in the `.bak-2026-11-18` backup.')
 w(f'  - {kinds["reference"]} superseded references (an early Relationship Detail spec, two home directions, the #795 card mockups, and a brand profile), {kinds["scope-doc"]} scope or planning docs, {kinds["docs-build"]} generated docs pages and {kinds["unrelated"]} unrelated files.')
 w(f'- **Registered screen states:** {n}, checked in {renders} renders. 2.0.0 baseline: {vc["2.0.0"]}. **Added in 2.2.0: {vc["2.2.0"]}** ({nk["Screen"]} product screens, {nk["Email"]} emails, {nk["Studio"]} Studio pages).')
+w(f'- **Added in 2.3.0:** {len(new23)} Studio pages (Settings per scope and the Docs index), plus `config/settings.json` (52 settings), `config/docs-map.json`, `config/help.json`, `config/nav.json` and `config/release-gate.json`. Nav and IA changes touch every app screen.')
 w(f'- **Data added in 2.2.0:** tokens in `tokens/*.json`, 10 flows in `flows/*.json` with SVG and Mermaid diagrams, 30 emails, the template schema and presets, and `config/` (version, reviewers, workspace, screens).')
 w('')
 w('## Automated Rule Checks (All Screens, 1280 and 390)')
@@ -52,7 +54,7 @@ w('| One plan: Basic, $9.99 a month, one relationship | Fixed. See below |')
 w('| 7-day trial starts when the Counterparty accepts, then the Extra Week | Pass. Wizard Stage 5, the Relationship Detail invite states, Payment, Pricing and Home all say it starts on accept. The Extra Week state is `rd-extra-week` |')
 w('| Six stages, with Stage 6 named Align | Pass. "Stage 1–5 · Set Up" and "Stage 6 · Align" appear on the Template page, Home and the gauge |')
 badge = [b for b in badge if not b.startswith('em-')]; nb = n - sum(1 for s in SCREENS if s['id'].startswith('em-'))
-w(f'| Badge id matches the registry (emails carry no badge script, so they are skipped) | {nb - len(badge)}/{nb}. `join-decline` opens the decline dialog over Join Step 1 and clears its `#decline` hash, so its badge reads `join-s1` |')
+w(f'| Badge id matches the registry (emails carry no badge script, so they are skipped) | {nb - len(badge)}/{nb}. 2.3.0 fixed `join-decline` (it read `join-s1` in 2.2.0): the decline state now keeps its `#decline` hash. |')
 w('')
 w('## Fixes Applied in the Unified Build (Source Files Untouched)')
 w('| File | Rule | Before | After | Hits |')
@@ -138,21 +140,48 @@ CPO = [
 ]
 for a, b in CPO: w(f'- **2026-11-30 · {a}.** {b}')
 w('')
-w('## PM Decisions (Open)')
-for i, x in enumerate([
- '**My Templates on the one Basic plan.** "Save and reuse My Templates" used to be a Family-only feature line. The Family plan was removed on 11-19 (#1237 note), and the prototype shows My Templates to every Initiator. PM to confirm it\'s included in Basic.',
- '**Delete Template.** The prototype allows Delete for an unused My Template, but the app code archives only (`lib/member/card-menu.ts:28`, from the 11-29 audit). PM call: keep the "Unused (Can Delete)" path, or archive-only everywhere?',
- '**Invite expiry.** Placeholder 14 days (`invite.expiry_days`, locked in Token Studio until decided).',
- '**Deletion grace period.** Placeholder 30 days (`retention.deletion_grace_days`). Also: does the other person keep the shared answers for 30 days after one party deletes?',
- '**Export link lifetime.** Placeholder 7 days (`retention.export_link_days`).',
- '**Dunning schedule.** Placeholder retries on days 2 and 5, pause on day 7 (`billing.dunning_retry_days`, `billing.dunning_pause_day`).',
- '**Win-back offer.** None (current mockup), an Extra Week, or a discount? And confirm there is no Extra Week after a paid plan lapses.',
- '**Held invite on email confirm.** The prototype holds the invite until the Initiator confirms their email. Send it automatically on confirm, or wait for a second press?',
- '**Custom roles or permissions** beyond Initiator and Counterparty: in or out of scope?',
- '**Push and SMS notifications:** confirmed out of scope? The mockup shows email only.',
- '**Security claims** on the Trust page and Privacy Center (encryption at rest, staff access logged): need engineering confirmation before launch.',
- '**Support access consent** (let support view an account for a set time): build it, or drop the setting?',
-], 1): w(f'{i}. {x}')
+w('### CPO Decisions · 2.3.0 (UX, Nav, Docs and Settings)')
+CPO23 = [
+ ('One app nav', 'Every app screen, canonical and 2.2-added, uses one sidebar: Home · My Relationships · Templates · Chat · Payment (Initiator only), with Settings and Help in the sidebar foot. Two navs that disagreed were the top usability defect (127 broken links in 2.2.0).'),
+ ('Home is the Party Dashboard', '`dash-i` and `dash-c` are Home. `app-start` is kept for review but tagged Superseded. One home per role answers "what do I do next" first.'),
+ ('Settings and Privacy Center', 'The 2.2 Settings area (`set2-*`) supersedes `app/settings.html` (`set-account` tagged Superseded). Privacy Center sits under Settings and in the account menu, not in the main nav, to keep the main nav to five jobs.'),
+ ('Role-aware doors (billing guard)', 'Every shared nav link has a Counterparty target. A Counterparty never lands on an Initiator page, so never on billing. In 2.2.0, Help for a Counterparty served the Initiator Help with billing topics (High).'),
+ ('Mobile bottom tab bar', 'Home · Relationships · Chat · More on the 2.3 app screens at 390; the hamburger moves to More. Thumb reach and one-tap return to Home. Canonical screens keep their drawer until 2.4 (spec in NEXT-VERSION-RECOMMENDATIONS.md).'),
+ ('Help for This Page', 'Every app header has a ? button that opens short in-context help from `config/help.json`, with a link to the Help Center. Members never see build docs.'),
+ ('Linkable breadcrumbs', 'Breadcrumb parents link back (Settings › Security goes to Settings).'),
+ ('Public Sign In and template CTA', 'Public Sign In opens the Sign In screen, not the signed-in Start page. "Use This Template" on the public template page opens the template modal (account, then setup).'),
+ ('Journey IA in the shell', 'The 222-item flat list becomes two sections and 17 journey groups that fold, with approval counts and New and Superseded tags. Review Hub, Settings, Docs, Flows and Release are modes at the top.'),
+ ('Docs folding is reviewer-only', 'The Spec and Docs strip, the Review panel card and the Docs index read `config/docs-map.json`. App pages read only `config/help.json`.'),
+ ('Doc follow-ups gate the bump', 'An approved change opens five follow-ups (decision, requirement, help, changelog, dev notes). The Release page blocks the bump until they are closed. No copy-only exception yet (GRILL.md Q5).'),
+ ('Settings registry governs values', '`config/settings.json` is loaded by the app and overlays tokens, so an approved value changes every screen and email that uses it. Product rules (one plan, price, trial, six stages, billing hidden from the Counterparty) are 🔒 Locked.'),
+ ('Trust copy shows verified claims only', 'Encryption at rest and staff-access logging are not claimed until engineering confirms them (PM-11).'),
+ ('Support access grant dropped', 'The contact form no longer offers "let support view my account". Support never opens a relationship or answers (PM-12).'),
+ ('Email footers', 'Footer links point at production URLs instead of `#`, and each email names the screen its button opens.'),
+]
+for a2, b2 in CPO23: w(f'- **2026-11-30 · {a2}.** {b2}')
+w('')
+w('## PM Decisions · Re-Evaluated in 2.3.0 (All ◌ Proposed, Waiting on Hermes)')
+w('The 11 open Hermes questions (PM-1 to PM-12; there is no PM-2 split) moved from placeholders into `config/settings.json`. Each was re-checked against B2C SaaS practice and set to the best option as **Proposed**. Hermes approves or changes each on **Studio → Settings** (filter: The 11 Hermes Decisions). "Changed" is measured against what 2.2.0 showed.')
+w('')
+w('| PM | Setting | 2.3.0 Proposed Value | 2.2.0 | Changed | Why |')
+w('|---|---|---|---|---|---|')
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'v23')); import settings_data as SD
+fmt = lambda v: ('On' if v else 'Off') if isinstance(v, bool) else str(v)
+for x in sorted([x for x in SD.SETTINGS if x.get('decision_ref')], key=lambda x: (int(x['decision_ref'].split('-')[1]), x['key'])):
+    w(f"| {x['decision_ref']} | `{x['key']}` | {fmt(x.get('display', x['value']))} {x.get('unit','') if isinstance(x['value'], int) and not isinstance(x['value'], bool) else ''} | {fmt(x.get('earlier','—')) if x.get('earlier') is not None else '—'} | {'**↻ Yes**' if x.get('changed_in_2_3') else 'No'} | {x['rationale'].replace('|', '/')} |")
+w('')
+w('## 2.3.0 · Nav and Usability Before and After (`tool/v23/audit.py`, Playwright, 1280 and 390)')
+try:
+    A, B = json.load(open(U + '/audit22.json')), json.load(open(U + '/audit23.json'))
+    def m(x): return dict(broken=sum(len(v) for _, v in x['broken']), broken_screens=len(x['broken']), dead=len(x['deadends']), unreach=len(x['unreachable_from_home']), zero_in=sum(1 for k, v in x['inbound'].items() if not v), noh1=sum(1 for v in x['screens'].values() if v['h1'] == 0), multih1=sum(1 for v in x['screens'].values() if v['h1'] > 1), small=sum(1 for v in x['screens'].values() if v['small390'] >= 10), badge=sum(1 for k, v in x['screens'].items() if v.get('badge') and v['badge'] != k), screens=len(x['screens']))
+    a, b = m(A), m(B)
+    w('| Measure | 2.2.0 | 2.3.0 |'); w('|---|---|---|')
+    for k, lbl in [('screens', 'Screens audited'), ('broken', 'Broken internal links (total)'), ('broken_screens', 'Screens with a broken link'), ('dead', 'Dead ends (no way on)'), ('unreach', 'Screens not reachable by clicking from Home'), ('zero_in', 'Screens nothing links to'), ('badge', 'Review badge shows the wrong id'), ('noh1', 'Screens with no h1'), ('multih1', 'Screens with more than one h1'), ('small', 'Screens with 10 or more tap targets under 44px at 390')]:
+        w(f'| {lbl} | {a[k]} | {b[k]} |')
+    w('')
+    w('Emails count as dead ends by design (no scripts, production URLs). Studio, admin and design-reference screens are reached from the shell, not from the member app, so they stay "not reachable from Home" on purpose. Details and the remaining items are in `UX-NAV-EVAL.md` and `NEXT-VERSION-RECOMMENDATIONS.md`.')
+except Exception as e:
+    w(f'Audit files not found ({e}).')
 w('')
 w('## Stale and Duplicate Copies (Do Not Edit These; Edit the Canonical)')
 for s in stale: w(f'- STALE: `{s}`')

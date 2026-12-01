@@ -1,0 +1,97 @@
+{
+ "version": "2.3.0",
+ "description": "One app navigation for every app screen (canonical app/ and v22/). Sections are data: id, label, icon, audience. Shell IA groups live in assets/screens.js (AS_SECTIONS).",
+ "public": {
+  "items": [
+   "Home",
+   "Features",
+   "Pricing",
+   "About",
+   "Blog",
+   "Support",
+   "Docs"
+  ],
+  "cta": "Start Free",
+  "secondary": "Sign In → v22/sign-in.html"
+ },
+ "app": {
+  "main": [
+   {
+    "id": "home",
+    "label": "Home",
+    "icon": "home",
+    "initiator": "v22/dashboard.html",
+    "counterparty": "v22/dashboard-c.html"
+   },
+   {
+    "id": "relationships",
+    "label": "My Relationships",
+    "icon": "users",
+    "initiator": "app/my-relationships.html",
+    "counterparty": "app/my-relationships.html?role=counterparty"
+   },
+   {
+    "id": "templates",
+    "label": "Templates",
+    "icon": "layout",
+    "initiator": "app/templates.html",
+    "counterparty": "app/templates.html"
+   },
+   {
+    "id": "chat",
+    "label": "Chat",
+    "icon": "chat",
+    "initiator": "app/chat.html",
+    "counterparty": "app/chat.html"
+   },
+   {
+    "id": "payment",
+    "label": "Payment",
+    "icon": "card",
+    "initiator": "app/payment.html",
+    "counterparty": null,
+    "note": "Initiator only. Hidden for the Counterparty (billing guard)."
+   }
+  ],
+  "foot": [
+   {
+    "id": "settings",
+    "label": "Settings",
+    "icon": "sliders",
+    "initiator": "v22/settings-profile.html",
+    "counterparty": "v22/settings-profile-c.html",
+    "note": "Privacy Center lives under Settings and in the account menu."
+   },
+   {
+    "id": "help",
+    "label": "Help",
+    "icon": "help",
+    "initiator": "v22/help.html",
+    "counterparty": "v22/help-c.html"
+   }
+  ],
+  "account_menu": [
+   "Settings",
+   "Privacy Center",
+   "Notifications",
+   "Help",
+   "Sign Out"
+  ],
+  "mobile_tabs": [
+   "Home",
+   "Relationships",
+   "Chat",
+   "More (opens the full menu)"
+  ],
+  "header": [
+   "Breadcrumb (first segments link back)",
+   "Help for This Page (in-context help, config/help.json)",
+   "Notifications",
+   "Account Menu"
+  ]
+ },
+ "superseded": {
+  "app/start.html": "v22/dashboard.html (Home)",
+  "app/settings.html": "v22/settings-profile.html (Settings)"
+ }
+}

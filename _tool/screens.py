@@ -135,3 +135,9 @@ _rows, _groups = _v22.registry()
 for _g in _groups: G.append((_g, []))
 SCREENS += _rows
 assert len({r['id'] for r in SCREENS})==len(SCREENS)
+# ---- v2.3.0: journey-based IA (tool/v23/groups.py). Ids unchanged; group names and order change. ----
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'v23'))
+import groups as _g23
+SCREENS = _g23.regroup_sorted(SCREENS)
+G[:] = [(_x, []) for _x in _g23.ORDER]
+SECTIONS = _g23.SECTIONS

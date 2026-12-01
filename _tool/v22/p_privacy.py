@@ -33,8 +33,8 @@ def center(role):
                 (3, 'They Finish', 'The seal opens for both of you at the same moment.'), (4, 'You Talk', 'Results and chat stay inside the relationship.')]) + '</ol>', 'How Sealing Works', None, btn('Read More', 'sealed-answers' + sfx + '.html', 'ghost', 'arrow')) +
             card(f'<div class="grid gap-2 sm:grid-cols-3">{btn("Download Your Data", f"settings-data{sfx}.html", "outline", "download")}{btn("Consent Choices", f"settings-privacy{sfx}.html", "outline", "checkc")}{btn("Delete Your Account", f"settings-data{sfx}.html", "outline", "trash")}</div>', 'Your Controls') +
             card('<ul class="space-y-2 text-sm">' + ''.join(f'<li class="flex gap-2">{ic("shield", "mt-0.5 size-4 shrink-0 text-deep")}<span>{x}</span></li>' for x in [
-                'Encrypted on the way to us and while stored.', 'Staff can only open an account to fix a problem you report, and every look is logged.', 'Sign-in places are shown at city level only, to you.', 'If someone is unsafe, reach out to local help first. AlignSynch is not crisis support.']) + '</ul>', 'How We Protect It'))
-    return app_page('Privacy Center', main, role=role, active='privacy', width='max-w-4xl', crumbs='Privacy Center')
+                'Encrypted on the way to us.', 'There is no switch that lets support open your account. We help from account details and what you choose to show us.', 'Sign-in places are shown at city level only, to you.', 'If someone is unsafe, reach out to local help first. AlignSynch is not crisis support.']) + '</ul>', 'How We Protect It'))
+    return app_page('Privacy Center', main, role=role, active='settings', width='max-w-4xl', crumbs='Settings › Privacy Center')
 
 def sealed(role):
     other = 'Elena' if role == 'initiator' else 'Marcus'
@@ -44,9 +44,9 @@ def sealed(role):
         (f'Can {other} see that I’ve started?', f'{other} sees “Waiting on Answers”, never which Aspect you’re on or what you picked.'),
         ('Can I change an answer after I submit?', 'Not for this round. Start a new round later to answer again; earlier rounds stay as they were.'),
         (f'What if {other} never finishes?', 'Your answers stay sealed. Nobody sees them. You can leave the relationship and they leave with you.'),
-        ('Can AlignSynch staff read them?', 'Only to fix a problem you report, and every look is logged.')])
+        ('Can AlignSynch support read them?', 'No. There is no support switch to open your account. We help from account details and what you choose to show us.')])
     main = page_head('Privacy', 'How Sealed Answers Work', t('{{copy.sealed}}'), '', 'lock') + card(tl, 'The Four Steps') + card(faq, 'Questions People Ask')
-    return app_page('Sealed Answers', main, role=role, active='privacy', crumbs='Privacy Center › Sealed Answers')
+    return app_page('Sealed Answers', main, role=role, active='settings', crumbs='Settings › Privacy Center › Sealed Answers')
 
 def build():
     add('prv-center', 'Privacy Center · Initiator', G, 'v22/privacy-center.html', center('initiator'), role='initiator', fam='v22role')
@@ -71,6 +71,6 @@ def build():
           + sec('Two People, No Audience', '<p>A relationship is visible only to the two people in it. No profiles, no feeds, no search.</p>')
           + sec('We Don’t Sell Data', f'<p>{t("{{copy.no_sell}}")} We make money one way: {t("{{plan.price}}")} a {t("{{plan.period}}")} from the person who sets up a relationship, after a free week. The person they invite never pays.</p>')
           + sec('You Can Leave and Take It With You', '<p>Download everything as plain files, or delete your account. Deleting is scheduled with a grace period, so a mistake can be undone.</p>')
-          + sec('How We Protect It', '<p>Encryption in transit and at rest, sign-in alerts, device lists, and staff access only to fix a problem you report, with every look logged.</p>')
+          + sec('How We Protect It', '<p>Encryption in transit, sign-in alerts, a list of your devices, and no support switch that opens your account. We only publish a protection here once engineering has confirmed it.</p>')
           + sec('Not Crisis Support', '<p>AlignSynch helps everyday conversations. If someone is unsafe, reach out to local help first.</p>') + '</div>')
     add('pub-trust', 'Privacy and Safety (Public Trust Page)', G, 'v22/trust.html', public_page('Privacy and Safety', tr), note='Trust copy for the public site; linked from every v2.2 footer.')

@@ -1,0 +1,733 @@
+{
+ "version": "2.3.0",
+ "audience": "members (end-user help only). No build docs, no spec links. Counterparty entries never mention billing.",
+ "default_help": {
+  "initiator": {
+   "title": "Help for This Page",
+   "tips": [
+    "Your answers stay sealed until the other person finishes.",
+    "Only you see your plan and payment."
+   ],
+   "links": []
+  },
+  "counterparty": {
+   "title": "Help for This Page",
+   "tips": [
+    "Your answers stay sealed until you both finish.",
+    "You can leave a relationship any time."
+   ],
+   "links": []
+  }
+ },
+ "screens": {
+  "prv-consent": {
+   "help": {
+    "title": "Privacy",
+    "tips": [
+     "Answers stay sealed until you both finish.",
+     "Nobody outside a relationship can see it exists."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article.html"
+     }
+    ]
+   }
+  },
+  "dash-c-first": {
+   "help": {
+    "title": "Your Home",
+    "tips": [
+     "Answer at your own pace. Answers save as you go.",
+     "Nothing you answer is shown until you both finish.",
+     "You can leave a relationship any time from its Members tab."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article-c.html"
+     }
+    ]
+   }
+  },
+  "dash-i-first": {
+   "help": {
+    "title": "Your Home",
+    "tips": [
+     "Next Steps lists the one thing to do in each relationship.",
+     "Your answers stay sealed until the other person finishes too.",
+     "Only you see your plan. The person you invite is never charged."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article.html"
+     }
+    ]
+   }
+  },
+  "dash-i": {
+   "help": {
+    "title": "Your Home",
+    "tips": [
+     "Next Steps lists the one thing to do in each relationship.",
+     "Your answers stay sealed until the other person finishes too.",
+     "Only you see your plan. The person you invite is never charged."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article.html"
+     }
+    ]
+   }
+  },
+  "dash-c": {
+   "help": {
+    "title": "Your Home",
+    "tips": [
+     "Answer at your own pace. Answers save as you go.",
+     "Nothing you answer is shown until you both finish.",
+     "You can leave a relationship any time from its Members tab."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article-c.html"
+     }
+    ]
+   }
+  },
+  "dash-admin": {
+   "help": {
+    "title": "Owner Tools",
+    "tips": [
+     "Rename, pause or set reminders for this relationship.",
+     "Pausing keeps every answer. Nothing is deleted."
+    ],
+    "links": []
+   }
+  },
+  "notif": {
+   "help": {
+    "title": "Notifications",
+    "tips": [
+     "Choose instant emails or a digest in Settings › Notifications.",
+     "Security notices are always on."
+    ],
+    "links": []
+   }
+  },
+  "notif-c": {
+   "help": {
+    "title": "Notifications",
+    "tips": [
+     "Choose instant emails or a digest in Settings › Notifications.",
+     "Security notices are always on."
+    ],
+    "links": []
+   }
+  },
+  "notif-empty": {
+   "help": {
+    "title": "Notifications",
+    "tips": [
+     "Choose instant emails or a digest in Settings › Notifications.",
+     "Security notices are always on."
+    ],
+    "links": []
+   }
+  },
+  "as-locked": {
+   "help": {
+    "title": "Why Is Answering Paused?",
+    "tips": [
+     "Answering pauses when Stage 6 is paused. Your answers are kept.",
+     "It resumes as soon as the relationship is active again."
+    ],
+    "links": []
+   }
+  },
+  "tpl-not-found": {
+   "help": {
+    "title": "Template Not Found",
+    "tips": [
+     "The template may have been archived or the link mistyped.",
+     "Browse the Library to pick another."
+    ],
+    "links": []
+   }
+  },
+  "tb-new": {
+   "help": {
+    "title": "Template Builder",
+    "tips": [
+     "Start from a preset or a blank template.",
+     "Each Aspect needs a title and one question.",
+     "Saved templates appear in My Templates."
+    ],
+    "links": []
+   }
+  },
+  "tb-edit": {
+   "help": {
+    "title": "Template Builder",
+    "tips": [
+     "Start from a preset or a blank template.",
+     "Each Aspect needs a title and one question.",
+     "Saved templates appear in My Templates."
+    ],
+    "links": []
+   }
+  },
+  "tb-cofounders": {
+   "help": {
+    "title": "Template Builder",
+    "tips": [
+     "Start from a preset or a blank template.",
+     "Each Aspect needs a title and one question.",
+     "Saved templates appear in My Templates."
+    ],
+    "links": []
+   }
+  },
+  "bill-trial": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "bill-extra": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "bill-card-added": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "rd-live-card": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "bill-renewal": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "bill-failed": {
+   "help": {
+    "title": "Payment Didn’t Go Through",
+    "tips": [
+     "We keep trying over the next 2 weeks. Stage 6 keeps running meanwhile.",
+     "Update your card any time. Nothing is ever deleted.",
+     "The person you invited is never told why."
+    ],
+    "links": []
+   }
+  },
+  "bill-final": {
+   "help": {
+    "title": "Payment Didn’t Go Through",
+    "tips": [
+     "We keep trying over the next 2 weeks. Stage 6 keeps running meanwhile.",
+     "Update your card any time. Nothing is ever deleted.",
+     "The person you invited is never told why."
+    ],
+    "links": []
+   }
+  },
+  "bill-cancel": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "bill-cancelled": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "bill-winback": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "bill-reactivated": {
+   "help": {
+    "title": "Payment",
+    "tips": [
+     "Basic is $9.99 a month for one relationship.",
+     "The 7 free days start when the other person accepts.",
+     "Only you see this. The person you invite is never charged."
+    ],
+    "links": []
+   }
+  },
+  "bill-c-guard": {
+   "help": {
+    "title": "Help",
+    "tips": [
+     "This page isn’t part of your account.",
+     "Your relationships are on your Home page."
+    ],
+    "links": []
+   }
+  },
+  "set2-profile": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "set2-security": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "set2-notifications": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "set2-privacy": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "set2-data": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "set2-export-ready": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "set2-delete": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "set2-prefs": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "acct-deletion-scheduled": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you, not the other person.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center.html"
+     }
+    ]
+   }
+  },
+  "set2-profile-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "set2-security-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "set2-notifications-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "set2-privacy-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "set2-data-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "set2-export-ready-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "set2-delete-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "set2-prefs-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "acct-deletion-scheduled-c": {
+   "help": {
+    "title": "Settings",
+    "tips": [
+     "Your settings only change things for you.",
+     "Download or delete your data any time from Your Data."
+    ],
+    "links": [
+     {
+      "label": "Privacy Center",
+      "href": "privacy-center-c.html"
+     }
+    ]
+   }
+  },
+  "prv-center": {
+   "help": {
+    "title": "Privacy",
+    "tips": [
+     "Answers stay sealed until you both finish.",
+     "Nobody outside a relationship can see it exists."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article.html"
+     }
+    ]
+   }
+  },
+  "prv-center-c": {
+   "help": {
+    "title": "Privacy",
+    "tips": [
+     "Answers stay sealed until you both finish.",
+     "Nobody outside a relationship can see it exists."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article-c.html"
+     }
+    ]
+   }
+  },
+  "prv-sealed": {
+   "help": {
+    "title": "Privacy",
+    "tips": [
+     "Answers stay sealed until you both finish.",
+     "Nobody outside a relationship can see it exists."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article.html"
+     }
+    ]
+   }
+  },
+  "prv-sealed-c": {
+   "help": {
+    "title": "Privacy",
+    "tips": [
+     "Answers stay sealed until you both finish.",
+     "Nobody outside a relationship can see it exists."
+    ],
+    "links": [
+     {
+      "label": "Who Can See My Answers?",
+      "href": "help-article-c.html"
+     }
+    ]
+   }
+  },
+  "sup-help": {
+   "help": {
+    "title": "Help and Support",
+    "tips": [
+     "Search the articles, or write to us. A person replies within one working day.",
+     "Support never opens your relationship or your answers."
+    ],
+    "links": []
+   }
+  },
+  "sup-help-c": {
+   "help": {
+    "title": "Help and Support",
+    "tips": [
+     "Search the articles, or write to us. A person replies within one working day."
+    ],
+    "links": []
+   }
+  },
+  "sup-article": {
+   "help": {
+    "title": "Help and Support",
+    "tips": [
+     "Search the articles, or write to us. A person replies within one working day.",
+     "Support never opens your relationship or your answers."
+    ],
+    "links": []
+   }
+  },
+  "sup-article-c": {
+   "help": {
+    "title": "Help and Support",
+    "tips": [
+     "Search the articles, or write to us. A person replies within one working day."
+    ],
+    "links": []
+   }
+  },
+  "sup-contact": {
+   "help": {
+    "title": "Help and Support",
+    "tips": [
+     "Search the articles, or write to us. A person replies within one working day.",
+     "Support never opens your relationship or your answers."
+    ],
+    "links": []
+   }
+  },
+  "sup-contact-c": {
+   "help": {
+    "title": "Help and Support",
+    "tips": [
+     "Search the articles, or write to us. A person replies within one working day."
+    ],
+    "links": []
+   }
+  },
+  "sup-sent": {
+   "help": {
+    "title": "Help and Support",
+    "tips": [
+     "Search the articles, or write to us. A person replies within one working day.",
+     "Support never opens your relationship or your answers."
+    ],
+    "links": []
+   }
+  },
+  "sup-sent-c": {
+   "help": {
+    "title": "Help and Support",
+    "tips": [
+     "Search the articles, or write to us. A person replies within one working day."
+    ],
+    "links": []
+   }
+  }
+ }
+}

@@ -118,7 +118,7 @@ HEAD = '''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · AlignSynch v2.2 prototype</title>
+<title>{title} · AlignSynch v2.3 prototype</title>
 <link rel="icon" href="{a}alignsynch-icon.png">
 <link rel="stylesheet" href="{a}assets/inter.css">
 <link rel="stylesheet" href="{a}assets/tokens.css">
@@ -130,42 +130,83 @@ SKIP = '<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-
 LOGO = '<img src="{a}alignsynch-icon.png" alt="" class="size-8"><span class="text-lg font-bold tracking-tight text-primary">Align<span class="font-normal text-muted-foreground">Synch</span></span>'
 TAIL = '<script src="{k}v22/kit.js"></script><script src="{k}assets/screens.js"></script><script src="{k}assets/review.js"></script>\n</body>\n</html>\n'
 
+# ---------- 2.3.0 unified app navigation (config/nav.json is the readable copy) ----------
+def nav_items(role, a='../app/'):
+    c = role == 'counterparty'
+    main = [('start', 'Home', 'dashboard-c.html' if c else 'dashboard.html', 'home'),
+            ('rel', 'My Relationships', f'{a}my-relationships.html' + ('?role=counterparty' if c else ''), 'users'),
+            ('tpl', 'Templates', f'{a}templates.html', 'layout'),
+            ('chat', 'Chat', f'{a}chat.html', 'chat')]
+    if not c: main.append(('pay', 'Payment', f'{a}payment.html', 'card'))
+    foot = [('settings', 'Settings', 'settings-profile-c.html' if c else 'settings-profile.html', 'sliders'),
+            ('help', 'Help', 'help-c.html' if c else 'help.html', 'help')]
+    return main, foot
+CRUMB_HREF = {'Home': ('dashboard.html', 'dashboard-c.html'), 'My Relationships': ('../app/my-relationships.html', '../app/my-relationships.html?role=counterparty'), 'Templates': ('../app/templates.html', '../app/templates.html'),
+              'Payment': ('../app/payment.html', None), 'Settings': ('settings-profile.html', 'settings-profile-c.html'), 'Privacy Center': ('privacy-center.html', 'privacy-center-c.html'),
+              'Help': ('help.html', 'help-c.html'), 'Help and Support': ('help.html', 'help-c.html'), 'Notifications': ('notifications.html', 'notifications-c.html'), 'Assessment': ('../app/assessment.html', '../app/assessment.html?role=counterparty')}
+def crumb_html(crumbs, role):
+    if not crumbs: return ''
+    parts = [x.strip() for x in crumbs.split('›')]
+    out = []
+    for i, x in enumerate(parts):
+        h = CRUMB_HREF.get(x); h = h and h[1 if role == 'counterparty' else 0]
+        if i < len(parts) - 1 and h: out.append(f'<a href="{h}" class="hover:text-primary hover:underline">{x}</a>')
+        else: out.append(f'<span {"aria-current=page" if i == len(parts) - 1 else ""} class="{"font-medium text-foreground" if i == len(parts) - 1 else ""}">{x}</span>')
+    return '<nav aria-label="Breadcrumb" class="truncate">' + ' <span aria-hidden="true">›</span> '.join(out) + '</nav>'
+
 def app_nav(role, active, a):
-    items = [('start', 'Start', 'dashboard.html' + ('?role=counterparty' if role == 'counterparty' else ''), 'home'), ('rel', 'My Relationships', f'{a}my-relationships.html', 'users'),
-             ('tpl', 'Templates', 'template-builder.html' if role == 'initiator' else f'{a}templates.html', 'layout'), ('chat', 'Chat', f'{a}chat.html', 'chat')]
-    if role == 'initiator': items.append(('pay', 'Payment', 'billing.html', 'card'))
-    items += [('privacy', 'Privacy Center', 'privacy-center.html' + ('?role=counterparty' if role == 'counterparty' else ''), 'shield'), ('help', 'Help and Support', 'help.html' + ('?role=counterparty' if role == 'counterparty' else ''), 'help')]
+    main, foot = nav_items(role, a)
     def link(k, l, h, i, mob):
         cur = k == active
         c = 'flex h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors lg:h-9 ' + ('bg-nav-active text-action-foreground' if cur else 'text-foreground hover:bg-mist') + ('' if mob else ' md:justify-center xl:justify-start')
         return f'<a href="{h}" title="{l}" class="{c}" {"aria-current=page" if cur else ""}>{ic(i)}<span class="{"" if mob else "md:sr-only xl:not-sr-only"}">{l}</span></a>'
-    return [''.join(link(*x, False) for x in items), ''.join(link(*x, True) for x in items)]
+    def block(mob):
+        return (''.join(link(*x, mob) for x in main) + f'<div class="mt-auto space-y-1 border-t pt-2" data-nav-foot>' + ''.join(link(*x, mob) for x in foot) + '</div>')
+    return [block(False), block(True)]
+
+def tabbar(role, active):
+    main, foot = nav_items(role)
+    items = [main[0], main[1], main[3], ('more', 'More', '#', 'menu')]
+    act = active if active in ('start', 'rel', 'chat') else ('more' if active else '')
+    def it(k, l, h, i):
+        cur = k == act
+        attrs = 'data-nav-open aria-haspopup="dialog"' if k == 'more' else ''
+        tag = 'button type="button"' if k == 'more' else f'a href="{h}"'
+        end = 'button' if k == 'more' else 'a'
+        return (f'<{tag} {attrs} class="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium {"text-primary" if cur else "text-muted-foreground"}" {"aria-current=page" if cur and k != "more" else ""}>'
+                f'<span class="flex h-7 w-12 items-center justify-center rounded-full {"bg-status-chip" if cur else ""}">{ic(i, "size-5")}</span>{l.replace("My Relationships", "Relationships")}</{end}>')
+    return (f'<nav aria-label="Tabs" data-tabbar class="fixed inset-x-0 bottom-0 z-40 flex border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" data-qh="components/layout/tab-bar (2.3.0)">'
+            + ''.join(it(*x) for x in items) + '</nav>')
 
 def app_page(title, main, *, role='initiator', active='', a='../app/', k='../', crumbs='', width='max-w-3xl', banner='', body_attr=''):
     me = ('MR', 'Marcus Reyes', 'marcus.reyes@example.com', 'initiator') if role == 'initiator' else ('ER', 'Elena Reyes', 'elena.reyes@example.com', 'counterparty')
-    rq = '?role=counterparty' if role == 'counterparty' else ''
+    c = role == 'counterparty'
+    crumbs = crumbs.replace('Start', 'Home') if crumbs else crumbs
     desk, mob = app_nav(role, active, a)
     logo = LOGO.format(a=a)
+    home = 'dashboard-c.html' if c else 'dashboard.html'
+    sfx = '-c' if c else ''
+    menu = [('Settings', f'settings-profile{sfx}.html', 'sliders'), ('Privacy Center', f'privacy-center{sfx}.html', 'shield'), ('Notifications', f'notifications{sfx}.html', 'bell'), ('Help', f'help{sfx}.html', 'help'), ('Sign Out', 'sign-in-signed-out.html', 'out')]
     return (HEAD.format(title=title, a=a) + f'<body class="bg-mist text-sm text-foreground" data-role="{role}" {body_attr}>\n{SKIP}\n<div class="flex min-h-screen" data-qh="components/layout/main-layout">'
       f'<div class="hidden shrink-0 border-r bg-background md:block md:w-16 xl:w-60"><aside class="sticky top-0 flex h-screen flex-col" data-qh="components/layout/sidebar">'
-      f'<a href="dashboard.html{rq}" class="flex h-14 items-center gap-2 border-b px-4 md:justify-center xl:justify-start [&>span]:md:hidden [&>span]:xl:inline" aria-label="AlignSynch home">{logo}</a>'
+      f'<a href="{home}" class="flex h-14 items-center gap-2 border-b px-4 md:justify-center xl:justify-start [&>span]:md:hidden [&>span]:xl:inline" aria-label="AlignSynch Home">{logo}</a>'
       f'<nav class="flex flex-1 flex-col gap-1 p-3" aria-label="Dashboard">{desk}</nav></aside></div>'
       f'<div id="mnav" class="fixed inset-0 z-50 md:hidden" hidden data-qh="components/ui/sheet"><div class="absolute inset-0 bg-primary/40" data-nav-close></div>'
       f'<div class="absolute inset-y-0 left-0 flex w-72 flex-col bg-background shadow-lg"><div class="flex h-16 items-center justify-between border-b px-4"><span class="flex items-center gap-2">{logo}</span>'
       f'<button type="button" class="inline-flex size-10 items-center justify-center rounded-md text-primary hover:bg-mist" data-nav-close aria-label="Close Menu">{ic("x")}</button></div>'
-      f'<nav class="flex flex-col gap-1 p-3" aria-label="Dashboard Mobile">{mob}</nav></div></div>'
+      f'<nav class="flex flex-1 flex-col gap-1 p-3" aria-label="Dashboard Mobile">{mob}</nav></div></div>'
       f'<div class="flex min-w-0 flex-1 flex-col">'
       f'<header class="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/95 px-3 backdrop-blur lg:px-6" data-qh="components/layout/header">'
-      f'<button type="button" class="inline-flex size-10 items-center justify-center rounded-md text-primary hover:bg-mist md:hidden" data-nav-open aria-label="Open Menu">{ic("menu", "size-5")}</button>'
-      f'<div class="min-w-0 flex-1 truncate text-sm text-muted-foreground">{crumbs}</div>'
-      f'<a href="help.html{rq}" class="inline-flex size-10 items-center justify-center rounded-md text-primary hover:bg-mist" aria-label="Help and Support">{ic("help", "size-5")}</a>'
-      f'<a href="notifications.html{rq}" class="relative inline-flex size-10 items-center justify-center rounded-md text-primary hover:bg-mist" aria-label="Notifications, 2 unread">{ic("bell", "size-5")}<span class="absolute right-2.5 top-2.5 size-2 rounded-full bg-accent ring-2 ring-background"></span></a>'
+      f'<a href="{home}" class="flex items-center md:hidden" aria-label="AlignSynch Home"><img src="{a}alignsynch-icon.png" alt="" class="size-7"></a>'
+      f'<div class="min-w-0 flex-1 truncate text-sm text-muted-foreground">{crumb_html(crumbs, role)}</div>'
+      f'<div class="relative" data-help-pop><button type="button" class="inline-flex size-10 items-center justify-center rounded-md text-primary hover:bg-mist" aria-haspopup="dialog" aria-expanded="false" aria-label="Help for This Page" data-help-btn>{ic("help", "size-5")}</button></div>'
+      f'<a href="notifications{sfx}.html" class="relative inline-flex size-10 items-center justify-center rounded-md text-primary hover:bg-mist" aria-label="Notifications, 2 Unread">{ic("bell", "size-5")}<span class="absolute right-2.5 top-2.5 size-2 rounded-full bg-accent ring-2 ring-background"></span></a>'
       f'<div class="relative" data-qh="components/ui/dropdown-menu (account)"><button type="button" class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-haspopup="menu" aria-expanded="false" aria-label="Account Menu" data-menu-btn>{avatar(me[0], me[3])}</button>'
       f'<div role="menu" aria-label="Account" class="absolute right-0 top-full z-40 mt-2 w-64 rounded-md border bg-background p-1 shadow-md" data-menu hidden><div class="border-b px-2 pb-2 pt-1.5"><p class="text-sm font-semibold text-foreground">{me[1]}</p><p class="truncate text-xs text-muted-foreground">{me[2]}</p></div>'
-      + ''.join(f'<a role="menuitem" href="{h}" class="mt-1 flex items-center gap-2 rounded-sm px-2 py-2 text-sm text-foreground hover:bg-mist">{ic(i, "size-4 text-muted-foreground")}{l}</a>' for l, h, i in
-                [('Account Settings', 'settings.html' + rq, 'sliders'), ('Privacy Center', 'privacy-center.html' + rq, 'shield'), ('Help and Support', 'help.html' + rq, 'help'), ('Sign Out', 'sign-in.html?signed-out=1', 'out')])
+      + ''.join(f'<a role="menuitem" href="{h}" class="mt-1 flex items-center gap-2 rounded-sm px-2 py-2 text-sm text-foreground hover:bg-mist">{ic(i, "size-4 text-muted-foreground")}{l}</a>' for l, h, i in menu)
       + f'</div></div></header>{banner}'
-      f'<main id="main" class="mx-auto w-full max-w-content flex-1 px-4 py-5 lg:px-6"><div class="mx-auto {width} space-y-4">{main}</div></main></div></div>\n'
+      f'<main id="main" class="mx-auto w-full max-w-content flex-1 px-4 pb-24 pt-5 md:pb-5 lg:px-6"><div class="mx-auto {width} space-y-4">{main}</div></main></div></div>\n'
+      + tabbar(role, active) + '\n'
       + TAIL.format(k=k))
 
 def public_page(title, main, *, a='../app/', k='../', current=''):

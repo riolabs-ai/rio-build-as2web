@@ -3,7 +3,7 @@
  "default": {
   "org": "alignsynch",
   "project": "alignsynch-web",
-  "version": "2.2.0"
+  "version": "2.3.0"
  },
  "orgs": [
   {
@@ -31,6 +31,16 @@
         "2.2.0"
        ],
        "note": "Adds lifecycle, settings, privacy, template builder, tokens, flows, emails and review."
+      },
+      {
+       "id": "2.3.0",
+       "label": "2.3.0 · Nav, Settings and Docs",
+       "includes": [
+        "2.0.0",
+        "2.2.0",
+        "2.3.0"
+       ],
+       "note": "One app nav, journey IA, scoped settings registry, docs folded in, doc follow-ups and release gate, 11 decisions proposed."
       }
      ]
     }

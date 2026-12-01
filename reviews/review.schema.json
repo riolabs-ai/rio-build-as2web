@@ -11,12 +11,30 @@
   "exported_at",
   "items"
  ],
+ "description": "Schema 2 (2.3.0) adds gate, followups and setting:<key> items with proposed values. Schema 1 files still import.",
  "properties": {
   "format": {
    "const": "alignsynch-review"
   },
   "schema": {
-   "const": 1
+   "enum": [
+    1,
+    2
+   ]
+  },
+  "gate": {
+   "type": "object",
+   "properties": {
+    "approved_changes": {
+     "type": "integer"
+    },
+    "open_followups": {
+     "type": "integer"
+    },
+    "bump_allowed": {
+     "type": "boolean"
+    }
+   }
   },
   "scope": {
    "type": "string",
@@ -37,7 +55,7 @@
   },
   "items": {
    "type": "object",
-   "description": "Keyed by screen review id (config/screens.json).",
+   "description": "Keyed by screen review id (config/screens.json) or setting:<key> (config/settings.json).",
    "additionalProperties": {
     "type": "object",
     "properties": {
@@ -51,6 +69,21 @@
           "approved",
           "changes"
          ]
+        },
+        "at": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "followups": {
+      "type": "object",
+      "description": "Doc follow-ups for an approved change: decision, requirement, help, changelog, dev.",
+      "additionalProperties": {
+       "type": "object",
+       "properties": {
+        "by": {
+         "type": "string"
         },
         "at": {
          "type": "string"
@@ -76,6 +109,9 @@
           "change-request",
           "approval"
          ]
+        },
+        "value": {
+         "description": "Proposed setting value"
         },
         "resolved": {
          "type": "string"

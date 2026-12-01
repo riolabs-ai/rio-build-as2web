@@ -1,0 +1,107 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "config/settings.schema.json",
+ "title": "AlignSynch Scoped Settings",
+ "type": "object",
+ "required": [
+  "version",
+  "scopes",
+  "settings"
+ ],
+ "properties": {
+  "version": {
+   "type": "string"
+  },
+  "settings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key",
+     "label",
+     "scope",
+     "type",
+     "value",
+     "default",
+     "status",
+     "editable_by",
+     "rationale",
+     "citations"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.]+$"
+     },
+     "scope": {
+      "enum": [
+       "system",
+       "account",
+       "user",
+       "relationship"
+      ]
+     },
+     "type": {
+      "enum": [
+       "string",
+       "number",
+       "boolean",
+       "enum",
+       "money"
+      ]
+     },
+     "status": {
+      "enum": [
+       "proposed",
+       "approved",
+       "locked"
+      ]
+     },
+     "owner": {
+      "enum": [
+       "pm",
+       "cpo"
+      ]
+     },
+     "range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "enum": {
+      "type": "array"
+     },
+     "token": {
+      "type": "string",
+      "description": "Token key this setting governs (kit.js overlays the value at runtime)."
+     },
+     "display": {
+      "description": "Value shown in copy when it differs from the raw value."
+     },
+     "decision_ref": {
+      "type": "string",
+      "description": "PM-n from VALIDATION.md (the 11 Hermes questions)."
+     },
+     "earlier": {
+      "description": "Value or state in 2.2.0."
+     },
+     "changed_in_2_3": {
+      "type": "boolean"
+     },
+     "screens": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "flows": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

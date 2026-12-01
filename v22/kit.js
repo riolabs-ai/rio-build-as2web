@@ -1,4 +1,4 @@
-/* AlignSynch v2.2 prototype kit: tokens, dialogs, toasts, menus, saved preferences, type-ahead.
+/* AlignSynch v2.2–2.3 prototype kit: tokens, dialogs, toasts, menus, saved preferences, type-ahead.
    Vanilla JS, no build step. Every value comes from tokens/*.json, with the user's own overrides in localStorage. */
 (function () {
   var me = document.currentScript && document.currentScript.src;
@@ -54,7 +54,11 @@
   AS.loadTokens = function () {
     if (location.protocol === 'file:') return Promise.resolve(TOK);
     return Promise.all(['global', 'system', 'user'].map(function (n) { return fetch(ROOT + 'tokens/' + n + '.json').then(function (r) { return r.json(); }); }))
-      .then(function (files) { TOK = flat(files); AS.tokenFiles = files; return TOK; })
+      .then(function (files) { TOK = flat(files); AS.tokenFiles = files;
+        // 2.3.0: config/settings.json governs every setting that has a token; its value wins over the token file.
+        return fetch(ROOT + 'config/settings.json').then(function (r) { return r.json(); }).then(function (cfg) {
+          AS.settings = cfg; (cfg.settings || []).forEach(function (x) { var k = x.token || x.key; if (TOK[k]) TOK[k] = Object.assign({}, TOK[k], { value: x.display != null ? x.display : x.value, governed: 'config/settings.json' }); });
+          return TOK; }).catch(function () { return TOK; }); })
       .catch(function () { return TOK; });
   };
 
@@ -146,6 +150,36 @@
   }
 
   AS.bindSuggest = bindSuggest;
+
+  // ---------- 2.3.0 in-context help (end-user help only; build docs stay in the reviewer shell) ----------
+  var HELP = null;
+  function helpFor() {
+    var m = window.AS_REVIEW && AS_REVIEW.match(location.href), id = m ? m.s.id : null;
+    var c = document.body.getAttribute('data-role') === 'counterparty';
+    var h = HELP && id && HELP.screens[id] && HELP.screens[id].help;
+    return h || (HELP && HELP.default_help && HELP.default_help[c ? 'counterparty' : 'initiator']) || null;
+  }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+  function helpPanel(btn) {
+    var host = btn.closest('[data-help-pop]'), p = host.querySelector('[data-help-panel]');
+    if (p) { p.hidden = !p.hidden; btn.setAttribute('aria-expanded', !p.hidden); if (!p.hidden) p.focus(); return; }
+    var h = helpFor() || { title: 'Help for This Page', tips: ['Every page has a Help link in the menu.'], links: [] };
+    var c = document.body.getAttribute('data-role') === 'counterparty';
+    p = document.createElement('div'); p.setAttribute('data-help-panel', ''); p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Help for This Page'); p.tabIndex = -1;
+    p.className = 'absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-1.5rem)] rounded-md border bg-background p-4 text-sm shadow-md focus:outline-none';
+    var links = (h.links || []).concat([{ label: 'Open the Help Center', href: c ? 'help-c.html' : 'help.html' }]);
+    p.innerHTML = '<p class="flex items-center gap-2 font-semibold text-primary"><span aria-hidden="true">?</span>' + esc(h.title) + '</p>' +
+      '<ul class="mt-2 space-y-1.5 text-foreground">' + (h.tips || []).map(function (t) { return '<li class="flex gap-2"><span aria-hidden="true" class="text-deep">•</span><span>' + esc(t) + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="mt-3 flex flex-col gap-1 border-t pt-3">' + links.map(function (l) { return '<a class="font-medium text-deep hover:underline" href="' + esc(l.href) + '">' + esc(l.label) + ' →</a>'; }).join('') + '</div>';
+    host.appendChild(p); btn.setAttribute('aria-expanded', 'true'); p.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-help-btn]');
+    if (b) { e.preventDefault(); helpPanel(b); return; }
+    if (!e.target.closest('[data-help-panel]')) document.querySelectorAll('[data-help-panel]').forEach(function (x) { x.hidden = true; var bb = x.parentElement.querySelector('[data-help-btn]'); if (bb) bb.setAttribute('aria-expanded', 'false'); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('[data-help-panel]').forEach(function (x) { x.hidden = true; }); });
+  if (document.querySelector('[data-help-pop]') && location.protocol !== 'file:') fetch(ROOT + 'config/help.json').then(function (r) { return r.json(); }).then(function (d) { HELP = d; }).catch(function () {});
   function boot() {
     bindPrefs();
     AS.loadTokens().then(function () { AS.render(); bindSuggest(); document.documentElement.setAttribute('data-tokens', 'ready'); document.dispatchEvent(new Event('as:tokens')); });

@@ -1,0 +1,1420 @@
+{
+ "version": "2.3.0",
+ "updated": "2026-11-30",
+ "description": "Every product setting, decision and placeholder, by scope. Values marked Proposed are shown in the prototype and wait for sign-off: Hermes for PM settings, Jaden and Walt for UX settings. Reviewers approve or propose changes in Studio › Settings; the review export carries them. Changing a value is a config bump (edit this file), not a spec rewrite.",
+ "scopes": [
+  {
+   "id": "system",
+   "label": "System",
+   "who": "Admin Only",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "desc": "Product rules and lifecycle timings. Same for every member. Changing one is a config bump, not a spec rewrite."
+  },
+  {
+   "id": "account",
+   "label": "Account",
+   "who": "The Paying Initiator",
+   "editable_by": "Initiator",
+   "desc": "Plan, billing and account-wide defaults. Never shown to a Counterparty."
+  },
+  {
+   "id": "user",
+   "label": "User",
+   "who": "Each Person",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "desc": "Personal preferences: notifications, privacy, consent, theme and language."
+  },
+  {
+   "id": "relationship",
+   "label": "Relationship",
+   "who": "Both People in One Relationship",
+   "editable_by": "Both People (One Proposes, the Other Accepts)",
+   "desc": "Per-relationship choices that both people see and agree to."
+  }
+ ],
+ "statuses": {
+  "proposed": {
+   "icon": "◌",
+   "word": "Proposed",
+   "means": "A recommended value. Shown in the prototype. Needs sign-off (Hermes for PM settings; Jaden and Walt for UX settings)."
+  },
+  "approved": {
+   "icon": "✓",
+   "word": "Approved",
+   "means": "Signed off by the owner and both reviewers. Doc follow-ups open until closed."
+  },
+  "locked": {
+   "icon": "🔒",
+   "word": "Locked",
+   "means": "A product rule. Changing it is a product decision (Hermes), not a setting change."
+  }
+ },
+ "trust_claims": [
+  {
+   "claim": "Answers stay sealed until you both finish.",
+   "status": "verified",
+   "basis": "Product rule (by design)"
+  },
+  {
+   "claim": "We never sell your data or show ads.",
+   "status": "verified",
+   "basis": "Business model (one paid plan)"
+  },
+  {
+   "claim": "Data is encrypted in transit (TLS).",
+   "status": "verified",
+   "basis": "Hosting default (HTTPS only)"
+  },
+  {
+   "claim": "Data is encrypted at rest.",
+   "status": "pending",
+   "basis": "Needs engineering confirmation of the database and backups"
+  },
+  {
+   "claim": "Staff access is logged.",
+   "status": "pending",
+   "basis": "Needs an access log to exist before launch"
+  },
+  {
+   "claim": "Download or delete your data any time.",
+   "status": "verified",
+   "basis": "Settings › Your Data"
+  }
+ ],
+ "settings": [
+  {
+   "key": "plan.name",
+   "label": "Plan Name",
+   "scope": "system",
+   "group": "Plan and Trial",
+   "type": "string",
+   "value": "Basic",
+   "default": "Basic",
+   "token": "plan.name",
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "One plan (PM 2026-11-19, #1241).",
+   "citations": [
+    "Launch Desk #1241"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "pub-pricing",
+    "pay-billing",
+    "bill-trial"
+   ],
+   "flows": []
+  },
+  {
+   "key": "plan.price",
+   "label": "Plan Price",
+   "scope": "system",
+   "group": "Plan and Trial",
+   "type": "money",
+   "value": "$9.99",
+   "default": "$9.99",
+   "unit": "per relationship, per month",
+   "token": "plan.price",
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "One plan at $9.99 a month, covering one relationship.",
+   "citations": [
+    "Launch Desk #1241",
+    "#1161"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "pub-pricing",
+    "bill-trial"
+   ],
+   "flows": []
+  },
+  {
+   "key": "plan.covers",
+   "label": "Relationships per Plan",
+   "scope": "system",
+   "group": "Plan and Trial",
+   "type": "number",
+   "value": 1,
+   "default": 1,
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Capacity note \"1 Relationship\".",
+   "citations": [
+    "#1161"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "pub-pricing"
+   ],
+   "flows": []
+  },
+  {
+   "key": "trial.days",
+   "label": "Free Trial Length",
+   "scope": "system",
+   "group": "Plan and Trial",
+   "type": "number",
+   "value": 7,
+   "default": 7,
+   "unit": "days",
+   "token": "trial.days",
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "The 7 days start when the Counterparty accepts, never at sign-up.",
+   "citations": [
+    "#1261",
+    "flows/trial-and-extra-week.json"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "rd-trial-payment",
+    "bill-trial"
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ]
+  },
+  {
+   "key": "trial.starts_on",
+   "label": "Trial Starts On",
+   "scope": "system",
+   "group": "Plan and Trial",
+   "type": "enum",
+   "value": "counterparty-accepts",
+   "default": "counterparty-accepts",
+   "enum": [
+    "counterparty-accepts"
+   ],
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Product rule. Public CTA reads \"Start Free\" for this reason.",
+   "citations": [
+    "CPO decision 2026-11-29"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "pub-pricing",
+    "wiz-s5"
+   ],
+   "flows": []
+  },
+  {
+   "key": "extra_week.days",
+   "label": "Extra Week Length",
+   "scope": "system",
+   "group": "Plan and Trial",
+   "type": "number",
+   "value": 7,
+   "default": 7,
+   "unit": "days",
+   "token": "extra_week.days",
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "One free Extra Week after a trial ends without a card.",
+   "citations": [
+    "flows/trial-and-extra-week.json"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "rd-extra-week",
+    "bill-extra"
+   ],
+   "flows": [
+    "trial-and-extra-week"
+   ]
+  },
+  {
+   "key": "extra_week.count",
+   "label": "Extra Weeks per Relationship",
+   "scope": "system",
+   "group": "Plan and Trial",
+   "type": "number",
+   "value": 1,
+   "default": 1,
+   "token": "extra_week.count",
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "One per relationship, only after the free trial.",
+   "citations": [
+    "flows/trial-and-extra-week.json"
+   ],
+   "changed_in_2_3": false,
+   "screens": [],
+   "flows": []
+  },
+  {
+   "key": "stage.count",
+   "label": "Number of Stages",
+   "scope": "system",
+   "group": "Stages",
+   "type": "number",
+   "value": 6,
+   "default": 6,
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Six stages; Stages 1–5 are Set Up, Stage 6 is Align.",
+   "citations": [
+    "project-spec reference/stages"
+   ],
+   "changed_in_2_3": false,
+   "screens": [],
+   "flows": []
+  },
+  {
+   "key": "stage.6",
+   "label": "Stage 6 Name",
+   "scope": "system",
+   "group": "Stages",
+   "type": "string",
+   "value": "Align",
+   "default": "Align",
+   "token": "stage.6",
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Always \"Stage 6 · Align\".",
+   "citations": [
+    "project-spec reference/stages/stage-6-align"
+   ],
+   "changed_in_2_3": false,
+   "screens": [],
+   "flows": []
+  },
+  {
+   "key": "billing.visible_to_counterparty",
+   "label": "Counterparty Sees Billing",
+   "scope": "system",
+   "group": "Privacy Rules",
+   "type": "boolean",
+   "value": false,
+   "default": false,
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "The Counterparty never sees price, plan, trial, card or billing. A billing URL lands on a neutral page.",
+   "citations": [
+    "CPO decision 2026-11-30 (Counterparty billing guard)"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "bill-c-guard",
+    "pay-c",
+    "rd-trial-ended-c"
+   ],
+   "flows": []
+  },
+  {
+   "key": "answers.reveal",
+   "label": "When Answers Are Revealed",
+   "scope": "system",
+   "group": "Privacy Rules",
+   "type": "enum",
+   "value": "both-finish",
+   "default": "both-finish",
+   "enum": [
+    "both-finish"
+   ],
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Sealed answers: nobody sees anyone's answers until both people finish.",
+   "citations": [
+    "v22/sealed-answers.html"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "prv-sealed",
+    "prv-sealed-c"
+   ],
+   "flows": []
+  },
+  {
+   "key": "ui.problem_tone",
+   "label": "Tone for Problems",
+   "scope": "system",
+   "group": "Design Rules",
+   "type": "enum",
+   "value": "amber",
+   "default": "amber",
+   "enum": [
+    "amber"
+   ],
+   "status": "locked",
+   "owner": "cpo",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "No red anywhere: apricot-to-sage scale, status as icon plus word.",
+   "citations": [
+    "Design Spec v2.0"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "bill-failed",
+    "auth-sign-in-error"
+   ],
+   "flows": []
+  },
+  {
+   "key": "invite.expiry_days",
+   "label": "Invite Link Expiry",
+   "scope": "system",
+   "group": "Invites",
+   "type": "number",
+   "value": 14,
+   "default": 14,
+   "range": [
+    3,
+    30
+   ],
+   "unit": "days",
+   "token": "invite.expiry_days",
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "14 days fits a sensitive, non-urgent invite (the trial clock does not run until accept, so a longer window costs nothing). One reminder 2 days before expiry. Resend issues a fresh link and restarts the clock; Cancel kills the old link at once.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #3",
+    "flows/counterparty-invite-and-join.json",
+    "em-invitation-reminder"
+   ],
+   "decision_ref": "PM-3",
+   "earlier": 14,
+   "changed_in_2_3": false,
+   "screens": [
+    "err-invite-expired",
+    "rd-invited-members",
+    "em-invite-expired"
+   ],
+   "flows": [
+    "counterparty-invite-and-join"
+   ]
+  },
+  {
+   "key": "invite.reminder_before_days",
+   "label": "Invite Reminder",
+   "scope": "system",
+   "group": "Invites",
+   "type": "number",
+   "value": 2,
+   "default": 2,
+   "range": [
+    1,
+    7
+   ],
+   "unit": "days before expiry",
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "One reminder only. More would pressure someone who may be weighing a hard conversation.",
+   "citations": [
+    "em-invitation-reminder"
+   ],
+   "decision_ref": "PM-3",
+   "changed_in_2_3": false,
+   "screens": [],
+   "flows": []
+  },
+  {
+   "key": "invite.auto_send_on_verify",
+   "label": "Send the Held Invite When Email Is Confirmed",
+   "scope": "system",
+   "group": "Invites",
+   "type": "boolean",
+   "value": true,
+   "default": true,
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "The Initiator already pressed Send Invite; confirming the email is a gate, not a second decision. Auto-send removes a step that the onboarding eval flagged (about 8 screens before the first invite). The Verified page says \"Your Invite to Elena Is on Its Way\" with Cancel Invite until she opens it.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #8",
+    "ONBOARDING-EVAL.md · Overall"
+   ],
+   "decision_ref": "PM-8",
+   "earlier": "undecided (held, wait for a second press)",
+   "changed_in_2_3": false,
+   "screens": [
+    "auth-verify",
+    "auth-verified",
+    "onb-assist-s5"
+   ],
+   "flows": [
+    "sign-up-and-verify",
+    "counterparty-invite-and-join"
+   ]
+  },
+  {
+   "key": "retention.deletion_grace_days",
+   "label": "Account Deletion Grace Period",
+   "scope": "system",
+   "group": "Data and Deletion",
+   "type": "number",
+   "value": 30,
+   "default": 30,
+   "range": [
+    7,
+    30
+   ],
+   "unit": "days",
+   "token": "retention.deletion_grace_days",
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "30 days matches what members expect from large consumer apps and gives time to undo. Reminder 3 days before. Restore is one click from the email or by signing in.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #4",
+    "flows/account-deletion.json",
+    "GDPR Art. 17 (erasure without undue delay; a short, disclosed grace window is common practice)"
+   ],
+   "decision_ref": "PM-4",
+   "earlier": 30,
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-delete",
+    "acct-deletion-scheduled",
+    "em-deletion-scheduled"
+   ],
+   "flows": [
+    "account-deletion"
+   ]
+  },
+  {
+   "key": "retention.shared_during_grace",
+   "label": "Shared Answers While Deletion Is Pending",
+   "scope": "system",
+   "group": "Data and Deletion",
+   "type": "enum",
+   "value": "normal-until-date",
+   "default": "normal-until-date",
+   "enum": [
+    "normal-until-date",
+    "frozen-read-only",
+    "removed-immediately"
+   ],
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Everything works as normal during the grace period, and the other person is not told: cancelling stays clean and nothing signals intent early. On the deletion date the relationships close for both people, the leaving person's unfinished (sealed) answers are deleted at once, and the other person gets the Relationship Closed email.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #4",
+    "em-relationship-closed-counterparty",
+    "Sealed answers rule"
+   ],
+   "decision_ref": "PM-4",
+   "earlier": "normal until the date (2.2.0 copy)",
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-delete",
+    "acct-deletion-scheduled",
+    "acct-deletion-scheduled-c"
+   ],
+   "flows": [
+    "account-deletion"
+   ]
+  },
+  {
+   "key": "retention.shared_results_after_close_days",
+   "label": "Other Person Keeps Finished Results For",
+   "scope": "system",
+   "group": "Data and Deletion",
+   "type": "number",
+   "value": 30,
+   "default": 30,
+   "range": [
+    0,
+    90
+   ],
+   "unit": "days after the deletion date",
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Results you both finished are a shared record. The other person can read and download them for 30 days after the relationship closes, then they are removed. Their own answers stay theirs.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #4",
+    "set2-delete"
+   ],
+   "decision_ref": "PM-4",
+   "earlier": 30,
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-delete",
+    "acct-deletion-scheduled"
+   ],
+   "flows": [
+    "account-deletion"
+   ]
+  },
+  {
+   "key": "retention.export_link_days",
+   "label": "Data Export Link Lifetime",
+   "scope": "system",
+   "group": "Data and Deletion",
+   "type": "number",
+   "value": 7,
+   "default": 7,
+   "range": [
+    1,
+    14
+   ],
+   "unit": "days",
+   "token": "retention.export_link_days",
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "7 days, and the download needs the person to be signed in, so a forwarded email link is useless to anyone else. Single file, one relationship's sealed answers only after both finished.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #5",
+    "flows/data-export.json",
+    "GDPR Art. 20 (portability)"
+   ],
+   "decision_ref": "PM-5",
+   "earlier": 7,
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-data",
+    "set2-export-ready",
+    "em-export-ready"
+   ],
+   "flows": [
+    "data-export"
+   ]
+  },
+  {
+   "key": "retention.export_requires_sign_in",
+   "label": "Export Download Needs Sign-In",
+   "scope": "system",
+   "group": "Data and Deletion",
+   "type": "boolean",
+   "value": true,
+   "default": true,
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "New in 2.3.0. Relationship answers are sensitive; a bare emailed link is the weakest point of an export.",
+   "citations": [
+    "flows/data-export.json"
+   ],
+   "decision_ref": "PM-5",
+   "earlier": "not specified",
+   "changed_in_2_3": true,
+   "screens": [],
+   "flows": []
+  },
+  {
+   "key": "billing.dunning_mode",
+   "label": "Failed Payment Retries",
+   "scope": "system",
+   "group": "Billing",
+   "type": "enum",
+   "value": "smart",
+   "default": "smart",
+   "enum": [
+    "smart",
+    "fixed"
+   ],
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Use the payment provider's smart retries (Stripe default: up to 8 tries within 2 weeks) instead of two fixed retries. Recovers more involuntary churn on a $9.99 plan, at no extra cost.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #6",
+    "https://docs.stripe.com/billing/revenue-recovery/smart-retries"
+   ],
+   "decision_ref": "PM-6",
+   "earlier": "fixed (days 2 and 5)",
+   "changed_in_2_3": true,
+   "screens": [
+    "bill-failed",
+    "bill-final",
+    "em-payment-failed",
+    "em-payment-final"
+   ],
+   "flows": [
+    "failed-payment-dunning"
+   ]
+  },
+  {
+   "key": "billing.dunning_window_days",
+   "label": "Retry Window",
+   "scope": "system",
+   "group": "Billing",
+   "type": "number",
+   "value": 14,
+   "default": 14,
+   "range": [
+    7,
+    21
+   ],
+   "unit": "days",
+   "display": 14,
+   "token": "billing.dunning_pause_day",
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Stage 6 pauses on day 14 if the card still fails (was day 7). Nothing is deleted; adding a card resumes at once.",
+   "citations": [
+    "https://docs.stripe.com/billing/revenue-recovery/smart-retries"
+   ],
+   "decision_ref": "PM-6",
+   "earlier": 7,
+   "changed_in_2_3": true,
+   "screens": [
+    "bill-failed",
+    "bill-final"
+   ],
+   "flows": [
+    "failed-payment-dunning"
+   ]
+  },
+  {
+   "key": "billing.dunning_retry_copy",
+   "label": "Retry Wording",
+   "scope": "system",
+   "group": "Billing",
+   "type": "string",
+   "value": "over the next 2 weeks",
+   "default": "over the next 2 weeks",
+   "display": "over the next 2 weeks",
+   "token": "billing.dunning_retry_days",
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Smart retries have no fixed days, so the copy names the window, not the days.",
+   "citations": [
+    "em-payment-failed"
+   ],
+   "decision_ref": "PM-6",
+   "earlier": "2 and 5",
+   "changed_in_2_3": true,
+   "screens": [],
+   "flows": []
+  },
+  {
+   "key": "billing.dunning_final_notice_day",
+   "label": "Final Notice Day",
+   "scope": "system",
+   "group": "Billing",
+   "type": "number",
+   "value": 10,
+   "default": 10,
+   "range": [
+    5,
+    14
+   ],
+   "unit": "days after the failed charge",
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Final notice 4 days before the pause.",
+   "citations": [
+    "em-payment-final"
+   ],
+   "decision_ref": "PM-6",
+   "earlier": "day 5",
+   "changed_in_2_3": true,
+   "screens": [
+    "bill-final"
+   ],
+   "flows": []
+  },
+  {
+   "key": "winback.offer",
+   "label": "Win-Back Offer",
+   "scope": "system",
+   "group": "Billing",
+   "type": "enum",
+   "value": "none",
+   "default": "none",
+   "enum": [
+    "none",
+    "extra-week",
+    "discount"
+   ],
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "One email after cancel, no discount, no countdown. Discounts train members to cancel for a better price and clash with a single, honest $9.99 plan.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #7",
+    "CPO decision 2026-11-30 (win-back)"
+   ],
+   "decision_ref": "PM-7",
+   "earlier": "none",
+   "changed_in_2_3": false,
+   "screens": [
+    "bill-winback",
+    "em-win-back"
+   ],
+   "flows": [
+    "cancel-and-win-back"
+   ]
+  },
+  {
+   "key": "winback.emails",
+   "label": "Win-Back Emails",
+   "scope": "system",
+   "group": "Billing",
+   "type": "number",
+   "value": 1,
+   "default": 1,
+   "range": [
+    0,
+    2
+   ],
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "One message, sent 7 days after cancel.",
+   "citations": [
+    "em-win-back"
+   ],
+   "decision_ref": "PM-7",
+   "earlier": 1,
+   "changed_in_2_3": false,
+   "screens": [],
+   "flows": []
+  },
+  {
+   "key": "extra_week.after_paid_lapse",
+   "label": "Extra Week After a Paid Plan Lapses",
+   "scope": "system",
+   "group": "Billing",
+   "type": "boolean",
+   "value": false,
+   "default": false,
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "The Extra Week is a one-time trial courtesy. After a paid plan lapses, dunning already gives 14 days, and reactivation keeps every answer.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #7",
+    "flows/trial-and-extra-week.json"
+   ],
+   "decision_ref": "PM-7",
+   "earlier": "undecided",
+   "changed_in_2_3": false,
+   "screens": [],
+   "flows": []
+  },
+  {
+   "key": "roles.custom",
+   "label": "Custom Roles and Permissions",
+   "scope": "system",
+   "group": "Roles",
+   "type": "boolean",
+   "value": false,
+   "default": false,
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Out of scope for v2: a relationship is two people by design. Role labels (Brother, Sister, Co-Founder) stay renamable per relationship; permissions do not change.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #9"
+   ],
+   "decision_ref": "PM-9",
+   "earlier": "undecided",
+   "changed_in_2_3": false,
+   "screens": [
+    "wiz-s2",
+    "rd-live-members-i"
+   ],
+   "flows": []
+  },
+  {
+   "key": "notify.channels",
+   "label": "Notification Channels",
+   "scope": "system",
+   "group": "Notifications",
+   "type": "enum",
+   "value": "email+in-app",
+   "default": "email+in-app",
+   "enum": [
+    "email+in-app",
+    "email+in-app+push",
+    "email+in-app+push+sms"
+   ],
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Email plus in-app for launch. Web push is a 2.4+ candidate. SMS stays out: relationship content on a lock screen is a privacy risk, and SMS adds cost and phone numbers we don't want to hold.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #10"
+   ],
+   "decision_ref": "PM-10",
+   "earlier": "email only (mockup)",
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-notifications",
+    "notif"
+   ],
+   "flows": []
+  },
+  {
+   "key": "trust.publish_rule",
+   "label": "Trust Page Claims",
+   "scope": "system",
+   "group": "Trust",
+   "type": "enum",
+   "value": "verified-only",
+   "default": "verified-only",
+   "enum": [
+    "verified-only",
+    "all-drafted"
+   ],
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Publish only claims engineering has verified. In 2.3.0 each claim carries a status; Pending claims (encryption at rest, staff access logged) are hidden from members and shown to reviewers only.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #11"
+   ],
+   "decision_ref": "PM-11",
+   "earlier": "all drafted claims shown",
+   "changed_in_2_3": true,
+   "screens": [
+    "pub-trust",
+    "prv-center"
+   ],
+   "flows": []
+  },
+  {
+   "key": "support.access_grant",
+   "label": "Support Access to an Account",
+   "scope": "system",
+   "group": "Trust",
+   "type": "enum",
+   "value": "not-offered",
+   "default": "not-offered",
+   "enum": [
+    "not-offered",
+    "member-granted-72h"
+   ],
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Drop for launch. \"Nobody else sees your answers\" is the brand promise; a support-access switch weakens it for little gain at launch volume. Support works from account metadata and the member's own screen. Revisit with a time-boxed, member-granted option that never includes sealed answers.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #12"
+   ],
+   "decision_ref": "PM-12",
+   "earlier": "setting shown in Privacy (build it?)",
+   "changed_in_2_3": true,
+   "screens": [
+    "set2-privacy",
+    "sup-contact"
+   ],
+   "flows": []
+  },
+  {
+   "key": "templates.my_templates_in_basic",
+   "label": "My Templates in Basic",
+   "scope": "system",
+   "group": "Templates",
+   "type": "boolean",
+   "value": true,
+   "default": true,
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "One plan means every feature is in Basic. My Templates was a Family feature; Family is gone.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #1",
+    "#1237"
+   ],
+   "decision_ref": "PM-1",
+   "earlier": "shown to every Initiator",
+   "changed_in_2_3": false,
+   "screens": [
+    "tpl-mine",
+    "tpl-mt-detail"
+   ],
+   "flows": []
+  },
+  {
+   "key": "templates.delete_policy",
+   "label": "Delete or Archive a My Template",
+   "scope": "system",
+   "group": "Templates",
+   "type": "enum",
+   "value": "delete-unused-archive-used",
+   "default": "delete-unused-archive-used",
+   "enum": [
+    "delete-unused-archive-used",
+    "archive-only"
+   ],
+   "status": "proposed",
+   "owner": "pm",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Unused templates can be deleted (nothing points at them); a template in use can only be archived so live relationships keep their Aspects. The app code (archive-only) should follow the prototype.",
+   "citations": [
+    "VALIDATION.md · PM Decisions (Open) #2",
+    "lib/member/card-menu.ts:28 (11-29 audit)"
+   ],
+   "decision_ref": "PM-2",
+   "earlier": "delete unused, archive in use (prototype); archive-only (app code)",
+   "changed_in_2_3": false,
+   "screens": [
+    "tpl-mt-detail",
+    "tpl-mt-detail-unused"
+   ],
+   "flows": []
+  },
+  {
+   "key": "auth.signin_errors",
+   "label": "Sign-In Error Wording",
+   "scope": "system",
+   "group": "Security",
+   "type": "enum",
+   "value": "neutral",
+   "default": "neutral",
+   "enum": [
+    "neutral"
+   ],
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "\"That Didn't Match\", never \"no account with that email\" (no account enumeration).",
+   "citations": [
+    "CPO decision 2026-11-30"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "auth-sign-in-error"
+   ],
+   "flows": []
+  },
+  {
+   "key": "auth.session_days",
+   "label": "Stay Signed In",
+   "scope": "system",
+   "group": "Security",
+   "type": "number",
+   "value": 30,
+   "default": 30,
+   "range": [
+    1,
+    90
+   ],
+   "unit": "days",
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "PM (Hermes) in Admin Settings",
+   "rationale": "Placeholder. Sessions and devices are listed in Sign-In and Security, with Sign Out Everywhere.",
+   "citations": [
+    "set2-security"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-security",
+    "auth-session-expired"
+   ],
+   "flows": []
+  },
+  {
+   "key": "account.plan",
+   "label": "Plan",
+   "scope": "account",
+   "group": "Plan",
+   "type": "string",
+   "value": "Basic",
+   "default": "Basic",
+   "status": "locked",
+   "owner": "pm",
+   "editable_by": "Initiator",
+   "rationale": "One plan; nothing to choose.",
+   "citations": [
+    "#1241"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "pay-billing"
+   ],
+   "flows": []
+  },
+  {
+   "key": "account.receipt_email",
+   "label": "Send Receipts By Email",
+   "scope": "account",
+   "group": "Billing",
+   "type": "boolean",
+   "value": true,
+   "default": true,
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Initiator",
+   "rationale": "Receipts go to the account email; the invitee is never charged or emailed about money.",
+   "citations": [
+    "em-receipt"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "pay-billing",
+    "em-receipt"
+   ],
+   "flows": []
+  },
+  {
+   "key": "account.name_pattern",
+   "label": "Relationship Name Pattern",
+   "scope": "account",
+   "group": "Defaults",
+   "type": "string",
+   "value": "{{goal}}",
+   "default": "{{goal}}",
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Initiator",
+   "rationale": "Dashboard note \"Names follow your Name Pattern.\" Default uses the shared goal as the name.",
+   "citations": [
+    "dash-i"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "dash-i",
+    "wiz-s1"
+   ],
+   "flows": []
+  },
+  {
+   "key": "account.default_template",
+   "label": "Default Template for New Relationships",
+   "scope": "account",
+   "group": "Defaults",
+   "type": "string",
+   "value": "none",
+   "default": "none",
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Initiator",
+   "rationale": "No default; the catalog or a My Template is picked each time.",
+   "citations": [
+    "tpl-mine"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "tpl-mine",
+    "onb-modal"
+   ],
+   "flows": []
+  },
+  {
+   "key": "user.notify.digest",
+   "label": "Email Digest",
+   "scope": "user",
+   "group": "Notifications",
+   "type": "enum",
+   "value": "instant",
+   "default": "instant",
+   "enum": [
+    "instant",
+    "daily",
+    "weekly"
+   ],
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "rationale": "Instant by default for relationship events; members can switch to a daily or weekly digest.",
+   "citations": [
+    "CPO decision 2026-11-30 (notifications)"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-notifications",
+    "set2-notifications-c"
+   ],
+   "flows": []
+  },
+  {
+   "key": "user.notify.quiet_hours",
+   "label": "Quiet Hours",
+   "scope": "user",
+   "group": "Notifications",
+   "type": "string",
+   "value": "off",
+   "default": "off (suggested 22:00–07:00 when turned on)",
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "rationale": "Offered, off by default.",
+   "citations": [
+    "CPO decision 2026-11-30 (notifications)"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-notifications"
+   ],
+   "flows": []
+  },
+  {
+   "key": "user.notify.security_and_payment",
+   "label": "Security and Payment Notices",
+   "scope": "user",
+   "group": "Notifications",
+   "type": "boolean",
+   "value": true,
+   "default": true,
+   "status": "locked",
+   "owner": "cpo",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "rationale": "Always on. Payment notices go to the Initiator only.",
+   "citations": [
+    "CPO decision 2026-11-30 (notifications)"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-notifications"
+   ],
+   "flows": []
+  },
+  {
+   "key": "user.privacy.hide_last_seen",
+   "label": "Hide My Last-Seen Time",
+   "scope": "user",
+   "group": "Privacy",
+   "type": "boolean",
+   "value": true,
+   "default": true,
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "rationale": "On by default; the other person sees \"Active Recently\" at most when it is off.",
+   "citations": [
+    "CPO decision 2026-11-30 (last-seen)"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-privacy",
+    "set2-privacy-c"
+   ],
+   "flows": []
+  },
+  {
+   "key": "user.consent.product_news",
+   "label": "Product News Emails",
+   "scope": "user",
+   "group": "Consent",
+   "type": "boolean",
+   "value": false,
+   "default": false,
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "rationale": "Optional consents start off (opt-in).",
+   "citations": [
+    "CPO decision 2026-11-30 (consent)",
+    "GDPR Art. 7"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "auth-sign-up",
+    "prv-consent",
+    "set2-privacy"
+   ],
+   "flows": []
+  },
+  {
+   "key": "user.consent.usage_counts",
+   "label": "Anonymous Usage Counts",
+   "scope": "user",
+   "group": "Consent",
+   "type": "boolean",
+   "value": false,
+   "default": false,
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "rationale": "Off by default. Counts only, never answers.",
+   "citations": [
+    "CPO decision 2026-11-30 (consent)"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "prv-consent",
+    "set2-privacy"
+   ],
+   "flows": []
+  },
+  {
+   "key": "user.theme",
+   "label": "Theme",
+   "scope": "user",
+   "group": "Preferences",
+   "type": "enum",
+   "value": "system",
+   "default": "system",
+   "enum": [
+    "system",
+    "light",
+    "dark"
+   ],
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "rationale": "Follow the device.",
+   "citations": [
+    "set2-prefs"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-prefs"
+   ],
+   "flows": []
+  },
+  {
+   "key": "user.language",
+   "label": "Language",
+   "scope": "user",
+   "group": "Preferences",
+   "type": "enum",
+   "value": "en",
+   "default": "en",
+   "enum": [
+    "en"
+   ],
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Each Person (Initiator or Counterparty)",
+   "rationale": "English at launch; the token registry is ready for more.",
+   "citations": [
+    "tokens/user.json"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "set2-prefs"
+   ],
+   "flows": []
+  },
+  {
+   "key": "rel.role_labels",
+   "label": "Role Labels",
+   "scope": "relationship",
+   "group": "Identity",
+   "type": "string",
+   "value": "{{initiator_label}} / {{counterparty_label}}",
+   "default": "From the template (for example Brother / Sister)",
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Both People (One Proposes, the Other Accepts)",
+   "rationale": "Rename-only, set at Stage 2 and editable later; the other person sees the change. Not permissions (see Custom Roles).",
+   "citations": [
+    "wiz-s2",
+    "PM-9"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "wiz-s2",
+    "rd-live-members-i"
+   ],
+   "flows": []
+  },
+  {
+   "key": "rel.reminder_rhythm",
+   "label": "Answer Reminders",
+   "scope": "relationship",
+   "group": "Rhythm",
+   "type": "enum",
+   "value": "weekly",
+   "default": "weekly",
+   "enum": [
+    "off",
+    "weekly",
+    "every-2-weeks"
+   ],
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Both People (One Proposes, the Other Accepts)",
+   "rationale": "A gentle weekly nudge while either person has unanswered Aspects. Either person can turn reminders down for themselves.",
+   "citations": [
+    "dash-admin"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "dash-admin"
+   ],
+   "flows": []
+  },
+  {
+   "key": "rel.chat",
+   "label": "Relationship Chat",
+   "scope": "relationship",
+   "group": "Conversation",
+   "type": "boolean",
+   "value": true,
+   "default": true,
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Both People (One Proposes, the Other Accepts)",
+   "rationale": "On; read-only while paused.",
+   "citations": [
+    "chat-rel-paused"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "chat-rel",
+    "chat-rel-paused"
+   ],
+   "flows": []
+  },
+  {
+   "key": "rel.aspect_changes",
+   "label": "Changing Aspects After Invite",
+   "scope": "relationship",
+   "group": "Conversation",
+   "type": "enum",
+   "value": "propose-and-accept",
+   "default": "propose-and-accept",
+   "enum": [
+    "propose-and-accept"
+   ],
+   "status": "locked",
+   "owner": "cpo",
+   "editable_by": "Both People (One Proposes, the Other Accepts)",
+   "rationale": "One person proposes, the other accepts or declines; changes apply from the next round.",
+   "citations": [
+    "rd-live-aspects-i",
+    "rd-live-aspects-c"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "rd-live-aspects-i",
+    "rd-live-aspects-c"
+   ],
+   "flows": []
+  },
+  {
+   "key": "rel.pause_by",
+   "label": "Who Can Pause the Relationship",
+   "scope": "relationship",
+   "group": "Rhythm",
+   "type": "enum",
+   "value": "initiator",
+   "default": "initiator",
+   "enum": [
+    "initiator",
+    "either-person"
+   ],
+   "status": "proposed",
+   "owner": "cpo",
+   "editable_by": "Both People (One Proposes, the Other Accepts)",
+   "rationale": "The Initiator owns the relationship (and its plan); the Counterparty can always Leave.",
+   "citations": [
+    "dash-admin",
+    "rd-live-members-c"
+   ],
+   "changed_in_2_3": false,
+   "screens": [
+    "dash-admin",
+    "rd-live-members-c"
+   ],
+   "flows": []
+  }
+ ]
+}

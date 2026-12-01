@@ -1,0 +1,34 @@
+{
+ "version": "2.3.0",
+ "rule": "A change counts as released only after its doc follow-ups are closed. The version bump waits for them.",
+ "approved_change": "Approved by every reviewer AND (a change was requested on it, or it is a setting). Computed by assets/review-store.js (ASR.isApprovedChange).",
+ "followups": [
+  {
+   "key": "decision",
+   "label": "Decision Record",
+   "where": "VALIDATION.md (CPO or PM Decisions) in project-spec"
+  },
+  {
+   "key": "requirement",
+   "label": "Requirement Updated",
+   "where": "Spec DEFINED file, or config/settings.json for a setting"
+  },
+  {
+   "key": "help",
+   "label": "User Help Updated",
+   "where": "as2designui guides and config/help.json"
+  },
+  {
+   "key": "changelog",
+   "label": "Changelog Line",
+   "where": "CHANGELOG.md"
+  },
+  {
+   "key": "dev",
+   "label": "Dev and Implementation Notes",
+   "where": "NEXT-VERSION-RECOMMENDATIONS.md or the bundle README"
+  }
+ ],
+ "bump_allowed_when": "Review Hub and Release page show ✓ Bump Allowed (zero open follow-ups across the pooled review files for the version).",
+ "exceptions": "None in 2.3.0. A copy-only exception is a grill question for Jaden (GRILL.md)."
+}

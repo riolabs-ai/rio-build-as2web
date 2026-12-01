@@ -1,7 +1,7 @@
 {
  "$schema": "./registry.schema.json",
  "level": "global",
- "version": "2.2.0",
+ "version": "2.3.0",
  "description": "Product constants, enums, lexicons and micro-copy.",
  "tokens": [
   {
@@ -140,8 +140,8 @@
   {
    "key": "billing.dunning_retry_days",
    "type": "constant",
-   "value": "2 and 5",
-   "description": "Days after a failed charge when the card is retried.",
+   "value": "over the next 2 weeks",
+   "description": "When the card is retried after a failed charge (smart retries; governed by config/settings.json billing.dunning_retry_copy).",
    "scope": [
     "emails",
     "micro-copy"
@@ -152,7 +152,7 @@
   {
    "key": "billing.dunning_pause_day",
    "type": "number",
-   "value": 7,
+   "value": 14,
    "description": "Day after a failed charge when Stage 6 pauses if the card still fails. Nothing is deleted.",
    "scope": [
     "emails",

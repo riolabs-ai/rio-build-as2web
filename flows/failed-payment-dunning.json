@@ -5,24 +5,28 @@
  "status": "in-review",
  "owner": "PM (retry schedule) · CPO (copy)",
  "trigger": "A charge is declined",
- "purpose": "Retry twice over 7 days; Stage 6 keeps running until the pause day; nothing is deleted; the Counterparty is never told why.",
+ "purpose": "Smart retries over 14 days (2.3.0 proposal, was days 2 and 5 with a day-7 pause); last notice on day 10; Stage 6 keeps running until day 14; nothing is deleted; the Counterparty is never told why.",
  "config": [
   {
-   "key": "retry_days",
-   "label": "Retry On Days",
-   "type": "list",
-   "default": [
-    2,
-    5
-   ],
-   "help": "PM open."
+   "key": "retry_mode",
+   "label": "Retry Mode",
+   "type": "enum",
+   "default": "smart",
+   "help": "Proposed in 2.3.0 (config/settings.json billing.dunning_mode). Stripe default: up to 8 tries within 2 weeks."
+  },
+  {
+   "key": "final_notice_day",
+   "label": "Last Notice On Day",
+   "type": "number",
+   "default": 10,
+   "help": "Proposed in 2.3.0."
   },
   {
    "key": "pause_day",
    "label": "Pause On Day",
    "type": "token",
    "default": "{{billing.dunning_pause_day}}",
-   "help": "PM open."
+   "help": "Proposed in 2.3.0 (was 7)."
   }
  ],
  "steps": [
@@ -51,7 +55,7 @@
   {
    "id": "r1",
    "type": "wait",
-   "label": "Retry Day 2",
+   "label": "Smart Retries (Up to 8 in 14 Days)",
    "next": [
     {
      "to": "k1"
@@ -76,7 +80,7 @@
   {
    "id": "r2",
    "type": "wait",
-   "label": "Retry Day 5",
+   "label": "Day 10 Reached",
    "next": [
     {
      "to": "k2"
@@ -113,7 +117,7 @@
   {
    "id": "k3",
    "type": "decision",
-   "label": "Card Updated by Day 7?",
+   "label": "Card Updated by Day 14?",
    "next": [
     {
      "to": "ok",

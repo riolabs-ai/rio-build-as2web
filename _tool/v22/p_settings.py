@@ -13,7 +13,7 @@ def tabs_for(role, cur):
 def shell(role, cur, title, sub, body, dlg=''):
     me = 'Marcus Reyes' if role == 'initiator' else 'Elena Reyes'
     main = page_head(me, 'Account Settings', 'Your account, your privacy and your data.', '', 'sliders') + tabs_for(role, cur) + f'<div class="space-y-4">{body}</div>' + dlg
-    return app_page('Account Settings · ' + title, main, role=role, active='', crumbs='Account Settings › ' + title)
+    return app_page('Account Settings · ' + title, main, role=role, active='settings', crumbs='Settings › ' + title)
 
 def profile(role):
     first, last, em, ini, who = ('Marcus', 'Reyes', 'marcus.reyes@example.com', 'MR', 'initiator') if role == 'initiator' else ('Elena', 'Reyes', 'elena.reyes@example.com', 'ER', 'counterparty')
@@ -101,7 +101,7 @@ def build():
         body = (page_head('Account', 'Deletion Scheduled', f'Your account will be deleted on {t("{{account.deletion_date}}")}.', '', 'trash') +
                 card(dl([('Today', 'You can use everything as normal'), (t('{{account.deletion_date}}'), 'Account, sign-ins and preferences removed'), ('Same Day', 'Your relationships close for both people'), ('30 Days Later', 'Answers you both finished are removed')]) +
                      '<p class="text-sm text-muted-foreground">We sent a confirmation email and will remind you 3 days before.</p>', 'What Happens and When', None, btn('Download My Data', 'settings-data-export-ready' + sfx + '.html', 'outline', 'download') + btn('Cancel Deletion', 'settings-data' + sfx + '.html', attrs="data-toast='Deletion Cancelled'")))
-        add(f'acct-deletion-scheduled{sfx}', f'Account Deletion · Grace Period ({rl})', G, f'v22/account-deletion-scheduled{sfx}.html', app_page('Deletion Scheduled', body, role=role, banner=ban, crumbs='Account Settings › Deletion'), role=role)
+        add(f'acct-deletion-scheduled{sfx}', f'Account Deletion · Grace Period ({rl})', G, f'v22/account-deletion-scheduled{sfx}.html', app_page('Deletion Scheduled', body, role=role, banner=ban, crumbs='Settings › Deletion', active='settings'), role=role)
     gone = (f'<div class="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 px-4 text-center"><img src="../app/alignsynch-icon.png" alt="" class="size-10"><h1 class="text-2xl font-bold text-primary">Your Account Has Been Deleted.</h1>'
             f'<p class="text-base">Thanks for trying AlignSynch. We removed your account and sign-ins. You can create a new account any time.</p><div class="flex flex-wrap justify-center gap-2">{btn("Go to Home", "../site/01-home/index.html", "outline")}{btn("Start Free", "sign-up.html")}</div></div>')
     add('acct-deleted', 'Account Deleted (Final)', G, 'v22/account-deleted.html', bare_page('Account Deleted', gone), note='Decided copy (#1428): "Your account has been deleted."')

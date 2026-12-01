@@ -2,7 +2,7 @@
 """Build spec-prototype-v2-unified from canonical project-spec sources. No build step needed to view the output."""
 import os, re, shutil, json, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from screens import SCREENS, G
+from screens import SCREENS, G, SECTIONS
 ROOT = '/workspace/alignsynch/work/unified'
 SRC = ROOT + '/src/project-spec'
 OUT = ROOT + '/out/spec-prototype-v2-unified'
@@ -19,7 +19,7 @@ def fix(text, file, rule, before, after, count=None, regex=False):
         raise SystemExit(f'PATCH MISSED: {file} :: {rule} :: {before[:80]!r}')
     if count is not None and n != count:
         raise SystemExit(f'PATCH COUNT {n}!={count}: {file} :: {rule}')
-    FIXES.append((file, rule, before if not regex else 're:' + before, after if isinstance(after, str) else 'Home · Features · Pricing · About · Blog · Support · Docs (+ Sign In in the mobile menu)', n))
+    FIXES.append((file, rule, before if not regex else 're:' + before, after if isinstance(after, str) else ('Home · Features · Pricing · About · Blog · Support · Docs (+ Sign In in the mobile menu)' if 'public nav' in rule else 'Home · My Relationships · Templates · Chat · Payment, then Settings · Help in the sidebar foot'), n))
     return re.sub(before, after, text) if regex else text.replace(before, after)
 
 def inject(text, depth):
@@ -197,10 +197,57 @@ for f, rule, a, b in POST:
     pth = f'{OUT}/{f}'; t = open(pth, encoding='utf-8').read()
     t = fix(t, f, rule, a, b); open(pth, 'w', encoding='utf-8').write(t)
 
+# ---------- 2.3.0 · one app navigation and one door per destination (UX-NAV-EVAL.md N1–N6) ----------
+import glob as _glob
+NAV23 = 'CPO decision 2026-11-30 (2.3.0): unified app nav — Home is the Party Dashboard, Settings and Help in the sidebar foot (UX-NAV-EVAL N1)'
+LINKC = 'flex h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors lg:h-9 text-foreground hover:bg-mist'
+SVG = lambda d: f'<svg class="size-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+I_SET = '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>'
+I_HELP = '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'
+ROLE_JS = '<script>/* 2.3.0: role-aware doors. A Counterparty never lands on an Initiator page (billing guard). */(function(){function f(){var c=new URLSearchParams(location.search).get("role")==="counterparty"||document.body.getAttribute("data-role")==="counterparty";document.querySelectorAll("[data-href-c]").forEach(function(a){if(!a.dataset.hrefI)a.dataset.hrefI=a.getAttribute("href");a.setAttribute("href",c?a.dataset.hrefC:a.dataset.hrefI);});document.querySelectorAll("[data-hide-c]").forEach(function(a){a.hidden=c;});if(c)document.querySelectorAll("nav a:not([data-href-c])").forEach(function(a){var h=a.getAttribute("href")||"";if(h.slice(-5)===".html"&&h.indexOf("/")<0)a.setAttribute("href",h+"?role=counterparty");});}f();document.addEventListener("click",function(){setTimeout(f,0);},true);})();</script>'
+def _foot(mob):
+    sr = '' if mob else 'md:sr-only xl:not-sr-only'; j = '' if mob else ' md:justify-center xl:justify-start'
+    return (f'<div class="mt-auto space-y-1 border-t pt-2" data-nav-foot>'
+            f'<a href="../v22/settings-profile.html" data-href-c="../v22/settings-profile-c.html" title="Settings" class="{LINKC}{j}">{SVG(I_SET)}<span class="{sr}">Settings</span></a>'
+            f'<a href="../v22/help.html" data-href-c="../v22/help-c.html" title="Help" class="{LINKC}{j}">{SVG(I_HELP)}<span class="{sr}">Help</span></a></div>')
+for pth in sorted(_glob.glob(f'{OUT}/app/*.html')):
+    rel = pth[len(OUT) + 1:]; t = open(pth, encoding='utf-8').read(); t0 = t
+    if 'aria-label="Dashboard"' in t:
+        def _nav(m, mob):
+            x = m.group(0)
+            x = x.replace('href="start.html"', 'href="../v22/dashboard.html" data-href-c="../v22/dashboard-c.html"').replace('title="Start"', 'title="Home"').replace('>Start</span>', '>Home</span>').replace('<a href="payment.html"', '<a href="payment.html" data-hide-c')
+            return x[:-len('</nav>')] + _foot(mob) + '</nav>'
+        t = fix(t, rel, NAV23, r'<nav class="flex flex-1 flex-col gap-1 p-3" aria-label="Dashboard">.*?</nav>', lambda m: _nav(m, False), count=1, regex=True)
+        t = fix(t, rel, NAV23 + ' (mobile)', r'<nav class="flex flex-col gap-1 p-3" aria-label="Dashboard mobile">.*?</nav>', lambda m: _nav(m, True), count=1, regex=True)
+    if 'role="menuitem" tabindex="-1" href="settings.html"' in t:
+        t = fix(t, rel, 'CPO decision 2026-11-30 (2.3.0): account menu opens the 2.2 Settings (set2-profile); app/settings.html is superseded (UX-NAV-EVAL N2)', 'role="menuitem" tabindex="-1" href="settings.html"', 'role="menuitem" tabindex="-1" href="../v22/settings-profile.html" data-href-c="../v22/settings-profile-c.html"')
+    if 'href="relationship-templates.html?signed-out=1"' in t and 'data-sign-out' in t:
+        t = fix(t, rel, '2.3.0: Sign Out lands on the signed-out Sign In screen (auth-sign-in-out)', 'href="relationship-templates.html?signed-out=1" class="flex items-center gap-2 rounded-sm px-2 py-2 text-sm text-foreground hover:bg-mist focus:bg-mist focus:outline-none" data-sign-out', 'href="../v22/sign-in-signed-out.html" class="flex items-center gap-2 rounded-sm px-2 py-2 text-sm text-foreground hover:bg-mist focus:bg-mist focus:outline-none" data-sign-out')
+    if rel in ('app/pricing.html', 'app/relationship-templates.html', 'app/relationship-template-public.html'):
+        t = fix(t, rel, '2.3.0: public Sign In opens the real Sign In screen (auth-sign-in), not the signed-in Start page (UX-NAV-EVAL N3)', 'href="start.html"', 'href="../v22/sign-in.html"')
+    elif rel == 'app/counterparty-join.html':
+        t = fix(t, rel, '2.3.0: after joining, the Counterparty goes to their Home (dash-c)', 'href="start.html"', 'href="../v22/dashboard-c.html"')
+    elif 'href="start.html"' in t and rel != 'app/start.html':
+        t = fix(t, rel, '2.3.0: links to Start go to Home (dash-i)', 'href="start.html"', 'href="../v22/dashboard.html"')
+    if rel == 'app/relationship-template-public.html':
+        t = fix(t, rel, '2.3.0 onboarding path: Use This Template opens the quick-start modal (onb-modal), which offers Set Up Myself or the Assistant (ONBOARDING-EVAL step 3)', 'href="wizard.html?stage=1&from=public"', 'href="../v22/onboard-modal.html"')
+    if 'data-href-c=' in t:
+        t = t.replace('</body>', ROLE_JS + '\n</body>', 1)
+    if t != t0: open(pth, 'w', encoding='utf-8').write(t)
+for pth in sorted(_glob.glob(f'{OUT}/site/*/*.html')):
+    rel = pth[len(OUT) + 1:]; t = open(pth, encoding='utf-8').read()
+    if '../../app/start.html' in t:
+        t = fix(t, rel, '2.3.0: public Sign In opens the real Sign In screen (auth-sign-in) (UX-NAV-EVAL N3)', '../../app/start.html', '../../v22/sign-in.html'); open(pth, 'w', encoding='utf-8').write(t)
+# proto.js: keep #decline when the join page sets ?step on load, and mark the declined state in the URL (fixes join-decline badge reading join-s1)
+pth = f'{OUT}/app/assets/proto.js'; t = open(pth, encoding='utf-8').read()
+t = fix(t, 'app/assets/proto.js', '2.3.0 nit: join-decline badge read join-s1 (step handler dropped #decline)', 'history.replaceState(null, "", location.pathname + "?" + u);', 'history.replaceState(null, "", location.pathname + "?" + u + (focus ? "" : location.hash));')
+t = fix(t, 'app/assets/proto.js', '2.3.0 nit: Decline sets #decline so the review badge and shell follow', '$$("[data-decline-hide]").forEach(x => { x.hidden = true; }); const d = $("[data-declined]"); d.hidden = false; $("h2, h1", d)?.focus();', '$$("[data-decline-hide]").forEach(x => { x.hidden = true; }); const d = $("[data-declined]"); d.hidden = false; $("h2, h1", d)?.focus(); history.replaceState(null, "", location.pathname + location.search + "#decline");')
+open(pth, 'w', encoding='utf-8').write(t)
+
 # ---------- registry for shell + badges ----------
 reg = [{k: v for k, v in r.items() if v not in (None, '')} for r in SCREENS]
 groups = [gname for gname, _ in G]
-open(f'{OUT}/assets/screens.js', 'w').write('/* Generated by tool/build.py from tool/screens.py. Stable review ids; do not renumber. */\nwindow.AS_SCREENS = ' + json.dumps(reg, ensure_ascii=False, indent=0) + ';\nwindow.AS_GROUPS = ' + json.dumps(groups) + ';\n')
+open(f'{OUT}/assets/screens.js', 'w').write('/* Generated by tool/build.py from tool/screens.py. Stable review ids; do not renumber. */\nwindow.AS_SCREENS = ' + json.dumps(reg, ensure_ascii=False, indent=0) + ';\nwindow.AS_GROUPS = ' + json.dumps(groups) + ';\nwindow.AS_SECTIONS = ' + json.dumps(SECTIONS, ensure_ascii=False) + ';\n')
 shutil.copy(f'{ROOT}/tool/README.md', f'{OUT}/README.md')
 os.makedirs(f'{OUT}/_tool')
 for n in sorted(os.listdir(f'{ROOT}/tool')):

@@ -74,9 +74,10 @@ def build():
     ve = box(heading('One Last Step', 'Confirm Your Email', 'We sent a link to <strong>marcus.reyes@example.com</strong>. Confirming lets us send your invites and results safely.') +
       f'<ol class="space-y-2 text-sm">' + ''.join(f'<li class="flex items-center gap-2">{chip(w, tn, i)}<span>{x}</span></li>' for w, tn, i, x in [('Done', 'synch', '✓', 'Account created'), ('Next', 'status', '◷', 'Open the email and press Confirm'), ('Then', 'neutral', '○', 'Set up your first relationship')]) + '</ol>'
       f'<div class="flex flex-wrap gap-2">{btn("I’ve Confirmed", "verify-email-done.html")}{btn("Resend Email", None, "outline", attrs="data-toast=\'Sent Again\'")}</div>'
-      f'<p class="text-sm text-muted-foreground">Wrong email? <a href="settings-profile.html" class="font-medium text-deep hover:underline">Change It</a>. You can keep setting up meanwhile; we hold invites until you confirm.</p>')
+      f'<p class="text-sm text-muted-foreground">Wrong email? <a href="settings-profile.html" class="font-medium text-deep hover:underline">Change It</a>. You can keep setting up meanwhile. If you press Send Invite before confirming, it goes out the moment you confirm.</p>')
     add('auth-verify', 'Email Verification · Check Inbox', G, 'v22/verify-email.html', auth_page('Confirm Your Email', ve), note='#1272: sign-up itself makes no email promise; this screen only appears for the standalone sign-up.')
     vd = box(f'<div class="flex size-12 items-center justify-center rounded-full bg-synch-tint text-synch">{ic("checkc", "size-6")}</div>' + heading('All Set', 'Email Confirmed', 'Thanks, Marcus. Let’s set up your first relationship.') +
+      note('Your Invite Is on Its Way', 'If you pressed Send Invite before confirming, it went out just now. You can cancel it from the relationship’s Members tab until they open it.', 'synch', '', 'mail') +
       f'{btn("Continue", "onboarding.html", full=True)}')
     add('auth-verified', 'Email Verification · Confirmed', G, 'v22/verify-email-done.html', auth_page('Email Confirmed', vd))
 

@@ -1,5 +1,5 @@
 {
- "version": "2.2.0",
+ "version": "2.3.0",
  "description": "Lifecycle email registry. Tokens stay unresolved here; emails/<id>.html are rendered samples.",
  "emails": [
   {
@@ -23,7 +23,8 @@
    "facts": [],
    "note": null,
    "secondary": "Didn’t sign up? Ignore this email and nothing happens.",
-   "group": "Account"
+   "group": "Account",
+   "opens": "auth-verified"
   },
   {
    "id": "welcome",
@@ -48,7 +49,8 @@
     "{{copy.sealed}}"
    ],
    "secondary": null,
-   "group": "Account"
+   "group": "Account",
+   "opens": "tpl-library"
   },
   {
    "id": "magic-link",
@@ -70,7 +72,8 @@
    "facts": [],
    "note": null,
    "secondary": "We never ask for your password by email. Didn’t ask for this? You can ignore it.",
-   "group": "Account"
+   "group": "Account",
+   "opens": "dash-i"
   },
   {
    "id": "password-reset",
@@ -92,7 +95,8 @@
    "facts": [],
    "note": null,
    "secondary": "Didn’t ask? Ignore this email; your password stays the same.",
-   "group": "Account"
+   "group": "Account",
+   "opens": "auth-reset"
   },
   {
    "id": "password-changed",
@@ -117,7 +121,8 @@
     "Wasn’t you? Reset your password now and contact support."
    ],
    "secondary": null,
-   "group": "Account"
+   "group": "Account",
+   "opens": "set2-security"
   },
   {
    "id": "new-sign-in",
@@ -152,7 +157,8 @@
    ],
    "note": null,
    "secondary": "If it was you, there’s nothing to do.",
-   "group": "Account"
+   "group": "Account",
+   "opens": "set2-security"
   },
   {
    "id": "invitation",
@@ -191,7 +197,8 @@
     "{{copy.sealed}}"
    ],
    "secondary": "Not for you? Decline in one click from the invitation page; {{initiator.first}} isn’t told why.",
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "join-s1"
   },
   {
    "id": "invitation-reminder",
@@ -216,7 +223,8 @@
     "{{copy.sealed}}"
    ],
    "secondary": null,
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "join-s1"
   },
   {
    "id": "invite-expired",
@@ -241,7 +249,8 @@
     "Your free trial hasn’t started. It starts only when {{counterparty.first}} accepts."
    ],
    "secondary": null,
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "rd-invited-members"
   },
   {
    "id": "counterparty-joined",
@@ -267,7 +276,8 @@
     "{{copy.sealed}}"
    ],
    "secondary": null,
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "as-answer"
   },
   {
    "id": "results-ready",
@@ -298,7 +308,8 @@
    ],
    "note": null,
    "secondary": null,
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "align"
   },
   {
    "id": "change-proposed",
@@ -320,7 +331,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "rd-live-aspects-c"
   },
   {
    "id": "paused-initiator",
@@ -343,7 +355,8 @@
    "facts": [],
    "note": null,
    "secondary": "Prefer a free week first? <a href=\"#\" style=\"color:{deep}\">Get 7 More Days Free</a>",
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "rd-paused-i-pay"
   },
   {
    "id": "paused-counterparty",
@@ -365,7 +378,8 @@
     "{{copy.sealed}}"
    ],
    "secondary": null,
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "rd-paused-c"
   },
   {
    "id": "resumed-counterparty",
@@ -387,7 +401,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "rd-live-c"
   },
   {
    "id": "trial-ending",
@@ -413,7 +428,8 @@
     "{{copy.never_charged}}"
    ],
    "secondary": null,
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "rd-trial-payment"
   },
   {
    "id": "extra-week-started",
@@ -435,7 +451,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "rd-extra-week"
   },
   {
    "id": "extra-week-ending",
@@ -457,7 +474,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "bill-extra"
   },
   {
    "id": "receipt",
@@ -496,7 +514,8 @@
    ],
    "note": null,
    "secondary": null,
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "pay-billing"
   },
   {
    "id": "renewal-upcoming",
@@ -518,7 +537,8 @@
    "facts": [],
    "note": null,
    "secondary": "Cancel any time before {{billing.next_date}} and you won’t be charged.",
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "bill-renewal"
   },
   {
    "id": "payment-failed",
@@ -544,7 +564,8 @@
     "If it still doesn’t work by {{billing.pause_date}}, Stage 6 pauses. {{copy.nothing_lost}}"
    ],
    "secondary": null,
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "bill-failed"
   },
   {
    "id": "payment-final",
@@ -567,7 +588,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "bill-final"
   },
   {
    "id": "cancelled",
@@ -589,7 +611,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "bill-cancelled"
   },
   {
    "id": "win-back",
@@ -611,7 +634,8 @@
    "facts": [],
    "note": null,
    "secondary": "This is the only reminder we’ll send. <a href=\"#\" style=\"color:{deep}\">Stop these emails</a>.",
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "bill-winback"
   },
   {
    "id": "reactivated",
@@ -642,7 +666,8 @@
    ],
    "note": null,
    "secondary": null,
-   "group": "Billing"
+   "group": "Billing",
+   "opens": "bill-reactivated"
   },
   {
    "id": "export-ready",
@@ -667,7 +692,8 @@
     "For your safety the link works until {{export.ready_until}} and only after you sign in."
    ],
    "secondary": null,
-   "group": "Data"
+   "group": "Data",
+   "opens": "set2-export-ready"
   },
   {
    "id": "deletion-scheduled",
@@ -689,7 +715,8 @@
    "facts": [],
    "note": null,
    "secondary": "Want a copy first? Download your data from Settings.",
-   "group": "Data"
+   "group": "Data",
+   "opens": "acct-deletion-scheduled"
   },
   {
    "id": "deletion-reminder",
@@ -711,7 +738,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Data"
+   "group": "Data",
+   "opens": "acct-deletion-scheduled"
   },
   {
    "id": "account-deleted",
@@ -730,7 +758,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Data"
+   "group": "Data",
+   "opens": "acct-deleted"
   },
   {
    "id": "relationship-closed-counterparty",
@@ -752,7 +781,8 @@
    "facts": [],
    "note": null,
    "secondary": null,
-   "group": "Relationship"
+   "group": "Relationship",
+   "opens": "dash-c"
   }
  ]
 }

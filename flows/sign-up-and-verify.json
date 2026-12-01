@@ -19,7 +19,7 @@
    "label": "Allow Setup Before Confirming",
    "type": "boolean",
    "default": true,
-   "help": "Invites are held until the email is confirmed."
+   "help": "Invites are held until the email is confirmed, then sent automatically (2.3.0 proposal, config/settings.json invite.auto_send_on_verify)."
   },
   {
    "key": "news_default",

@@ -126,7 +126,7 @@
       }
       function show() {
         var e = E.filter(function (x) { return x.id === sel; })[0];
-        $('#emeta').innerHTML = '<div class="row sp"><h2 style="margin:0">' + esc(e.name) + '</h2><a class="btn" href="' + shellLink('em-' + e.id) + '" target="_top">Review This Email</a></div><table class="tbl small" style="margin-top:8px"><tr><td class="muted">Subject</td><td><code>' + esc(e.subject) + '</code></td></tr><tr><td class="muted">Preheader</td><td><code>' + esc(e.preheader) + '</code></td></tr><tr><td class="muted">Sent To</td><td>' + esc(e.audience) + '</td></tr><tr><td class="muted">When</td><td>' + esc(e.trigger) + '</td></tr><tr><td class="muted">Flow</td><td><a href="flow.html?id=' + e.flow + '">' + esc(e.flow) + '</a></td></tr></table>';
+        $('#emeta').innerHTML = '<div class="row sp"><h2 style="margin:0">' + esc(e.name) + '</h2><span class="row" style="gap:6px">' + (e.opens ? '<a class="btn" href="' + shellLink(e.opens) + '" target="_top" title="The screen the button opens">Opens: ' + esc(e.opens) + ' →</a>' : '') + '<a class="btn" href="' + shellLink('em-' + e.id) + '" target="_top">Review This Email</a></span></div><table class="tbl small" style="margin-top:8px"><tr><td class="muted">Subject</td><td><code>' + esc(e.subject) + '</code></td></tr><tr><td class="muted">Preheader</td><td><code>' + esc(e.preheader) + '</code></td></tr><tr><td class="muted">Sent To</td><td>' + esc(e.audience) + '</td></tr><tr><td class="muted">When</td><td>' + esc(e.trigger) + '</td></tr><tr><td class="muted">Flow</td><td><a href="flow.html?id=' + e.flow + '">' + esc(e.flow) + '</a></td></tr></table>';
         $('#eframe').src = '../emails/' + e.id + '.html'; $('#eframe').style.width = w + 'px';
       }
       list(); show();
@@ -142,7 +142,7 @@
     ASR.ready.then(function () {
       var v = ASR.scope().split('@')[1];
       function rows() {
-        var inc = v === '2.0.0' ? ['2.0.0'] : ['2.0.0', '2.2.0'], fs = $('#rf').value, fg = $('#rg').value;
+        var inc = (function () { var w = ASR.cfg.workspace, out = null; try { w.orgs[0].projects[0].versions.forEach(function (x) { if (x.id === v) out = x.includes; }); } catch (e) {} return out || ['2.0.0', '2.2.0', '2.3.0']; })(), fs = $('#rf').value, fg = $('#rg').value;
         var list = S.filter(function (s) { return inc.indexOf(s.ver || '2.0.0') >= 0 && (!fg || s.group === fg); });
         var counts = { approved: 0, partial: 0, changes: 0, commented: 0, none: 0 };
         list.forEach(function (s) { counts[ASR.summary(s.id).key]++; });
@@ -150,12 +150,17 @@
         var shown = list.filter(function (s) { return !fs || ASR.summary(s.id).key === fs; });
         $('#rtab').innerHTML = '<table class="tbl"><thead><tr><th>Screen</th><th>Status</th>' + ASR.cfg.reviewers.map(function (r) { return '<th>' + esc(r.name) + '</th>'; }).join('') + '<th>Open Notes</th></tr></thead><tbody>' + shown.map(function (s) {
           var e = ASR.entry(s.id), sm = ASR.summary(s.id);
-          return '<tr><td><a href="' + shellLink(s.id) + '" target="_top" class="k">' + esc(s.title) + '</a><div class="small muted"><code>' + esc(s.id) + '</code> · ' + esc(s.group) + (s.ver === '2.2.0' ? ' · <span class="st info">New in 2.2.0</span>' : '') + '</div></td><td>' + st(sm) + '</td>' +
+          return '<tr><td><a href="' + shellLink(s.id) + '" target="_top" class="k">' + esc(s.title) + '</a><div class="small muted"><code>' + esc(s.id) + '</code> · ' + esc(s.group) + (s.ver && s.ver !== '2.0.0' ? ' · <span class="st info">New in ' + esc(s.ver) + '</span>' : '') + '</div></td><td>' + st(sm) + '</td>' +
             ASR.cfg.reviewers.map(function (r) { var d = e.decisions[r.id]; return '<td class="small">' + (d ? (d.status === 'approved' ? '<span class="st ok">✓ Approved</span>' : '<span class="st warn">✎ Changes</span>') : '<span class="muted">—</span>') + '</td>'; }).join('') + '<td>' + sm.open + '</td></tr>';
         }).join('') + '</tbody></table>' + (shown.length ? '' : '<p class="empty">Nothing matches.</p>');
         var reqs = [];
         list.forEach(function (s) { ASR.entry(s.id).comments.forEach(function (c) { if (!c.resolved && c.kind !== 'approval') reqs.push({ s: s, c: c }); }); });
         $('#rreq').innerHTML = reqs.length ? reqs.map(function (x) { return '<div style="border-bottom:1px solid var(--line);padding:8px 0"><div class="small muted"><a href="' + shellLink(x.s.id) + '" target="_top">' + esc(x.s.id) + '</a> · ' + esc(ASR.name(x.c.by)) + ' · ' + new Date(x.c.at).toLocaleString() + ' · ' + (x.c.kind === 'change-request' ? '<span class="st warn">✎ Change Request</span>' : '<span class="st info">💬 Comment</span>') + '</div><div>' + esc(x.c.text) + '</div></div>'; }).join('') : '<p class="small muted">No open notes. Change requests from every reviewer pool here for the next version.</p>';
+        var g = ASR.gate(); var fu = $('#rfu');
+        if (fu) fu.innerHTML = '<p>' + (g.changes.length ? (g.ready ? '<span class="st ok">✓ Version Bump Allowed</span> All doc follow-ups are done for ' + g.changes.length + ' approved change(s).' : '<span class="st warn">◆ Version Bump Blocked</span> ' + g.open + ' open doc follow-up(s) across ' + g.changes.length + ' approved change(s).') : '<span class="st mute">◌ No Approved Changes Yet</span> When both reviewers approve a screen after a change request, or approve a setting, its five doc follow-ups appear here.') + '</p>' +
+          (g.changes.length ? '<div class="scroll"><table class="tbl small"><thead><tr><th>Approved Change</th>' + ASR.FOLLOWUPS.map(function (x) { return '<th title="' + esc(x.where) + '">' + esc(x.label) + '</th>'; }).join('') + '</tr></thead><tbody>' + g.changes.map(function (c) {
+            var link = '<a href="' + shellLink(c.id.indexOf('setting:') === 0 ? 'st-settings-system' : c.id) + '" target="_top"><code>' + esc(c.id) + '</code></a>';
+            return '<tr><td>' + link + '</td>' + c.followups.map(function (x) { return '<td><label><input type="checkbox" data-fu="' + esc(c.id) + '|' + x.key + '"' + (x.done ? ' checked' : '') + (ASR.who() ? '' : ' disabled') + '> ' + (x.done ? '✓ Done' : '◌ Open') + '</label></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' : '');
         $('#rscope').textContent = ASR.scope();
         var w = ASR.who(); $('#rwho').innerHTML = w ? 'Signed in as <b>' + esc(w.name) + '</b> <button class="btn" id="rout" style="height:28px">Sign Out</button>' : '<a class="btn pri" href="' + ROOT + 'index.html#/st-review" target="_top">Sign In to Review</a>';
       }
@@ -167,6 +172,7 @@
         if (e.target.closest('#rload')) ASR.loadCommitted(v).then(function (f) { f = f.filter(Boolean); toast(f.length ? 'Pooled ' + f.length + ' Committed Files' : 'No Committed Files Listed in reviews/' + v + '/index.json'); rows(); });
         if (e.target.closest('#rout')) { ASR.signOut(); rows(); }
       });
+      document.addEventListener('change', function (e) { var c = e.target.closest('[data-fu]'); if (c) { var p = c.getAttribute('data-fu').split('|'); ASR.setFollowup(p[0], p[1], c.checked); } });
       $('#rimp').addEventListener('change', function () { Array.from(this.files).forEach(function (f) { f.text().then(function (t) { try { var n = ASR.merge(JSON.parse(t)); toast('Merged ' + f.name + ' · ' + n + ' New Notes'); rows(); } catch (x) { toast('Not a Review File: ' + f.name); } }); }); });
       window.addEventListener('as:review', rows); window.addEventListener('storage', rows);
       rows();
@@ -179,6 +185,88 @@
       var v = r[0];
       $('#rv').innerHTML = '<table class="tbl"><tr><td class="muted">Version</td><td class="k">' + esc(v.version) + '</td></tr><tr><td class="muted">Baseline</td><td>' + esc(v.baseline) + '</td></tr><tr><td class="muted">Channel</td><td>' + esc(v.channel) + '</td></tr><tr><td class="muted">Next Patch</td><td>' + esc(v.next_patch) + '</td></tr><tr><td class="muted">Deploy</td><td>' + esc(v.deploy.repo) + ' · ' + esc(v.deploy.host) + ' (' + esc(v.deploy.mode) + ') · <span class="st warn">◷ ' + esc(v.deploy.status) + '</span></td></tr></table>';
       $('#rlog').textContent = r[1].split('\n').slice(0, 60).join('\n');
+      ASR.ready.then(function () { var g = ASR.gate(); var el = $('#rgate'); if (el) el.innerHTML = (g.ready ? '<p><span class="st ok">✓ Bump Allowed</span></p>' : '<p><span class="st warn">◆ Bump Blocked</span></p>') + '<p class="small">' + g.changes.length + ' approved change(s) · ' + g.open + ' open doc follow-up(s) in <code>' + esc(ASR.scope()) + '</code>, from this browser plus any pooled review files. Close them in the Review Hub, then bump <code>config/version.json</code>.</p><p class="small muted">Rule: <code>config/release-gate.json</code></p>'; });
+    });
+  }
+})();
+
+/* ---------------- 2.3.0: scoped settings dashboard and docs index ---------------- */
+(function () {
+  var page = document.body.getAttribute('data-page'), $ = function (s, r) { return (r || document).querySelector(s); };
+  var ROOT = '../';
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function shellLink(id) { return ROOT + 'index.html#/' + id; }
+  function toast(m) { var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  function fmt(v) { return typeof v === 'boolean' ? (v ? 'On' : 'Off') : Array.isArray(v) ? v.join(', ') : String(v); }
+  var CLS = { approved: 'ok', partial: 'info', changes: 'warn', commented: 'info', none: 'mute' };
+  if (page === 'settings') {
+    var scope = document.body.getAttribute('data-scope');
+    Promise.all([fetch(ROOT + 'config/settings.json').then(function (r) { return r.json(); }), ASR.ready]).then(function (r) {
+      var cfg = r[0], ST = cfg.statuses, sc = cfg.scopes.filter(function (x) { return x.id === scope; })[0];
+      $('#sscope').innerHTML = '<p class="lede" style="margin:0">' + esc(sc.desc) + '</p><p class="small muted" style="margin:6px 0 0"><b>Who:</b> ' + esc(sc.who) + ' · <b>Editable By:</b> ' + esc(sc.editable_by) + '</p>';
+      function stc(k) { return k === 'locked' ? 'mute' : k === 'approved' ? 'ok' : 'info'; }
+      function draw() {
+        var q = ($('#sq').value || '').toLowerCase(), fs = $('#sf').value, w = ASR.who();
+        var mine = cfg.settings.filter(function (x) { return x.scope === scope; });
+        var list = mine.filter(function (x) { return (!q || (x.key + ' ' + x.label + ' ' + (x.decision_ref || '') + ' ' + x.group).toLowerCase().indexOf(q) >= 0) && (!fs || x.status === fs || (fs === 'changed' && x.changed_in_2_3) || (fs === 'pm' && x.decision_ref)); });
+        var counts = { proposed: 0, approved: 0, locked: 0 }; mine.forEach(function (x) { counts[x.status]++; });
+        $('#scount').innerHTML = ['proposed', 'approved', 'locked'].map(function (k) { return '<span class="st ' + stc(k) + '">' + ST[k].icon + ' ' + counts[k] + ' ' + ST[k].word + '</span>'; }).join(' ');
+        var groups = {}; list.forEach(function (x) { (groups[x.group || 'General'] = groups[x.group || 'General'] || []).push(x); });
+        $('#slist').innerHTML = Object.keys(groups).map(function (g) {
+          return '<h2 style="margin:18px 0 8px">' + esc(g) + '</h2>' + groups[g].map(function (x) {
+            var id = 'setting:' + x.key, sm = ASR.summary(id), e = ASR.entry(id), st = ST[x.status];
+            var prop = e.comments.filter(function (c) { return c.kind === 'change-request' && c.value != null && !c.resolved; }).slice(-1)[0];
+            var rng = x.range ? 'Range ' + x.range[0] + '–' + x.range[1] + (x.unit ? ' ' + esc(x.unit) : '') : x.enum ? 'Options: ' + x.enum.map(esc).join(' · ') : (x.unit ? esc(x.unit) : '');
+            var input = x.enum ? '<select data-sv="' + esc(x.key) + '" aria-label="Value to Propose">' + x.enum.map(function (o) { return '<option' + (o === x.value ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>'
+              : x.type === 'boolean' ? '<select data-sv="' + esc(x.key) + '" aria-label="Value to Propose"><option' + (x.value ? ' selected' : '') + '>On</option><option' + (!x.value ? ' selected' : '') + '>Off</option></select>'
+              : '<input data-sv="' + esc(x.key) + '" aria-label="Value to Propose" value="' + esc(fmt(x.value)) + '" style="width:160px">';
+            var form = !w ? '<p class="small" style="margin:8px 0 0"><a href="' + shellLink('st-review') + '" target="_top">Sign in with your PIN</a> to approve or propose a value.</p>'
+              : '<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap">' + (x.status !== 'locked' ? '<button class="btn pri" data-sa="' + esc(x.key) + '">✓ Approve ' + esc(fmt(x.display != null ? x.display : x.value)) + '</button>' + input + '<button class="btn" data-sp="' + esc(x.key) + '">✎ Propose This Value</button>' : '') +
+                '<button class="btn" data-sc="' + esc(x.key) + '">💬 Comment</button></div><textarea data-st="' + esc(x.key) + '" rows="2" placeholder="Why (optional for Approve)" style="width:100%;margin-top:6px"></textarea>';
+            return '<div class="card" id="k-' + esc(x.key) + '" style="margin-bottom:10px"><div class="row sp" style="align-items:flex-start;gap:12px;flex-wrap:wrap"><div style="min-width:0;flex:1 1 260px"><h3 style="margin:0">' + esc(x.label) + ' ' + (x.decision_ref ? '<span class="st info">' + esc(x.decision_ref) + '</span>' : '') + (x.changed_in_2_3 ? ' <span class="st warn">↻ Changed in 2.3.0</span>' : '') + '</h3>' +
+              '<p class="small muted" style="margin:2px 0 0"><code>' + esc(x.key) + '</code> · ' + esc(x.owner === 'pm' ? 'Hermes signs off (PM)' : 'CPO call; Jaden and Walt sign off') + ' · Editable by ' + esc(x.editable_by) + '</p></div>' +
+              '<div style="text-align:right"><div style="font-size:20px;font-weight:700">' + esc(fmt(x.display != null ? x.display : x.value)) + (x.unit && typeof x.value === 'number' ? ' <span class="small muted">' + esc(x.unit) + '</span>' : '') + '</div><span class="st ' + stc(x.status) + '">' + st.icon + ' ' + st.word + '</span> <span class="st ' + CLS[sm.key] + '">' + sm.icon + ' ' + esc(sm.word) + '</span></div></div>' +
+              '<p style="margin:8px 0 0">' + esc(x.rationale) + '</p><p class="small muted" style="margin:6px 0 0">Default ' + esc(fmt(x.default)) + (rng ? ' · ' + rng : '') + (x.earlier != null ? ' · In 2.2.0: ' + esc(fmt(x.earlier)) : '') + '</p>' +
+              (x.citations.length ? '<p class="small muted" style="margin:4px 0 0">Sources: ' + x.citations.map(function (c) { return /^https?:/.test(c) ? '<a href="' + esc(c) + '" target="_blank" rel="noopener">' + esc(c.replace(/^https?:\/\//, '').split('/')[0]) + ' ↗</a>' : esc(c); }).join(' · ') + '</p>' : '') +
+              (x.screens.length ? '<p class="small" style="margin:4px 0 0">Screens: ' + x.screens.map(function (sid) { return '<a href="' + shellLink(sid) + '" target="_top">' + esc(sid) + '</a>'; }).join(' · ') + '</p>' : '') +
+              (prop ? '<p class="small" style="margin:6px 0 0"><span class="st warn">✎ Proposed Change</span> ' + esc(ASR.name(prop.by)) + ': <b>' + esc(fmt(prop.value)) + '</b> · ' + esc(prop.text) + '</p>' : '') +
+              (e.comments.length ? '<details class="small" style="margin-top:6px"><summary>Notes (' + e.comments.length + ')</summary>' + e.comments.map(function (c) { return '<div style="border-top:1px solid var(--line);padding:4px 0"><b>' + esc(ASR.name(c.by)) + '</b> · ' + esc(c.kind) + (c.value != null ? ' · value <b>' + esc(fmt(c.value)) + '</b>' : '') + ' · ' + esc(c.text) + '</div>'; }).join('') + '</details>' : '') +
+              (x.status === 'locked' ? '<p class="small muted" style="margin:8px 0 0">🔒 Product rule. Changing it is a product decision for Hermes; comment to raise it.</p>' : '') + form + '</div>';
+          }).join('');
+        }).join('') || '<p class="empty">Nothing matches.</p>';
+        var g = ASR.gate(); $('#sgate').innerHTML = g.changes.length ? (g.ready ? '<span class="st ok">✓ All Doc Follow-Ups Done</span>' : '<span class="st warn">◆ ' + g.open + ' Doc Follow-Ups Open</span> <a href="' + shellLink('st-review') + '" target="_top">Close Them in the Review Hub</a>') : '';
+      }
+      function note(k) { var t = document.querySelector('[data-st="' + k + '"]'); return t ? t.value : ''; }
+      document.addEventListener('click', function (ev) {
+        var b;
+        if ((b = ev.target.closest('[data-sa]'))) { var k = b.getAttribute('data-sa'); ASR.decide('setting:' + k, 'approved', note(k)); toast('Approved ' + k); }
+        if ((b = ev.target.closest('[data-sp]'))) { var k2 = b.getAttribute('data-sp'), el = document.querySelector('[data-sv="' + k2 + '"]'), x = cfg.settings.filter(function (y) { return y.key === k2; })[0]; var v = el.value; if (x.type === 'number') v = +v; if (x.type === 'boolean') v = v === 'On'; ASR.proposeValue('setting:' + k2, v, note(k2)); toast('Proposed ' + fmt(v) + ' for ' + k2); }
+        if ((b = ev.target.closest('[data-sc]'))) { var k3 = b.getAttribute('data-sc'), t = note(k3); if (!t.trim()) { document.querySelector('[data-st="' + k3 + '"]').focus(); return; } ASR.comment('setting:' + k3, 'comment', t); toast('Comment Saved'); }
+        if (ev.target.closest('#sexp')) { var n = ASR.download(); toast('Saved ' + n); }
+        if (ev.target.closest('#sjson')) {
+          var out = JSON.parse(JSON.stringify(cfg)); out.settings.forEach(function (x) { var id = 'setting:' + x.key, sm = ASR.summary(id), e = ASR.entry(id); if (x.status !== 'locked' && sm.key === 'approved') { var p = e.comments.filter(function (c) { return c.kind === 'change-request' && c.value != null; }).slice(-1)[0]; if (p) x.value = p.value; x.status = 'approved'; } });
+          var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = 'settings.json'; a.click(); toast('settings.json With Approvals Applied');
+        }
+      });
+      ['#sq', '#sf'].forEach(function (s) { $(s).addEventListener('input', draw); $(s).addEventListener('change', draw); });
+      window.addEventListener('as:review', draw); window.addEventListener('storage', draw); draw();
+      var k = (location.hash || '').replace('#', ''); if (k) { var t = document.getElementById(k); if (t) t.scrollIntoView(); }
+    });
+  }
+  if (page === 'docs') {
+    Promise.all([fetch(ROOT + 'config/docs-map.json').then(function (r) { return r.json(); }), fetch(ROOT + 'config/screens.json').then(function (r) { return r.json(); })]).then(function (r) {
+      var dm = r[0], S = {}; r[1].screens.forEach(function (s) { S[s.id] = s; });
+      function draw() {
+        var k = $('#dk').value, q = ($('#dq').value || '').toLowerCase();
+        var rows = Object.keys(dm.docs).filter(function (u) { var d = dm.docs[u]; return (!k || d.kind === k) && (!q || (d.title + ' ' + u + ' ' + d.screens.join(' ')).toLowerCase().indexOf(q) >= 0); });
+        $('#dtab').innerHTML = '<table class="tbl"><thead><tr><th>Doc</th><th>Kind</th><th>Screens It Describes</th></tr></thead><tbody>' + rows.map(function (u) { var d = dm.docs[u], ext = /^https?:/.test(u);
+          return '<tr><td><a href="' + esc(ext ? u : ROOT + u) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(d.title) + (ext ? ' ↗' : '') + '</a></td><td class="small">' + esc(d.kind) + '</td><td class="small">' + (d.screens.length ? d.screens.map(function (sid) { return '<a href="' + shellLink(sid) + '" target="_top" title="' + esc(S[sid] ? S[sid].title : sid) + '">' + esc(sid) + '</a>'; }).join(' · ') : '<span class="st warn">◆ No Screen Yet</span>') + '</td></tr>'; }).join('') + '</tbody></table>';
+        $('#dgaps').innerHTML = dm.gaps_no_doc.length ? dm.gaps_no_doc.map(function (sid) { return '<a href="' + shellLink(sid) + '" target="_top">' + esc(sid) + '</a>'; }).join(' · ') : 'None.';
+        $('#dcount').textContent = rows.length + ' Docs · ' + Object.keys(dm.screens).length + ' Screens Mapped · ' + dm.gaps_no_doc.length + ' Screens With No Guide Yet';
+      }
+      var kinds = []; Object.keys(dm.docs).forEach(function (u) { if (kinds.indexOf(dm.docs[u].kind) < 0) kinds.push(dm.docs[u].kind); });
+      $('#dk').innerHTML = '<option value="">All Kinds</option>' + kinds.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('');
+      ['#dk', '#dq'].forEach(function (s) { $(s).addEventListener('input', draw); $(s).addEventListener('change', draw); }); draw();
     });
   }
 })();

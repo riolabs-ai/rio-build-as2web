@@ -34,7 +34,7 @@
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   var R = window.ASR = {
     root: ROOT, ready: ready, cfg: cfg,
-    scope: function () { var s = localStorage.getItem(SCOPE); if (s) return s; var v = cfg.version; return v ? 'alignsynch/' + v.project + '@' + v.version : 'alignsynch/alignsynch-web@2.2.0'; },
+    scope: function () { var s = localStorage.getItem(SCOPE); if (s) return s; var v = cfg.version; return v ? 'alignsynch/' + v.project + '@' + v.version : 'alignsynch/alignsynch-web@2.3.0'; },
     setScope: function (s) { localStorage.setItem(SCOPE, s); window.dispatchEvent(new CustomEvent('as:review')); },
     who: function () { var id = sessionStorage.getItem(WHO); return cfg.reviewers.filter(function (r) { return r.id === id; })[0] || null; },
     signIn: function (rid, pin) {
@@ -61,7 +61,7 @@
     },
     exportObj: function (scope) {
       scope = scope || R.scope(); var w = R.who();
-      return { format: 'alignsynch-review', schema: 1, scope: scope, version: scope.split('@')[1], exported_at: now(), exported_by: w ? w.id : null, items: R.all(scope) };
+      var g = R.gate(scope); return { format: 'alignsynch-review', schema: 2, scope: scope, version: scope.split('@')[1], exported_at: now(), exported_by: w ? w.id : null, gate: { approved_changes: g.changes.length, open_followups: g.open, bump_allowed: g.ready }, items: R.all(scope) };
     },
     download: function (scope) {
       var o = R.exportObj(scope), d = new Date(), pad = function (x) { return ('0' + x).slice(-2); };
@@ -76,6 +76,7 @@
         var have = {}; a.comments.forEach(function (c) { have[c.id] = c; });
         (b.comments || []).forEach(function (c) { if (!have[c.id]) { a.comments.push(c); added++; } else if (c.resolved && !have[c.id].resolved) have[c.id].resolved = c.resolved; });
         Object.keys(b.decisions || {}).forEach(function (k) { if (!a.decisions[k] || a.decisions[k].at < b.decisions[k].at) a.decisions[k] = b.decisions[k]; });
+        Object.keys(b.followups || {}).forEach(function (k) { a.followups = a.followups || {}; if (!a.followups[k] || a.followups[k].at < b.followups[k].at) a.followups[k] = b.followups[k]; });
         a.comments.sort(function (x, y) { return x.at < y.at ? -1 : 1; });
       });
       put(s); return added;
@@ -84,6 +85,28 @@
       return fetch(ROOT + 'reviews/' + version + '/index.json').then(function (r) { return r.json(); }).then(function (ix) {
         return Promise.all((ix.files || []).map(function (f) { return fetch(ROOT + 'reviews/' + version + '/' + f).then(function (r) { return r.json(); }).then(function (o) { R.merge(o); return f; }).catch(function () { return null; }); }));
       }).catch(function () { return []; });
+    },
+    // ---- 2.3.0: settings review and doc follow-ups (Item #1 release rule) ----
+    // A setting is reviewed under the id "setting:<key>". A proposed value travels as a change-request comment with a "value" field.
+    proposeValue: function (id, value, text) { var w = R.who(); if (!w) return; R._edit(id, function (e) { e.decisions[w.id] = { status: 'changes', at: now() }; e.comments.push({ id: uid(), by: w.id, at: now(), kind: 'change-request', value: value, text: (text || '').trim() || ('Proposed value: ' + value) }); }); },
+    FOLLOWUPS: [
+      { key: 'decision', label: 'Decision Record', where: 'project-spec decisions log (VALIDATION.md · CPO or PM Decisions)' },
+      { key: 'requirement', label: 'Requirement Updated', where: 'Spec DEFINED file, or config/settings.json for a setting' },
+      { key: 'help', label: 'User Help Updated', where: 'Guides (as2designui) and config/help.json' },
+      { key: 'changelog', label: 'Changelog Line', where: 'CHANGELOG.md' },
+      { key: 'dev', label: 'Dev and Implementation Notes', where: 'NEXT-VERSION-RECOMMENDATIONS.md or the bundle README' }],
+    // An approved change: approved by every reviewer AND (a change was requested on it, or it is a setting).
+    isApprovedChange: function (id, scope) {
+      var e = R.entry(id, scope), sm = R.summary(id, scope);
+      if (sm.key !== 'approved') return false;
+      return id.indexOf('setting:') === 0 || e.comments.some(function (c) { return c.kind === 'change-request'; });
+    },
+    followups: function (id, scope) { var e = R.entry(id, scope), f = e.followups || {}; return R.FOLLOWUPS.map(function (x) { return { key: x.key, label: x.label, where: x.where, done: f[x.key] || null }; }); },
+    setFollowup: function (id, key, done) { var w = R.who(); if (!w) return; R._edit(id, function (e) { e.followups = e.followups || {}; if (done) e.followups[key] = { by: w.id, at: now() }; else delete e.followups[key]; }); },
+    gate: function (scope) {
+      var all = R.all(scope), changes = [], open = 0;
+      Object.keys(all).forEach(function (id) { if (R.isApprovedChange(id, scope)) { var f = R.followups(id, scope), n = f.filter(function (x) { return !x.done; }).length; open += n; changes.push({ id: id, open: n, followups: f }); } });
+      return { changes: changes, open: open, ready: open === 0 };
     },
     name: function (rid) { var r = cfg.reviewers.filter(function (x) { return x.id === rid; })[0]; return r ? r.name : rid; },
     sha256: sha256

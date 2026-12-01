@@ -1,7 +1,7 @@
 {
  "$schema": "./registry.schema.json",
  "level": "system",
- "version": "2.2.0",
+ "version": "2.3.0",
  "description": "Runtime variables. Values are the prototype sample data.",
  "tokens": [
   {
@@ -240,8 +240,8 @@
   {
    "key": "billing.retry_date",
    "type": "variable",
-   "value": "Dec 21, 2026",
-   "description": "Next retry after a failed charge.",
+   "value": "Dec 22, 2026",
+   "description": "Next retry after a failed charge (smart retry timing).",
    "scope": [
     "emails"
    ],
@@ -250,7 +250,7 @@
   {
    "key": "billing.pause_date",
    "type": "variable",
-   "value": "Dec 26, 2026",
+   "value": "Jan 2, 2027",
    "description": "Date Stage 6 pauses if the card keeps failing.",
    "scope": [
     "emails"

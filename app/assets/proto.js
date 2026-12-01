@@ -196,7 +196,7 @@
       });
       $$("[data-step-count]").forEach(c => { c.textContent = n; });
       const u = new URLSearchParams(location.search); u.set("step", n);
-      history.replaceState(null, "", location.pathname + "?" + u);
+      history.replaceState(null, "", location.pathname + "?" + u + (focus ? "" : location.hash));
       if (focus) { window.scrollTo(0, 0); const h = $(`[data-step="${n}"] h1`); if (h) h.focus(); }
     };
     $$("[data-go]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); go(b.dataset.go, true); }));
@@ -684,7 +684,7 @@
       const v = await modal({ title: "Edit Details", confirm: "Save Details", ico: null, fields: [{ name: "title", label: "Relationship Title", value: dt("title"), required: true }, { type: "area", name: "desc", label: "Your Shared Goal", value: dt("desc") }] });
       if (!v) return; $$("[data-detail='title']").forEach(x => { x.textContent = v.title; }); $$("[data-detail='desc']").forEach(x => { x.textContent = v.desc; }); toast("Details saved. Elena sees the update.");
     } else if (act === "decline-invite") {
-      $$("[data-decline-hide]").forEach(x => { x.hidden = true; }); const d = $("[data-declined]"); d.hidden = false; $("h2, h1", d)?.focus();
+      $$("[data-decline-hide]").forEach(x => { x.hidden = true; }); const d = $("[data-declined]"); d.hidden = false; $("h2, h1", d)?.focus(); history.replaceState(null, "", location.pathname + location.search + "#decline");
     } else if (act === "decline-reason") {
       t.disabled = true; toast("Thanks. Marcus will see your note.");
     } else if (act === "propose") {

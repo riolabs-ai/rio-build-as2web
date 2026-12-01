@@ -13,20 +13,23 @@
 <a class="skip" href="#stage">Skip to Screen</a>
 <div class="shell">
   <aside class="rail" aria-label="Screens">
-    <div class="brand"><img src="app/alignsynch-icon.png" alt="" width="28" height="28"><div><strong>AlignSynch v2</strong><span>Unified Prototype · For Review <b id="ver-badge" class="verb">v2.2.0</b></span></div></div>
+    <div class="brand"><img src="app/alignsynch-icon.png" alt="" width="28" height="28"><div><strong>AlignSynch v2</strong><span>Unified Prototype · For Review <b id="ver-badge" class="verb">v2.3.0</b></span></div></div>
     <div class="ws" role="group" aria-label="Workspace"><label class="lbl" for="ws-org">Client</label><select id="ws-org"></select><label class="lbl" for="ws-proj">Project</label><select id="ws-proj"></select><label class="lbl" for="ws-ver">Version</label><select id="ws-ver"></select><p class="hint" id="app-ver"></p></div>
+    <nav class="modes" aria-label="Review Tools"><button data-go="st-review">✓ Review Hub</button><button data-go="st-settings-system">⚙ Settings</button><button data-go="st-docs">▤ Docs</button><button data-go="st-flows">⇢ Flows</button><button data-go="st-release">⬆ Release</button></nav>
     <label class="search"><span class="sr">Find a Screen</span><input id="q" type="search" placeholder="Find a Screen or Id" autocomplete="off"></label>
     <nav id="nav"></nav><p class="hint" id="count" style="padding:0 16px"></p>
-    <p class="foot">Prototype is the source of truth. The live app is a baseline only. <a href="README.md">README</a> · <a href="VALIDATION.md">Validation</a> · <a href="INVENTORY.csv">Inventory</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="RELEASE-LOOP.md">Release Loop</a> · <a href="studio/review.html">Studio</a></p>
+    <p class="foot">The prototype is the source of truth; the live app is a baseline only. <a href="README.md">README</a> · <a href="UX-NAV-EVAL.md">UX Eval</a> · <a href="VALIDATION.md">Validation</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="RELEASE-LOOP.md">Release Loop</a> · <a href="NEXT-VERSION-RECOMMENDATIONS.md">Next Version</a></p>
   </aside>
   <main class="main">
     <header class="bar">
       <div class="crumb">
         <button id="menu" class="icon-btn" aria-label="Show Screen List" aria-expanded="false">☰</button>
         <div class="title"><span id="t-group" class="group"></span><h1 id="t-title">Screen</h1>
-          <p class="meta"><span class="chip" id="t-id"></span><span id="t-fid" class="chip quiet"></span><span id="t-src" class="src"></span></p></div>
+          <p class="meta"><span class="chip" id="t-id"></span><span id="t-fid" class="chip quiet"></span><span id="t-new" class="chip quiet" hidden></span><span id="t-src" class="src"></span></p>
+          <p class="docs" id="t-docs" aria-label="Spec and Docs for This Screen"></p></div>
       </div>
-      <div class="controls" role="toolbar" aria-label="State Switcher">
+      <button id="ctl-toggle" class="btn rvbtn ctl-toggle" aria-expanded="false" aria-controls="ctl">Role, State and Viewport ▾</button>
+      <div class="controls" id="ctl" role="toolbar" aria-label="State Switcher">
         <div class="ctl" data-ctl="role"><span class="lbl">Role</span>
           <div class="seg" role="group" aria-label="Role"><button data-role="initiator" aria-pressed="true">Initiator</button><button data-role="counterparty" aria-pressed="false">Counterparty</button></div></div>
         <div class="ctl" data-ctl="state"><label class="lbl" for="state">Relationship State</label>

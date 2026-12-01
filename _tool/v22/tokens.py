@@ -2,7 +2,7 @@
 system (runtime variables; values here are the prototype's sample data), user (a member's own defaults and preferences).
 Resolution: user override (localStorage) > user.json > system.json > global.json. Patterns may reference other tokens."""
 import json, os
-V = '2.2.0'
+V = '2.3.0'
 def T(key, type, value, desc, scope, owner='cpo', locked=False, example=None, decision=None, **kw):
     d = dict(key=key, type=type, value=value, description=desc, scope=scope, owner=owner)
     if locked: d['locked'] = True
@@ -24,8 +24,8 @@ GLOBAL = [
  T('invite.expiry_days', 'number', 14, 'Days before an unanswered invite link expires. A reminder goes 2 days before.', ['relationships', 'emails'], 'pm', decision='pm-open'),
  T('retention.deletion_grace_days', 'number', 30, 'Days between asking to delete an account and the deletion running. Cancel any time before.', ['micro-copy', 'emails'], 'pm', decision='pm-open'),
  T('retention.export_link_days', 'number', 7, 'Days a data export download link stays valid.', ['micro-copy', 'emails'], 'pm', decision='pm-open'),
- T('billing.dunning_retry_days', 'constant', '2 and 5', 'Days after a failed charge when the card is retried.', ['emails', 'micro-copy'], 'pm', decision='pm-open'),
- T('billing.dunning_pause_day', 'number', 7, 'Day after a failed charge when Stage 6 pauses if the card still fails. Nothing is deleted.', ['emails', 'micro-copy'], 'pm', decision='pm-open'),
+ T('billing.dunning_retry_days', 'constant', 'over the next 2 weeks', 'When the card is retried after a failed charge (smart retries; governed by config/settings.json billing.dunning_retry_copy).', ['emails', 'micro-copy'], 'pm', decision='pm-open'),
+ T('billing.dunning_pause_day', 'number', 14, 'Day after a failed charge when Stage 6 pauses if the card still fails. Nothing is deleted.', ['emails', 'micro-copy'], 'pm', decision='pm-open'),
  # stages and states
  T('stage.names', 'enum', [{'id': 1, 'label': 'Details'}, {'id': 2, 'label': 'Settings'}, {'id': 3, 'label': 'Aspects'}, {'id': 4, 'label': 'Account'}, {'id': 5, 'label': 'Invite'}, {'id': 6, 'label': 'Align'}], 'The six stages. Stages 1–5 are Set Up; Stage 6 is Align.', ['relationships', 'micro-copy'], 'pm', True),
  T('stage.6', 'constant', 'Align', 'Stage 6 name. Always "Stage 6 · Align" or "Stage 6", never "Align is paused".', ['micro-copy', 'emails'], 'pm', True),
@@ -108,8 +108,8 @@ SYSTEM = [
  T('extra_week.end_date', 'variable', 'Nov 26, 2026', 'Extra Week end date (Initiator only).', ['emails'], 'system'),
  T('billing.card', 'variable', 'Visa ending 4242', 'Card on file (Initiator only).', ['emails'], 'system'),
  T('billing.next_date', 'variable', 'Dec 19, 2026', 'Next renewal date.', ['emails'], 'system'),
- T('billing.retry_date', 'variable', 'Dec 21, 2026', 'Next retry after a failed charge.', ['emails'], 'system'),
- T('billing.pause_date', 'variable', 'Dec 26, 2026', 'Date Stage 6 pauses if the card keeps failing.', ['emails'], 'system'),
+ T('billing.retry_date', 'variable', 'Dec 22, 2026', 'Next retry after a failed charge (smart retry timing).', ['emails'], 'system'),
+ T('billing.pause_date', 'variable', 'Jan 2, 2027', 'Date Stage 6 pauses if the card keeps failing.', ['emails'], 'system'),
  T('billing.receipt_no', 'variable', 'AS-2026-0419', 'Receipt number.', ['emails'], 'system'),
  T('account.deletion_date', 'variable', 'Dec 16, 2026', 'When a scheduled deletion runs.', ['emails'], 'system'),
  T('export.ready_until', 'variable', 'Nov 23, 2026', 'Last day the export link works.', ['emails'], 'system'),

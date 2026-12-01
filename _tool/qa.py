@@ -7,6 +7,7 @@ time.sleep(1)
 BASE = 'http://127.0.0.1:4399/'
 KEY = set(sys.argv[1].split(',')) if len(sys.argv) > 1 and sys.argv[1] != 'none' else set()
 if 'ALL22' in KEY: KEY |= {s['id'] for s in SCREENS if s.get('ver') == '2.2.0'}
+if 'ALL' in KEY: KEY |= {s['id'] for s in SCREENS}
 SHOTS = OUT + '/shots'; os.makedirs(SHOTS, exist_ok=True)
 JS = r"""() => {
  const vis = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
@@ -84,6 +85,11 @@ with sync_playwright() as p:
     pg.select_option('#ws-org', 'alignsynch'); pg.wait_for_timeout(300); ctx.close()
     ctx = b.new_context(viewport={'width': 390, 'height': 844}); pg = ctx.new_page()
     pg.goto(BASE + 'index.html#/dash-i?vp=390', wait_until='networkidle'); pg.wait_for_timeout(700); pg.screenshot(path=f'{SHOTS}/_shell-phone-390.png'); ctx.close()
+    # v2.3 shell states: grouped journey nav with docs strip, settings dashboard, docs index
+    ctx = b.new_context(viewport={'width': 1440, 'height': 900}); pg = ctx.new_page()
+    for sid, name in (('dash-c', 'nav-docs-strip'), ('st-settings-system', 'settings-system'), ('st-docs', 'docs-index'), ('st-review', 'review-hub')):
+        pg.goto(BASE + f'index.html#/{sid}?vp=1280', wait_until='networkidle'); pg.wait_for_timeout(900); pg.screenshot(path=f'{SHOTS}/_shell-2.3-{name}.png')
+    ctx.close()
     b.close()
 srv.terminate()
 json.dump(res, open('/workspace/alignsynch/work/unified/qa.json', 'w'), indent=1, ensure_ascii=False)
